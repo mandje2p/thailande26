@@ -111,16 +111,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .tag{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
 /* défis, valise, outils */
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.person{border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.person{border:1px solid var(--line);border-radius:18px;padding:12px 4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .av{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font-weight:800}
-.person b{display:block;font-size:1.7rem;line-height:1.1}
+.person b{display:block;font-size:1.5rem;line-height:1.1}.person .muted{font-size:.8rem}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#e61e4d,var(--rausch-2));border-radius:99px}
 .quest{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.quest .q{flex:1;min-width:170px}
-.who{display:flex;gap:6px}
-.who button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.quest .q{flex:1 1 100%}
+.who{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:100%}
+.who button{width:100%;aspect-ratio:1;min-width:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:.72rem;padding:0}
 .who button[aria-pressed="true"]{color:#fff;border-color:transparent}
 .check{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
 .check input{appearance:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:50%;flex:none;display:grid;place-items:center;margin:0}
@@ -310,7 +310,7 @@ const QUESTS = [
 const THAI = {khai:'เกาะไข่',rang:'เกาะรังใหญ่',sirey:'เกาะสิเหร่',laemsing:'หาดแหลมสิงห์',jungle:'เขาพระแทว',oldtown:'ย่านเมืองเก่าภูเก็ต',
  chalong:'วัดฉลอง','bigb-p':'พระใหญ่ภูเก็ต',juitui:'ศาลเจ้าจุ้ยตุ่ย',chaweng:'หาดเฉวง',lamai:'หาดละไม',choeng:'หาดเชิงมน',maenam:'หาดแม่น้ำ',
  lipanoi:'หาดลิปะน้อย',angthong:'หมู่เกาะอ่างทอง',bophut:'บ่อผุด',lamainight:'ตลาดละไม','bigb-s':'วัดพระใหญ่',plailaem:'วัดปลายแหลม'};
-const PLAYERS = [{k:'M',n:'Mandjé'},{k:'A',n:'Aude'},{k:'I',n:'Iris'}];
+const PLAYERS = [{k:'N',n:'Nicole',a:'Ni'},{k:'A',n:'Aude',a:'Au'},{k:'V',n:'Vincent',a:'Vi'},{k:'S',n:'Sasha',a:'Sa'},{k:'E',n:'Inès',a:'In'},{k:'I',n:'Iris',a:'Ir'},{k:'M',n:'Mandjé',a:'Ma'},{k:'B',n:'Abel',a:'Ab'},{k:'D',n:'Dune',a:'Du'}];
 const PACK = [
  ['Papiers',['Passeports (validité 6 mois)','Billets d\'avion','Réservations hôtels et bateaux','Assurance voyage','Carte bancaire sans frais à l\'étranger','Un peu d\'espèces en euros']],
  ['Santé',['Anti-moustiques','Crème solaire (haute protection)','Trousse pharmacie','Médicaments personnels','Gel hydroalcoolique']],
@@ -380,7 +380,7 @@ const CATS = [['Tous','✨'],['Plages','🏖️'],['Snorkeling','🤿'],['Nature
 const PHRASES = [['Bonjour','สวัสดีครับ / ค่ะ','Sawatdee khrap / kha'],['Merci','ขอบคุณครับ / ค่ะ','Khop khun khrap / kha'],['Combien ça coûte ?','เท่าไหร่','Tao rai ?'],
  ["Pas épicé s'il vous plaît",'ไม่เผ็ด','Mai phet'],["C'est délicieux",'อร่อยมาก','Aroy mak'],['Non merci','ไม่เอา','Mai ao'],['Les toilettes ?','ห้องน้ำอยู่ที่ไหน','Hong nam yu tee nai ?']];
 const NUMS = [['๑','1','nueng'],['๒','2','song'],['๓','3','sam'],['๔','4','si'],['๕','5','ha'],['๖','6','hok'],['๗','7','chet'],['๘','8','paet'],['๙','9','kao'],['๑๐','10','sip'],['๒๐','20','yi sip'],['๑๐๐','100','nueng roi']];
-const AVC = {M:'#ff385c',A:'#0f7a5c',I:'#7b3fa0'};
+const AVC = {N:'#e8603c',A:'#0f7a5c',V:'#2a6fb8',S:'#c28a00',E:'#d6336c',I:'#7b3fa0',M:'#ff385c',B:'#2f8f4e',D:'#0b8aa8'};
 
 /* ---------- Navigation ---------- */
 const TABS = ['trip','explore','quests','pack','tools'];
@@ -461,16 +461,16 @@ document.addEventListener('click', e=>{
 });
 
 /* ---------- Défis ---------- */
-function scores(){ const s={M:0,A:0,I:0}; QUESTS.forEach(x=>PLAYERS.forEach(p=>{ if(S.q[x.id]&&S.q[x.id][p.k]) s[p.k]+=x.p; })); return s; }
+function scores(){ const s={}; PLAYERS.forEach(p=>s[p.k]=0); QUESTS.forEach(x=>PLAYERS.forEach(p=>{ if(S.q[x.id]&&S.q[x.id][p.k]) s[p.k]+=x.p; })); return s; }
 function renderQuests(){
   const s=scores();
-  $('#people').innerHTML = PLAYERS.map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.k}</div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">points</span></div>`).join('');
+  $('#people').innerHTML = PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k]).map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.a}</div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">pts</span></div>`).join('');
   const lead=PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k])[0], pts=s[lead.k];
   const next = BADGES.find(b=>b[0]>pts), cur = BADGES.filter(b=>pts>=b[0]).pop();
   $('#bar').style.width = (next? Math.min(100,(pts-cur[0])/(next[0]-cur[0])*100) : 100)+'%';
   $('#badge').textContent = pts>0 ? `${lead.n} en tête : ${cur[1]}${next?` · prochain titre à ${next[0]} pts`:''}` : "Aucun point pour l'instant. Le premier défi est à toi.";
   $('#quests').innerHTML = QUESTS.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b><br><span class="muted">${x.p} points</span></div>
-    <div class="who">${PLAYERS.map(p=>{const on=!!(S.q[x.id]&&S.q[x.id][p.k]);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.k}</button>`}).join('')}</div></div>`).join('');
+    <div class="who">${PLAYERS.map(p=>{const on=!!(S.q[x.id]&&S.q[x.id][p.k]);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
 }
 
 /* ---------- Valise ---------- */
