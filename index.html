@@ -5,41 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thaïlande 2026</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e8a8a">
+<meta name="theme-color" content="#c2306b">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thaïlande">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Plan : lagon (teal) + corail + sable. Mobile d'abord, navigation en bas, une carte par lieu. */
+/* Plan : or de temple, vermillon, jade et nuit pourpre. Bandeau lai thai, silhouette de prang au coucher du soleil. */
 :root{
-  --bg:#f4f1e8; --card:#fffdf7; --ink:#0f2a33; --muted:#5b6f76; --line:#e0dbc9;
-  --sea:#0e8a8a; --sea-soft:#d5efec; --coral:#e8603c; --sun:#f2b632;
-  --display:'Bricolage Grotesque',Georgia,'Times New Roman',serif;
-  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#fbf1da; --card:#fffaf0; --ink:#2b1620; --muted:#7a5f55; --line:#e8d5a8;
+  --sea:#0f7a5c; --sea-soft:#d8efe3; --coral:#c8321e; --sun:#d49a22; --gold:#b9801a;
+  --on-sea:#fff; --on-coral:#fff;
+  --display:'Kanit','Sarabun',system-ui,sans-serif;
+  --body:'Sarabun','Kanit',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1a1f; --card:#14282f; --ink:#eaf3f1; --muted:#97b0b3; --line:#244048;
-  --sea:#3cc2b8; --sea-soft:#15393c; --coral:#ff8660; --sun:#f6c453; color-scheme:dark}}
+  --bg:#150b22; --card:#241238; --ink:#f7ecd6; --muted:#c5a9b8; --line:#41255e;
+  --sea:#4fd1a1; --sea-soft:#17382f; --coral:#ff7a5c; --sun:#f2c14e; --gold:#f2c14e;
+  --on-sea:#06251b; --on-coral:#2a0d06; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c1a1f; --card:#14282f; --ink:#eaf3f1; --muted:#97b0b3; --line:#244048;
-  --sea:#3cc2b8; --sea-soft:#15393c; --coral:#ff8660; --sun:#f6c453; color-scheme:dark}
+  --bg:#150b22; --card:#241238; --ink:#f7ecd6; --muted:#c5a9b8; --line:#41255e;
+  --sea:#4fd1a1; --sea-soft:#17382f; --coral:#ff7a5c; --sun:#f2c14e; --gold:#f2c14e;
+  --on-sea:#06251b; --on-coral:#2a0d06; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
   padding:0 16px calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
 main{max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top))}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:2rem;font-weight:800}
+h1{font-size:2rem;font-weight:800;color:var(--coral)}
 h2{font-size:1.35rem;font-weight:700;margin:22px 0 10px}
 h3{font-size:1.05rem;font-weight:700}
 a{color:var(--sea)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .sec{display:none}.sec.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:14px 16px}
 .stack{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .muted{color:var(--muted);font-size:.9rem}
@@ -50,16 +53,27 @@ button,input,select{font:inherit;color:inherit}
 :root:not([data-theme="light"]) .pill.t-Culture{background:#463a12;color:#f6d77a}
 :root:not([data-theme="light"]) .pill.t-Nature{background:#23381a;color:#a9d68a}
 :root:not([data-theme="light"]) .pill.t-Snorkeling{background:#1b3350;color:#9cc6f2}}
-.hero{background:linear-gradient(135deg,var(--sea),#0b5f6b);color:#fff;border-radius:18px;padding:20px;margin-top:6px}
-.hero .big{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1}
-.hero p{margin:6px 0 0;opacity:.92}
+.hero{position:relative;overflow:hidden;border-radius:20px;margin-top:8px;color:#fff;min-height:280px;
+  background:linear-gradient(180deg,#ffb347 0%,#ff6b4a 40%,#c2306b 72%,#5b1f6b 100%);border:2px solid var(--gold)}
+.hero .scene{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hero-txt{position:relative;padding:18px 20px;text-shadow:0 1px 6px rgba(60,10,40,.45);max-width:62%}
+.hero .th{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2}
+.hero .big{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1}
+.hero p{margin:6px 0 0;font-weight:500}
+.lai{height:14px;margin:14px 0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M14 1 L21 7 L14 13 L7 7Z' fill='none' stroke='%23c8932b' stroke-width='1.4'/><circle cx='14' cy='7' r='1.8' fill='%23c8321e'/><path d='M0 7h4M24 7h4' stroke='%23c8932b' stroke-width='1.4'/></svg>") repeat-x center}
+h2 .th,.eb{display:block;font-family:var(--display);font-weight:500;font-size:.8em;color:var(--gold);letter-spacing:.02em}
+.hdr-th{font-family:var(--display);color:var(--gold);font-weight:500;text-align:right;line-height:1.2}
+.thw{font-family:var(--display);font-size:1.05rem;color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--bg)}
+.nums b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--coral);line-height:1.1}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;
   padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;font-weight:600;font-size:.9rem}
-.btn.go{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.go{background:var(--sea);border-color:var(--sea);color:var(--on-sea)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.88rem;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-details.place{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.place{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px}
 details.place summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
 details.place summary::-webkit-details-marker{display:none}
 details.place .t{flex:1;min-width:0}
@@ -69,10 +83,10 @@ details.place .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:1
 .check input{width:22px;height:22px;accent-color:var(--sea);flex:none}
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .score div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.score b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1}
+.score b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;color:var(--coral)}
 .who{display:flex;gap:6px}
 .who button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.who button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.who button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
 .calc input{width:100%;font-size:1.6rem;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-variant-numeric:tabular-nums}
 .calc label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -89,19 +103,40 @@ nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
 </head>
 <body>
 <main>
-<header class="row" style="justify-content:space-between;margin-bottom:4px">
-  <h1>Thaïlande 2026</h1>
-  <span class="muted">Phuket · Koh Samui · Bangkok</span>
+<header class="row" style="justify-content:space-between;margin-bottom:4px;align-items:flex-end">
+  <div><h1>Thaïlande 2026</h1><span class="muted">Phuket · Koh Samui · Bangkok</span></div>
+  <div class="hdr-th">ประเทศไทย<br>๒๕๖๙</div>
 </header>
 
 <!-- AUJOURD'HUI -->
 <section class="sec on" id="s-today">
-  <div class="hero"><div class="big" id="cd-big">–</div><p id="cd-txt"></p></div>
-  <h2 id="today-h">Programme du jour</h2>
+  <div class="hero"><svg class="scene" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><g id="prang"><path d="M290 38L292 50L296 56L294 64L300 70L297 80L306 88L300 100L312 110L304 124L322 136L322 190L258 190L258 136L276 124L268 110L280 100L274 88L283 80L280 70L286 64L284 56L288 50Z"/><path d="M290 38V24" stroke="#2a0f3a" stroke-width="2.5"/></g>
+  <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d7a80"/><stop offset="1" stop-color="#0a3548"/></linearGradient></defs>
+  <circle cx="290" cy="150" r="38" fill="#ffd36a" opacity=".95"/>
+  <g fill="#2a0f3a">
+   <use href="#prang" transform="translate(222 190) scale(.58) translate(-290 -190)"/>
+   <use href="#prang" transform="translate(360 190) scale(.5) translate(-290 -190)"/>
+   <use href="#prang"/>
+   <path d="M20 190Q24 150 34 116" stroke="#2a0f3a" stroke-width="5" fill="none"/>
+   <path d="M34 116Q8 100 -8 116Q18 106 34 116ZM34 116Q60 96 82 112Q56 106 34 116ZM34 116Q22 90 40 78Q34 98 34 116ZM34 116Q50 128 70 134Q46 128 34 116Z"/>
+  </g>
+  <rect y="186" width="400" height="44" fill="url(#wt)"/>
+  <g stroke="#ffd36a" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M266 194H314M274 202H306M282 210H298"/></g>
+  <g fill="#2a0f3a" stroke="#2a0f3a">
+   <path d="M60 192Q100 208 148 190L151 185Q100 198 58 184Z" stroke="none"/>
+   <path d="M58 184Q50 172 48 162" stroke-width="3" fill="none"/>
+   <path d="M92 184L124 184L119 172L97 172Z" stroke="none"/>
+   <path d="M146 190L190 202" stroke-width="2.5"/>
+  </g>
+  <circle cx="48" cy="161" r="3" fill="#ffd36a"/><circle cx="52" cy="167" r="2.5" fill="#e8483a"/><circle cx="45" cy="168" r="2.5" fill="#fff"/>
+</svg><div class="hero-txt"><div class="th">สวัสดี</div><div class="big" id="cd-big">–</div><p id="cd-txt"></p></div></div>
+  <div class="lai" aria-hidden="true"></div>
+  <h2><span class="th">วันนี้</span><span id="today-h">Programme du jour</span></h2>
   <div id="today" class="stack"></div>
-  <h2>Les 4 jours à Bangkok</h2>
+  <h2><span class="th">กรุงเทพฯ</span>Les 4 jours à Bangkok</h2>
   <div id="bkk" class="stack"></div>
-  <h2>Cartes interactives</h2>
+  <h2><span class="th">แผนที่</span>Cartes interactives</h2>
   <div class="row">
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg" target="_blank" rel="noopener">Carte Phuket</a>
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA" target="_blank" rel="noopener">Carte Koh Samui</a>
@@ -110,7 +145,7 @@ nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
 
 <!-- LIEUX -->
 <section class="sec" id="s-places">
-  <h2 style="margin-top:6px">Lieux à voir</h2>
+  <h2 style="margin-top:6px"><span class="th">สถานที่</span>Lieux à voir</h2>
   <div class="chips" id="f-dest"></div>
   <div class="chips" id="f-tag"></div>
   <p class="muted" id="places-count"></p>
@@ -119,7 +154,7 @@ nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
 
 <!-- DEFIS -->
 <section class="sec" id="s-quests">
-  <h2 style="margin-top:6px">Défis de la famille</h2>
+  <h2 style="margin-top:6px"><span class="th">ภารกิจ</span>Défis de la famille</h2>
   <p class="muted">Touche une initiale pour valider un défi. Les points se cumulent par personne.</p>
   <div class="score" id="score"></div>
   <p id="badge" class="muted" style="margin:10px 0 0"></p>
@@ -128,14 +163,14 @@ nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
 
 <!-- VALISE -->
 <section class="sec" id="s-pack">
-  <h2 style="margin-top:6px">Valise et papiers</h2>
+  <h2 style="margin-top:6px"><span class="th">กระเป๋า</span>Valise et papiers</h2>
   <p class="muted" id="pack-prog"></p>
   <div id="pack"></div>
 </section>
 
 <!-- OUTILS -->
 <section class="sec" id="s-tools">
-  <h2 style="margin-top:6px">Baht ⇄ Euro</h2>
+  <h2 style="margin-top:6px"><span class="th">บาท</span>Baht ⇄ Euro</h2>
   <div class="card calc stack">
     <div><label for="thb">Bahts (฿)</label><input id="thb" inputmode="decimal" placeholder="0"></div>
     <div><label for="eur">Euros (€)</label><input id="eur" inputmode="decimal" placeholder="0"></div>
@@ -144,19 +179,22 @@ nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
     <table><thead><tr><th>Bahts</th><th>Euros</th></tr></thead><tbody id="quick"></tbody></table>
   </div>
 
-  <h2>Quelques mots de thaï</h2>
+  <h2><span class="th">ภาษาไทย</span>Quelques mots de thaï</h2>
   <div class="card"><table class="thai"><tbody>
-    <tr><td>Bonjour</td><td>Sawatdee khrap / kha</td></tr>
-    <tr><td>Merci</td><td>Khop khun khrap / kha</td></tr>
-    <tr><td>Combien ça coûte ?</td><td>Tao rai ?</td></tr>
-    <tr><td>Pas épicé s'il vous plaît</td><td>Mai phet</td></tr>
-    <tr><td>C'est délicieux</td><td>Aroy mak</td></tr>
-    <tr><td>Non merci</td><td>Mai ao</td></tr>
-    <tr><td>Les toilettes ?</td><td>Hong nam yu tee nai ?</td></tr>
+    <tr><td>Bonjour</td><td><span class="thw">สวัสดีครับ / ค่ะ</span><br>Sawatdee khrap / kha</td></tr>
+    <tr><td>Merci</td><td><span class="thw">ขอบคุณครับ / ค่ะ</span><br>Khop khun khrap / kha</td></tr>
+    <tr><td>Combien ça coûte ?</td><td><span class="thw">เท่าไหร่</span><br>Tao rai ?</td></tr>
+    <tr><td>Pas épicé s'il vous plaît</td><td><span class="thw">ไม่เผ็ด</span><br>Mai phet</td></tr>
+    <tr><td>C'est délicieux</td><td><span class="thw">อร่อยมาก</span><br>Aroy mak</td></tr>
+    <tr><td>Non merci</td><td><span class="thw">ไม่เอา</span><br>Mai ao</td></tr>
+    <tr><td>Les toilettes ?</td><td><span class="thw">ห้องน้ำอยู่ที่ไหน</span><br>Hong nam yu tee nai ?</td></tr>
   </tbody></table>
   <p class="muted" style="margin:8px 0 0">Les hommes terminent par « khrap », les femmes par « kha ».</p></div>
 
-  <h2>Bon à savoir</h2>
+  <h2><span class="th">ตัวเลข</span>Les chiffres</h2>
+  <div class="nums"><div><b>๑</b>1 · nueng</div><div><b>๒</b>2 · song</div><div><b>๓</b>3 · sam</div><div><b>๔</b>4 · si</div><div><b>๕</b>5 · ha</div><div><b>๖</b>6 · hok</div><div><b>๗</b>7 · chet</div><div><b>๘</b>8 · paet</div><div><b>๙</b>9 · kao</div><div><b>๑๐</b>10 · sip</div><div><b>๒๐</b>20 · yi sip</div><div><b>๑๐๐</b>100 · nueng roi</div></div>
+
+  <h2><span class="th">ควรรู้</span>Bon à savoir</h2>
   <div class="card stack">
     <div><b>Temples</b> : épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div>
     <div><b>Tuk-tuk et taxis</b> : fixe le prix avant de monter, ou exige le compteur.</div>
@@ -180,10 +218,10 @@ const BKK = [
   {d:'20/12', day:new Date(2026,11,20), t:'Jour 1', items:['Arrivée à Bangkok','Dîner au bord de la rivière']},
   {d:'21/12', day:new Date(2026,11,21), t:'Jour 2', items:['À définir']},
   {d:'22/12', day:new Date(2026,11,22), t:'Jour 3', items:[
-    'Talat Noi : le quartier le plus authentique, street art et ruelles',
-    'Sampeng Market : le petit Chatuchak',
+    'Talat Noi (ตลาดน้อย) : le quartier le plus authentique, street art et ruelles',
+    'Sampeng Market (สำเพ็ง) : le petit Chatuchak',
     'Song Wat Road : street art et déjeuner',
-    'ICONSIAM : le temple du shopping']},
+    'ICONSIAM (ไอคอนสยาม) : le temple du shopping']},
   {d:'23/12', day:new Date(2026,11,23), t:'Jour 4', items:['À définir']}
 ];
 const q = n => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n);
@@ -240,6 +278,9 @@ const QUESTS = [
  {id:'q9',t:'Photo de famille devant le Big Buddha',p:15},{id:'q10',t:'Dire merci en thaï à 5 personnes',p:10},
  {id:'q11',t:'Se baigner dans une cascade (Phuket)',p:20},{id:'q12',t:'Repérer un gibbon ou un iguane',p:20}
 ];
+const THAI = {khai:'เกาะไข่',rang:'เกาะรังใหญ่',sirey:'เกาะสิเหร่',laemsing:'หาดแหลมสิงห์',jungle:'เขาพระแทว',oldtown:'ย่านเมืองเก่าภูเก็ต',
+ chalong:'วัดฉลอง','bigb-p':'พระใหญ่ภูเก็ต',juitui:'ศาลเจ้าจุ้ยตุ่ย',chaweng:'หาดเฉวง',lamai:'หาดละไม',choeng:'หาดเชิงมน',maenam:'หาดแม่น้ำ',
+ lipanoi:'หาดลิปะน้อย',angthong:'หมู่เกาะอ่างทอง',bophut:'บ่อผุด',lamainight:'ตลาดละไม','bigb-s':'วัดพระใหญ่',plailaem:'วัดปลายแหลม'};
 const PLAYERS = [{k:'M',n:'Mandjé'},{k:'A',n:'Aude'},{k:'I',n:'Iris'}];
 const PACK = [
  ['Papiers',['Passeports (validité 6 mois)','Billets d\'avion','Réservations hôtels et bateaux','Assurance voyage','Carte bancaire sans frais à l\'étranger','Un peu d\'espèces en euros']],
@@ -270,7 +311,7 @@ window.addEventListener('hashchange', route);
 
 /* ---------- Aujourd'hui ---------- */
 function dayCard(b){
-  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${b.t} · ${b.d}</h3><span class="pill">Bangkok</span></div>
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${b.t} · ${b.d}</h3><span class="pill">Bangkok · กรุงเทพฯ</span></div>
     <ul style="margin:8px 0 0;padding-left:20px">${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
 }
 function renderToday(){
@@ -300,7 +341,7 @@ function renderPlaces(){
   $('#places').innerHTML = list.map(p=>`
    <details class="place">
     <summary><span style="font-size:1.6rem">${p.e}</span>
-      <span class="t"><b class="${S.done[p.id]?'done-t':''}">${esc(p.n)}</b><br><span class="muted">${esc(p.dest)} · ${esc(p.time)}</span></span>
+      <span class="t"><b class="${S.done[p.id]?'done-t':''}">${esc(p.n)}</b>${THAI[p.id]?` <span class="thw" style="color:var(--gold)">${THAI[p.id]}</span>`:''}<br><span class="muted">${esc(p.dest)} · ${esc(p.time)}</span></span>
       ${S.done[p.id]?'<span class="pill">Fait</span>':''}</summary>
     <div class="body">
       <div class="row">${p.tags.map(t=>`<span class="pill t-${t}">${t}</span>`).join('')}</div>
