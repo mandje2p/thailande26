@@ -140,6 +140,19 @@ th{font-size:.78rem;color:var(--muted)}
 .nums b{display:block;font-size:1.6rem;color:var(--rausch);line-height:1.1}
 .info{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .info i{font-style:normal;font-size:1.4rem}
+.scrollx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.scrollx::-webkit-scrollbar{display:none}.scrollx .chip{flex:none}
+.pts{display:inline-block;background:var(--soft);color:var(--rausch);font-weight:800;border-radius:99px;padding:1px 9px;font-size:.82rem;margin-left:4px}
+.gcard{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--shadow);width:100%}
+.gcard .ge{font-size:2rem}.gcard > span:nth-child(2){flex:1}
+.qopt{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;text-align:left;font-weight:600;min-height:48px}
+.qopt.ok{border-color:#1a9a5e;background:#dff5e8;color:#0b4a2c}.qopt.ko{border-color:#d62b2b;background:#fde4e4;color:#7a1414}
+.qopt:disabled{cursor:default}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border:1.5px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#ffd9a8,#ff9a6a);font-size:1.6rem;padding:4px;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.1;color:#2b1620}
+.mc.open{background:var(--card);color:var(--ink);font-size:.95rem}.mc.open .thw{font-size:1.25rem}.mc.m{border-color:#1a9a5e;background:#dff5e8;color:#0b4a2c}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bc{aspect-ratio:1;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:6px;font-size:.74rem;font-weight:600;line-height:1.2;display:grid;place-items:center;text-align:center}
+.bc.on{background:linear-gradient(135deg,#e61e4d,var(--rausch-2));color:#fff;border-color:transparent}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:600;padding:4px 2px}
 nav a svg{display:block;margin:0 auto 3px;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -186,12 +199,13 @@ nav a[aria-current="page"]{color:var(--rausch)}
 
 <!-- DEFIS -->
 <section class="sec" id="s-quests">
-  <h1 class="h1">Défis</h1>
-  <p class="muted" style="margin:0 0 14px">Touche une initiale pour valider un défi.</p>
+  <h1 class="h1">Défis et jeux</h1>
+  <div class="calc" id="team" style="gap:6px;padding:14px 16px;margin-bottom:14px"></div>
   <div class="people" id="people"></div>
-  <div class="bar"><i id="bar" style="width:0"></i></div>
-  <p class="muted" id="badge" style="margin:0"></p>
-  <div id="quests" style="margin-top:8px"></div>
+  <p class="muted" id="badge" style="margin:10px 0 0"></p>
+  <div class="seg scrollx" id="qtabs" style="margin:16px -20px 10px;padding:0 20px"></div>
+  <div id="quests"></div>
+  <div id="games"></div>
 </section>
 
 <!-- VALISE -->
@@ -299,14 +313,7 @@ const PLACES = [
  {id:'plailaem',dest:'Koh Samui',e:'🏮',n:'Wat Plai Laem',tags:['Culture'],time:'23 min · 9 km · à 5 min de Wat Phra Yai',m:q('Wat Plai Laem Koh Samui'),
   d:"Temple coloré au bord de l'eau, statue de Guanyin. Accès gratuit, tenue correcte."}
 ];
-const QUESTS = [
- {id:'q1',t:'Goûter un fruit inconnu',p:10},{id:'q2',t:'Marchander un souvenir et gagner',p:15},
- {id:'q3',t:'Commander en thaï (« Mai phet » compte !)',p:10},{id:'q4',t:'Manger de la street food au marché de nuit',p:10},
- {id:'q5',t:'Lever de soleil ou coucher de soleil sur la plage',p:10},{id:'q6',t:'Snorkeling : voir un poisson clown',p:20},
- {id:'q7',t:'Visiter un temple en tenue correcte',p:10},{id:'q8',t:'Trajet en tuk-tuk',p:10},
- {id:'q9',t:'Photo de famille devant le Big Buddha',p:15},{id:'q10',t:'Dire merci en thaï à 5 personnes',p:10},
- {id:'q11',t:'Se baigner dans une cascade (Phuket)',p:20},{id:'q12',t:'Repérer un gibbon ou un iguane',p:20}
-];
+
 const THAI = {khai:'เกาะไข่',rang:'เกาะรังใหญ่',sirey:'เกาะสิเหร่',laemsing:'หาดแหลมสิงห์',jungle:'เขาพระแทว',oldtown:'ย่านเมืองเก่าภูเก็ต',
  chalong:'วัดฉลอง','bigb-p':'พระใหญ่ภูเก็ต',juitui:'ศาลเจ้าจุ้ยตุ่ย',chaweng:'หาดเฉวง',lamai:'หาดละไม',choeng:'หาดเชิงมน',maenam:'หาดแม่น้ำ',
  lipanoi:'หาดลิปะน้อย',angthong:'หมู่เกาะอ่างทอง',bophut:'บ่อผุด',lamainight:'ตลาดละไม','bigb-s':'วัดพระใหญ่',plailaem:'วัดปลายแหลม'};
@@ -318,7 +325,6 @@ const PACK = [
  ['Temples',['Pantalon léger ou paréo (genoux couverts)','T-shirts ou chemises (épaules couvertes)','Foulard']],
  ['Électronique',['Adaptateur de prise','Batterie externe','Chargeurs','Carte SIM ou eSIM thaï']]
 ];
-const BADGES = [[0,'Touriste en herbe'],[30,'Explorateur de plages'],[60,'Chasseur de temples'],[100,'Roi ou reine du Pad Thaï'],[150,'Légende de Thaïlande']];
 
 
 /* ---------- État local ---------- */
@@ -460,18 +466,151 @@ document.addEventListener('click', e=>{
   const w=T.closest('[data-q]'); if(w){ const [id,k]=w.dataset.q.split('|'); S.q[id]=S.q[id]||{}; S.q[id][k]=!S.q[id][k]; save(); renderQuests(); }
 });
 
-/* ---------- Défis ---------- */
-function scores(){ const s={}; PLAYERS.forEach(p=>s[p.k]=0); QUESTS.forEach(x=>PLAYERS.forEach(p=>{ if(S.q[x.id]&&S.q[x.id][p.k]) s[p.k]+=x.p; })); return s; }
+/* ---------- Défis & jeux ---------- */
+const QD = {
+ 'Bangkok':['b',[
+  ['Monter dans un tuk-tuk',30],['Dîner au bord du fleuve Chao Phraya',20],['Prendre le bateau-bus sur le fleuve',30],['Manger un Pad Thaï de rue',20],
+  ['Goûter un mango sticky rice',20],['Traverser une grande rue de Bangkok sans stresser',30],['Photo street art à Talat Noi ou Song Wat Road',30],
+  ['Boire un jus de fruit frais pressé devant toi',20],['Visiter un temple en tenue correcte',40],["Trouver le marché flottant intérieur d'ICONSIAM",40],
+  ['Marchander à Sampeng Market et obtenir -30 %',60],['Photo de groupe au coucher du soleil sur le fleuve',40],['Commander tout un repas en thaï',80],['Goûter un insecte grillé',100]]],
+ 'Phuket':['p',[
+  ['Snorkeling aux îles Khai : voir un poisson-clown',80],['Compter 10 espèces de poissons différentes',60],['Rejoindre Haad Laem Sing par le sentier',50],
+  ['Jungle trek : repérer un gibbon',150],['Jungle trek : repérer un varan ou un iguane',80],['Se baigner sous la cascade',80],['Photo à 360° au Big Buddha',40],
+  ['Coucher de soleil depuis le Big Buddha',50],['Old Town : trouver la plus belle maison sino-portugaise',30],['Prendre un boat taxi',40],['Fruits de mer les pieds dans le sable',40],
+  ['Construire un château de sable digne de Siam',30],['Wat Chalong : faire le tour du chedi en silence',40],['Se baigner dans 3 plages différentes',100]]],
+ 'Koh Samui':['s',[
+  ['Ang Thong : faire du kayak dans le lagon',100],['Ang Thong : snorkeling parmi les récifs',80],['Ang Thong : monter au point de vue',100],['Lever de soleil à Lamai',60],
+  ['Marché de nuit de Lamai : goûter 3 plats différents',50],["Fisherman's Village le vendredi soir",40],['Wat Plai Laem : photo avec Guanyin aux 18 bras',30],
+  ['Big Buddha (Wat Phra Yai) : monter les marches',30],['Coucher de soleil à Lipa Noi',50],['Nager dans 4 plages de Samui',100],['Boire une noix de coco fraîche',20],
+  ['Massage thaï des pieds',40],['Trouver les rochers Hin Ta Hin Yai (Lamai)',60],['Vue sur Koh Phangan depuis Mae Nam',20]]],
+ 'Tout le séjour':['t',[
+  ['Dire « khop khun » à 20 personnes',60],['Goûter 10 plats différents',100],['Goûter 5 fruits tropicaux inconnus',80],['Goûter du durian (le courageux)',150],
+  ['Faire un wai respectueux à un local',20],['Une photo par jour pendant tout le séjour',150],["Compter jusqu'à 10 en thaï sans se tromper",60],
+  ['Se faire masser',50],['Repérer 5 chats de temple',50],['Acheter un souvenir pour quelqu\'un resté en France',30],['Photo des 9 réunis',100],
+  ['Se baigner dans la mer tous les jours sur les îles',150],['Cinq jours sans se plaindre de la chaleur',200],['Trouver un 7-Eleven et acheter un snack inconnu',20]]]
+};
+const QUESTS = Object.entries(QD).flatMap(([ph,[c,arr]])=>arr.map((a,i)=>({id:c+(i+1),ph,t:a[0],p:a[1]})));
+const LEVELS=[[0,'Touriste en herbe'],[100,'Voyageur curieux'],[250,'Mangeur de Pad Thaï'],[450,'Chasseur de temples'],[700,'Roi du marchandage'],[1000,'Pilote de tuk-tuk'],
+ [1400,"Plongeur d'Andaman"],[1900,'Gibbon agile'],[2500,'Naga protecteur'],[3200,'Sage de Siam'],[4000,'Légende de Thaïlande']];
+const GOALS=[[1000,'🍦 Glaces pour tout le monde'],[2500,'🍜 Le classement choisit le resto du soir'],[5000,'🏆 Diplôme officiel de Siam pour la famille']];
+const QUIZ=[
+ {id:'z1',q:'Quelle est la monnaie de la Thaïlande ?',o:['Le dong','Le baht','La roupie','Le yuan'],a:1,pts:20,ex:'Le baht (฿).'},
+ {id:'z2',q:'« Sawatdee » veut dire…',o:['Merci','Bonjour','Au revoir','Délicieux'],a:1,pts:20,ex:'Sawatdee = bonjour, avec khrap (hommes) ou kha (femmes).'},
+ {id:'z3',q:'Quel plat est fait de nouilles de riz sautées ?',o:['Tom Yum','Pad Thaï','Massaman','Som Tam'],a:1,pts:20,ex:'Le Pad Thaï, souvent avec crevettes, cacahuètes et citron vert.'},
+ {id:'z4',q:"Comment s'appelle le salut thaï, mains jointes ?",o:['Le wai','Le sawa','Le khop','Le nam'],a:0,pts:25,ex:'Le wai : plus les mains sont hautes, plus on marque le respect.'},
+ {id:'z5',q:'Quelle partie du corps est sacrée en Thaïlande ?',o:['Les mains','Les pieds','La tête','Le dos'],a:2,pts:25,ex:'La tête : on évite de toucher la tête des gens, enfants compris.'},
+ {id:'z6',q:'Dans un temple, que faut-il couvrir ?',o:['Les cheveux','Épaules et genoux','Les bras seulement','Rien'],a:1,pts:20,ex:'Épaules et genoux couverts.'},
+ {id:'z7',q:'Phuket borde quelle mer ?',o:['Mer de Chine',"Mer d'Andaman",'Mer Jaune','Mer de Java'],a:1,pts:30,ex:"La mer d'Andaman, côté ouest."},
+ {id:'z8',q:'Koh Samui se trouve dans…',o:['Le golfe de Thaïlande',"La mer d'Andaman",'Le Mékong','Le golfe du Bengale'],a:0,pts:30,ex:'Côté est, dans le golfe de Thaïlande.'},
+ {id:'z9',q:'Quel fruit est célèbre pour son odeur très forte ?',o:['Le ramboutan','Le durian','La papaye','Le litchi'],a:1,pts:20,ex:'Le durian, parfois interdit dans les hôtels.'},
+ {id:'z10',q:"Combien d'îles compte le parc d'Ang Thong ?",o:['12','27','42','100'],a:2,pts:40,ex:'42 îles, au large de Koh Samui.'},
+ {id:'z11',q:'Quelle hauteur fait le Big Buddha de Phuket ?',o:['12 m','25 m','45 m','90 m'],a:2,pts:40,ex:'45 mètres, en marbre blanc.'},
+ {id:'z12',q:'Que veut dire « Mai phet » ?',o:['Très épicé','Pas épicé','Un peu salé','Sans viande'],a:1,pts:25,ex:'Mai phet = pas épicé. Très utile !'},
+ {id:'z13',q:'Le Muay Thaï est…',o:['Une danse','Un massage','La boxe thaïe','Un plat'],a:2,pts:20,ex:"La boxe thaïe, « l'art des huit membres »."},
+ {id:'z14',q:"Un tuk-tuk, c'est…",o:['Un bateau','Un taxi à trois roues','Un train','Un marché'],a:1,pts:20,ex:'Un taxi à trois roues. Négocie le prix avant de monter.'},
+ {id:'z15',q:'Quel ancien nom portait la Thaïlande ?',o:['Siam','Annam','Birmanie','Ceylan'],a:0,pts:30,ex:"Siam, jusqu'en 1939."},
+ {id:'z16',q:'En 2026, quelle année est-ce en Thaïlande ?',o:['2026','2569','1405','2300'],a:1,pts:40,ex:"2569 : l'ère bouddhiste ajoute 543 ans."},
+ {id:'z17',q:'Songkran, le nouvel an thaï, c\'est…',o:["Une bataille d'eau",'Un feu d\'artifice','Une course de bateaux','Une fête des lanternes'],a:0,pts:30,ex:"Une immense bataille d'eau, en avril."},
+ {id:'z18',q:'« Aroy mak » veut dire…',o:['Merci beaucoup','Très bon','Trop cher','Encore'],a:1,pts:25,ex:'Aroy mak = très bon. Dis-le au cuisinier !'},
+ {id:'z19',q:'Wat Arun est surnommé…',o:["Le temple de l'aube",'Le temple d\'or','Le temple du lotus','Le temple blanc'],a:0,pts:40,ex:"Le temple de l'aube, sur le fleuve à Bangkok."},
+ {id:'z20',q:'Comment dit-on « 3 » en thaï ?',o:['Nueng','Song','Sam','Si'],a:2,pts:30,ex:'๓ = sam. (nueng 1, song 2, sam 3, si 4)'}
+];
+const MEMO=[['สวัสดี','Bonjour'],['ขอบคุณ','Merci'],['ไม่เผ็ด','Pas épicé'],['อร่อย','Délicieux'],['ช้าง','Éléphant'],['น้ำ','Eau']];
+const BINGO=['Un moine en robe orange','Un chat de temple','Un éléphant','Un tuk-tuk coloré','Un 7-Eleven','Un varan','Un coucher de soleil rouge','Une noix de coco fraîche',
+ 'Une maison des esprits','3 personnes sur un scooter','Un bateau longtail','Un poisson-clown','Une statue dorée','Un fruit du dragon','Un marché flottant','Une enseigne 100 % thaï'];
+S.qz=S.qz||{}; S.mm=S.mm||{}; S.bg=S.bg||{}; S.qtab=S.qtab||'Bangkok'; S.who=S.who||'M'; S.gm=S.gm||null;
+const LINES=(()=>{const L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);return L})();
+function bingoInfo(k){const m=S.bg[k]||{};const n=Object.values(m).filter(Boolean).length;const ln=LINES.filter(l=>l.every(i=>m[i])).length;return{n,ln,pts:n*15+ln*60+(n===16?200:0)}}
+const memoPts=k=>{const c=S.mm[k]||0;return c?50+Math.min(c-1,4)*10:0};
+const quizPts=k=>{const m=S.qz[k]||{};return QUIZ.reduce((a,q)=>a+(m[q.id]===true?q.pts:0),0)};
+const questPts=k=>QUESTS.reduce((a,x)=>a+((S.q[x.id]&&S.q[x.id][k])?x.p:0),0);
+const total=k=>questPts(k)+quizPts(k)+memoPts(k)+bingoInfo(k).pts;
+const levelOf=p=>{let i=0;LEVELS.forEach((l,j)=>{if(p>=l[0])i=j});return i};
+let G={cur:null,fb:null,mem:null};
 function renderQuests(){
-  const s=scores();
-  $('#people').innerHTML = PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k]).map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.a}</div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">pts</span></div>`).join('');
-  const lead=PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k])[0], pts=s[lead.k];
-  const next = BADGES.find(b=>b[0]>pts), cur = BADGES.filter(b=>pts>=b[0]).pop();
-  $('#bar').style.width = (next? Math.min(100,(pts-cur[0])/(next[0]-cur[0])*100) : 100)+'%';
-  $('#badge').textContent = pts>0 ? `${lead.n} en tête : ${cur[1]}${next?` · prochain titre à ${next[0]} pts`:''}` : "Aucun point pour l'instant. Le premier défi est à toi.";
-  $('#quests').innerHTML = QUESTS.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b><br><span class="muted">${x.p} points</span></div>
+  const tot={};PLAYERS.forEach(p=>tot[p.k]=total(p.k));
+  const team=Object.values(tot).reduce((a,b)=>a+b,0);
+  const nx=GOALS.find(g=>g[0]>team), pv=[...GOALS].reverse().find(g=>g[0]<=team), base=pv?pv[0]:0;
+  $('#team').innerHTML=`<div class="row" style="justify-content:space-between"><b>Score d'équipe</b><b style="color:var(--rausch)">${fmt(team,0)} pts</b></div>
+   <div class="bar" style="margin:2px 0"><i style="width:${nx?Math.round((team-base)/(nx[0]-base)*100):100}%"></i></div>
+   <div class="muted">${nx?`Prochaine récompense à ${fmt(nx[0],0)} pts : ${nx[1]}`:'Toutes les récompenses sont débloquées !'}${pv?`<br>Débloqué : ${pv[1]}`:''}</div>`;
+  const rank=PLAYERS.slice().sort((a,b)=>tot[b.k]-tot[a.k]);
+  $('#people').innerHTML=rank.map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.a}</div><span class="muted">${p.n}</span><b>${fmt(tot[p.k],0)}</b><span class="muted">Niv. ${levelOf(tot[p.k])+1}</span></div>`).join('');
+  const ld=rank[0], pts=tot[ld.k], lv=levelOf(pts), nl=LEVELS[lv+1];
+  $('#badge').innerHTML = pts>0 ? `<b>${ld.n}</b> en tête : niveau ${lv+1}, ${LEVELS[lv][1]}${nl?` · prochain titre à ${fmt(nl[0],0)} pts (${nl[1]})`:''}` : "Aucun point pour l'instant. Le premier défi est à toi.";
+  $('#qtabs').innerHTML=['Bangkok','Phuket','Koh Samui','Tout le séjour','Jeux'].map(t=>`<button class="chip" data-qtab="${t}" aria-pressed="${S.qtab===t}">${t==='Jeux'?'🎮 Jeux':t}</button>`).join('');
+  const jeux=S.qtab==='Jeux';
+  $('#quests').style.display=jeux?'none':''; $('#games').style.display=jeux?'':'none';
+  if(jeux){ renderGames(); return; }
+  const list=QUESTS.filter(x=>x.ph===S.qtab), done=list.filter(x=>PLAYERS.some(p=>S.q[x.id]&&S.q[x.id][p.k])).length;
+  $('#quests').innerHTML=`<p class="muted" style="margin:0">${done} défi${done>1?'s':''} sur ${list.length} relevé${done>1?'s':''} par au moins une personne · ${fmt(list.reduce((a,x)=>a+x.p,0),0)} pts à gagner</p>`+
+   list.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b> <span class="pts">+${x.p}</span></div>
     <div class="who">${PLAYERS.map(p=>{const on=!!(S.q[x.id]&&S.q[x.id][p.k]);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
 }
+/* jeux */
+function whoBar(){return `<div class="seg scrollx" style="margin:0 -20px 12px;padding:0 20px">${PLAYERS.map(p=>`<button class="chip" data-who="${p.k}" aria-pressed="${S.who===p.k}">${p.n}</button>`).join('')}</div>`}
+function renderGames(){
+  const k=S.who, pl=PLAYERS.find(p=>p.k===k); let h='';
+  if(!S.gm){
+    const qa=QUIZ.filter(q=>(S.qz[k]||{})[q.id]!==undefined).length, bi=bingoInfo(k);
+    h=`<p class="muted" style="margin:0 0 8px">Choisis qui joue, puis un jeu. Les points vont à ${pl.n}.</p>${whoBar()}
+    <div class="stack">
+     <button class="gcard" data-gm="quiz"><span class="ge">🧠</span><span><b>Quiz Thaïlande</b><br><span class="muted">${QUIZ.length} questions, 20 à 40 pts chacune. Une seule chance par question. ${qa}/${QUIZ.length} jouées.</span></span><span class="pts">${quizPts(k)}</span></button>
+     <button class="gcard" data-gm="memo"><span class="ge">🃏</span><span><b>Mémo des mots thaï</b><br><span class="muted">Retrouve les paires thaï / français. 50 pts la première victoire, puis 10 pts (5 fois max). ${S.mm[k]||0} victoire(s).</span></span><span class="pts">${memoPts(k)}</span></button>
+     <button class="gcard" data-gm="bingo"><span class="ge">🎯</span><span><b>Bingo du voyage</b><br><span class="muted">16 choses à repérer : 15 pts chacune, 60 pts par ligne, 200 pts la grille complète. ${bi.n}/16.</span></span><span class="pts">${bi.pts}</span></button>
+    </div>`;
+  } else if(S.gm==='quiz'){
+    const m=S.qz[k]||{};
+    let q=G.cur?QUIZ.find(x=>x.id===G.cur):QUIZ.find(x=>m[x.id]===undefined);
+    const nb=QUIZ.filter(x=>m[x.id]!==undefined).length;
+    h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}`;
+    if(!q) h+=`<div class="calc"><b style="font-size:1.2rem">Quiz terminé pour ${pl.n} !</b><span>${quizPts(k)} points gagnés sur ${QUIZ.reduce((a,x)=>a+x.pts,0)}.</span></div>`;
+    else{
+      G.cur=q.id;
+      h+=`<div class="calc"><span class="muted">Question ${nb+(G.fb?0:1)} sur ${QUIZ.length} · ${q.pts} pts</span><b style="font-size:1.25rem">${esc(q.q)}</b>
+       ${q.o.map((o,i)=>{let c='qopt';if(G.fb){if(i===q.a)c+=' ok';else if(i===G.fb.sel)c+=' ko'}return `<button class="${c}" data-qa="${i}" ${G.fb?'disabled':''}>${esc(o)}</button>`}).join('')}
+       ${G.fb?`<div><b>${G.fb.sel===q.a?`Bravo ! +${q.pts} pts`:'Raté !'}</b><br>${esc(q.ex)}</div><button class="btn go" data-qn="1">Question suivante</button>`:''}</div>`;
+    }
+  } else if(S.gm==='memo'){
+    h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}`;
+    if(!G.mem) newMemo();
+    const M=G.mem, won=M.cards.every(c=>c.m);
+    h+=`<div class="muted" style="margin-bottom:8px">Coups : ${M.moves}${won?` · Gagné ! ${M.gain?'+'+M.gain+' pts':'Plus de points sur cette partie'}`:''}</div>
+     <div class="mem">${M.cards.map((c,i)=>{const open=c.f||c.m;return `<button class="mc${open?' open':''}${c.m?' m':''}" data-mem="${i}" ${open?'disabled':''} aria-label="${open?esc(c.t):'Carte cachée'}">${open?`<span class="${c.th?'thw':''}">${esc(c.t)}</span>`:'🌴'}</button>`}).join('')}</div>
+     ${won?'<div style="margin-top:12px"><button class="btn go" data-memnew="1">Rejouer</button></div>':''}`;
+  } else {
+    const m=S.bg[k]||{}, bi=bingoInfo(k);
+    h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}
+     <div class="muted" style="margin-bottom:8px">${bi.n}/16 repérés · ${bi.ln} ligne${bi.ln>1?'s':''} · <b>${bi.pts} pts</b></div>
+     <div class="bgrid">${BINGO.map((t,i)=>`<button class="bc${m[i]?' on':''}" data-bg="${i}" aria-pressed="${!!m[i]}">${esc(t)}</button>`).join('')}</div>`;
+  }
+  $('#games').innerHTML=h;
+}
+function newMemo(){
+  const cards=[];MEMO.forEach((p,i)=>{cards.push({p:i,t:p[0],th:true,f:false,m:false});cards.push({p:i,t:p[1],th:false,f:false,m:false})});
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+  G.mem={cards,first:null,lock:false,moves:0,gain:0};
+}
+document.addEventListener('click',e=>{
+  const T=e.target, c=x=>T.closest(x);
+  let el;
+  if(el=c('[data-qtab]')){ S.qtab=el.dataset.qtab; save(); renderQuests(); return; }
+  if(el=c('[data-who]')){ S.who=el.dataset.who; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
+  if(el=c('[data-gm]')){ S.gm=el.dataset.gm||null; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
+  if(el=c('[data-qa]')){ const k=S.who, q=QUIZ.find(x=>x.id===G.cur); if(!q||G.fb) return; const sel=+el.dataset.qa;
+    S.qz[k]=S.qz[k]||{}; S.qz[k][q.id]=(sel===q.a); G.fb={sel}; save(); renderQuests(); return; }
+  if(el=c('[data-qn]')){ G.cur=null;G.fb=null; renderQuests(); return; }
+  if(el=c('[data-memnew]')){ G.mem=null; renderQuests(); return; }
+  if(el=c('[data-mem]')){ const M=G.mem; if(!M||M.lock) return; const i=+el.dataset.mem, cd=M.cards[i]; if(cd.f||cd.m) return;
+    cd.f=true;
+    if(M.first===null){ M.first=i; }
+    else{ M.moves++; const a=M.cards[M.first]; M.first=null;
+      if(a.p===cd.p){ a.m=cd.m=true; a.f=cd.f=false;
+        if(M.cards.every(x=>x.m)){ const k=S.who; S.mm[k]=(S.mm[k]||0)+1; const n=S.mm[k]; M.gain= n===1?50:(n<=5?10:0); save(); }
+      } else { M.lock=true; renderQuests(); setTimeout(()=>{a.f=false;cd.f=false;M.lock=false;renderQuests()},850); return; } }
+    renderQuests(); return; }
+  if(el=c('[data-bg]')){ const k=S.who,i=+el.dataset.bg; S.bg[k]=S.bg[k]||{}; S.bg[k][i]=!S.bg[k][i]; save(); renderQuests(); return; }
+});
 
 /* ---------- Valise ---------- */
 function renderPack(){
