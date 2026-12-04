@@ -5,207 +5,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thaïlande 2026</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c2306b">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thaïlande">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Plan : or de temple, vermillon, jade et nuit pourpre. Bandeau lai thai, silhouette de prang au coucher du soleil. */
+/* Plan : look Airbnb (blanc, grandes cartes arrondies, rose vif, barre de catégories, fiche en tiroir) avec une touche thaï : or de temple, écriture thaï, scènes illustrées. */
 :root{
-  --bg:#fbf1da; --card:#fffaf0; --ink:#2b1620; --muted:#7a5f55; --line:#e8d5a8;
-  --sea:#0f7a5c; --sea-soft:#d8efe3; --coral:#c8321e; --sun:#d49a22; --gold:#b9801a;
-  --on-sea:#fff; --on-coral:#fff;
-  --display:'Kanit','Sarabun',system-ui,sans-serif;
-  --body:'Sarabun','Kanit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#ffffff; --card:#ffffff; --soft:#f7f7f7; --ink:#222222; --muted:#6a6a6a; --line:#e6e6e6;
+  --rausch:#ff385c; --rausch-2:#d70466; --rausch-2:#d70466; --gold:#b9801a; --jade:#0f7a5c; --shadow:0 6px 20px rgba(0,0,0,.10);
+  --font:'Figtree','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#150b22; --card:#241238; --ink:#f7ecd6; --muted:#c5a9b8; --line:#41255e;
-  --sea:#4fd1a1; --sea-soft:#17382f; --coral:#ff7a5c; --sun:#f2c14e; --gold:#f2c14e;
-  --on-sea:#06251b; --on-coral:#2a0d06; color-scheme:dark}}
+  --bg:#121212; --card:#1c1c1c; --soft:#262626; --ink:#f5f5f5; --muted:#a8a8a8; --line:#333;
+  --rausch:#ff5a78; --gold:#f2c14e; --jade:#4fd1a1; --shadow:0 6px 20px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#150b22; --card:#241238; --ink:#f7ecd6; --muted:#c5a9b8; --line:#41255e;
-  --sea:#4fd1a1; --sea-soft:#17382f; --coral:#ff7a5c; --sun:#f2c14e; --gold:#f2c14e;
-  --on-sea:#06251b; --on-coral:#2a0d06; color-scheme:dark}
+  --bg:#121212; --card:#1c1c1c; --soft:#262626; --ink:#f5f5f5; --muted:#a8a8a8; --line:#333;
+  --rausch:#ff5a78; --gold:#f2c14e; --jade:#4fd1a1; --shadow:0 6px 20px rgba(0,0,0,.5); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
-  padding:0 16px calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-main{max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top))}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:2rem;font-weight:800;color:var(--coral)}
-h2{font-size:1.35rem;font-weight:700;margin:22px 0 10px}
-h3{font-size:1.05rem;font-weight:700}
-a{color:var(--sea)}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rausch);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
 .sec{display:none}.sec.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:14px 16px}
-.stack{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .muted{color:var(--muted);font-size:.9rem}
-.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sea-soft);color:var(--sea)}
-.pill.t-Restaurant{background:#fde1d8;color:#b23a18}.pill.t-Culture{background:#f7e8bd;color:#7a5a00}
-.pill.t-Nature{background:#dcefd0;color:#3b6b1c}.pill.t-Snorkeling{background:#d4e6fb;color:#24558f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.t-Restaurant{background:#4a2517;color:#ffb097}
-:root:not([data-theme="light"]) .pill.t-Culture{background:#463a12;color:#f6d77a}
-:root:not([data-theme="light"]) .pill.t-Nature{background:#23381a;color:#a9d68a}
-:root:not([data-theme="light"]) .pill.t-Snorkeling{background:#1b3350;color:#9cc6f2}}
-.hero{position:relative;overflow:hidden;border-radius:20px;margin-top:8px;color:#fff;min-height:280px;
-  background:linear-gradient(180deg,#ffb347 0%,#ff6b4a 40%,#c2306b 72%,#5b1f6b 100%);border:2px solid var(--gold)}
-.hero .scene{position:absolute;left:0;bottom:0;width:100%;height:100%}
-.hero-txt{position:relative;padding:18px 20px;text-shadow:0 1px 6px rgba(60,10,40,.45);max-width:62%}
-.hero .th{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.2}
-.hero .big{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1}
-.hero p{margin:6px 0 0;font-weight:500}
-.lai{height:14px;margin:14px 0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M14 1 L21 7 L14 13 L7 7Z' fill='none' stroke='%23c8932b' stroke-width='1.4'/><circle cx='14' cy='7' r='1.8' fill='%23c8321e'/><path d='M0 7h4M24 7h4' stroke='%23c8932b' stroke-width='1.4'/></svg>") repeat-x center}
-h2 .th,.eb{display:block;font-family:var(--display);font-weight:500;font-size:.8em;color:var(--gold);letter-spacing:.02em}
-.hdr-th{font-family:var(--display);color:var(--gold);font-weight:500;text-align:right;line-height:1.2}
-.thw{font-family:var(--display);font-size:1.05rem;color:var(--ink)}
-.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.nums div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--bg)}
-.nums b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--coral);line-height:1.1}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;
-  padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;font-weight:600;font-size:.9rem}
-.btn.go{background:var(--sea);border-color:var(--sea);color:var(--on-sea)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.88rem;cursor:pointer}
+.th{font-family:var(--font);color:var(--gold);font-weight:600}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
+.pill-search{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:99px;
+  padding:9px 10px 9px 18px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:var(--card);text-decoration:none}
+.pill-search .t{flex:1;min-width:0}
+.pill-search b{display:block;font-size:.92rem;font-weight:700}
+.pill-search span{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill-search .jbadge{color:#fff;font-size:.9rem;display:inline-block}
+.jbadge{background:linear-gradient(90deg,#e61e4d,var(--rausch-2));color:#fff;font-weight:800;border-radius:99px;padding:8px 14px;font-size:.9rem}
+.lai{height:12px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'><path d='M14 1 L21 6 L14 11 L7 6Z' fill='none' stroke='%23c8932b' stroke-width='1.2'/><circle cx='14' cy='6' r='1.5' fill='%23ff385c'/><path d='M0 6h4M24 6h4' stroke='%23c8932b' stroke-width='1.2'/></svg>") repeat-x center;margin:6px 0 0}
+/* titres */
+.h1{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
+.h2{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:28px 0 12px}
+.h2 .th{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+/* grandes cartes image */
+.img{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
+.img svg{position:absolute;inset:0;width:100%;height:100%}
+.heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:0}
+.heart svg{position:static;width:22px;height:22px;fill:rgba(0,0,0,.35);stroke:#fff;stroke-width:2}
+.heart[aria-pressed="true"] svg{fill:var(--rausch);stroke:var(--rausch)}
+.badge{position:absolute;left:12px;top:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:.78rem;border-radius:99px;padding:5px 11px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.listing{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
+.listing .meta{padding:10px 2px 0;display:flex;justify-content:space-between;gap:10px}
+.listing b{font-weight:700;display:block}
+.listing .sub{display:block;color:var(--muted);font-size:.92rem}
+.listing .done{font-size:.8rem;color:var(--jade);font-weight:700;white-space:nowrap}
+.grid{display:grid;gap:26px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* voyage */
+.trip{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:var(--shadow);color:#fff}
+.trip svg{position:absolute;inset:0;width:100%;height:100%}
+.trip .ov{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-start;text-shadow:0 1px 8px rgba(60,10,40,.5)}
+.trip .big{font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.trip .tt{font-size:1.5rem;font-weight:600}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail > *{flex:none;width:62%;max-width:260px;scroll-snap-align:start;min-width:0}
+.step .img{aspect-ratio:1/1}
+.day{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day .d{flex:none;width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;font-size:.95rem}
+.day .d small{display:block;font-weight:600;color:var(--muted);font-size:.68rem}
+.day ul{margin:4px 0 0;padding-left:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);background:var(--card);border-radius:12px;
+  padding:12px 18px;min-height:46px;font-weight:700;text-decoration:none;font-size:.95rem}
+.btn.go{border:0;color:#fff;background:linear-gradient(90deg,#e61e4d,#e31c5f,var(--rausch-2))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* explorer */
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 20px 0;margin:0 -20px;border-bottom:1px solid var(--line)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:6px 14px 10px;color:var(--muted);font-weight:600;font-size:.78rem;text-align:center}
+.cat i{display:block;font-style:normal;font-size:1.5rem;line-height:1.3;filter:grayscale(.6);opacity:.75}
+.cat[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cat[aria-pressed="true"] i{filter:none;opacity:1}
+.seg{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-weight:600;font-size:.88rem}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-details.place{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px}
-details.place summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
-details.place summary::-webkit-details-marker{display:none}
-details.place .t{flex:1;min-width:0}
-details.place .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
-.done-t{text-decoration:line-through;opacity:.6}
-.check{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
-.check input{width:22px;height:22px;accent-color:var(--sea);flex:none}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.score div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.score b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;color:var(--coral)}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:5;background:var(--ink);color:var(--bg);
+  border-radius:99px;padding:13px 20px;font-weight:700;text-decoration:none;box-shadow:var(--shadow);display:none}
+.fab.on{display:inline-flex;gap:8px;align-items:center}
+/* tiroir fiche */
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet .p{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:94%;overflow-y:auto;background:var(--bg);
+  border-radius:24px 24px 0 0;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.sheet .p .img{border-radius:24px 24px 0 0;aspect-ratio:16/11}
+.sheet .x{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2;line-height:1}
+.sheet .c{padding:18px 20px}
+.sheet .cta{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;justify-content:center;max-width:720px;margin:0 auto}
+.sheet .cta .btn{flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tag{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
+/* défis, valise, outils */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.person{border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.av{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font-weight:800}
+.person b{display:block;font-size:1.7rem;line-height:1.1}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e61e4d,var(--rausch-2));border-radius:99px}
+.quest{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.quest .q{flex:1;min-width:170px}
 .who{display:flex;gap:6px}
-.who button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.who button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
-.calc input{width:100%;font-size:1.6rem;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-variant-numeric:tabular-nums}
-.calc label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.who button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.who button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.check{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+.check input{appearance:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:50%;flex:none;display:grid;place-items:center;margin:0}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"✓";color:var(--bg);font-size:.85rem;font-weight:800}
+.dn{text-decoration:line-through;color:var(--muted)}
+.calc{border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.calc label{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.calc input{width:100%;font:inherit;font-size:1.7rem;font-weight:700;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc input:focus{border-color:var(--ink);outline:2px solid var(--ink)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:.8rem;color:var(--muted)}
-.thai td:nth-child(2){color:var(--sea);font-weight:600}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
-  padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;padding:6px 2px;border-radius:10px}
-nav a svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
-@media (prefers-reduced-motion:no-preference){.hero{animation:rise .5s ease both}@keyframes rise{from{transform:translateY(6px);opacity:.6}}}
+td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.78rem;color:var(--muted)}
+.thw{font-size:1.1rem;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.nums div{border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:.82rem;color:var(--muted)}
+.nums b{display:block;font-size:1.6rem;color:var(--rausch);line-height:1.1}
+.info{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.info i{font-style:normal;font-size:1.4rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:600;padding:4px 2px}
+nav a svg{display:block;margin:0 auto 3px;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current="page"]{color:var(--rausch)}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.sheet.on .p{animation:up .25s ease}@keyframes up{from{transform:translateY(40px);opacity:.5}}}
 </style>
 </head>
 <body>
-<main>
-<header class="row" style="justify-content:space-between;margin-bottom:4px;align-items:flex-end">
-  <div><h1>Thaïlande 2026</h1><span class="muted">Phuket · Koh Samui · Bangkok</span></div>
-  <div class="hdr-th">ประเทศไทย<br>๒๕๖๙</div>
-</header>
-
-<!-- AUJOURD'HUI -->
-<section class="sec on" id="s-today">
-  <div class="hero"><svg class="scene" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><g id="prang"><path d="M290 38L292 50L296 56L294 64L300 70L297 80L306 88L300 100L312 110L304 124L322 136L322 190L258 190L258 136L276 124L268 110L280 100L274 88L283 80L280 70L286 64L284 56L288 50Z"/><path d="M290 38V24" stroke="#2a0f3a" stroke-width="2.5"/></g>
-  <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d7a80"/><stop offset="1" stop-color="#0a3548"/></linearGradient></defs>
-  <circle cx="290" cy="150" r="38" fill="#ffd36a" opacity=".95"/>
-  <g fill="#2a0f3a">
-   <use href="#prang" transform="translate(222 190) scale(.58) translate(-290 -190)"/>
-   <use href="#prang" transform="translate(360 190) scale(.5) translate(-290 -190)"/>
-   <use href="#prang"/>
-   <path d="M20 190Q24 150 34 116" stroke="#2a0f3a" stroke-width="5" fill="none"/>
-   <path d="M34 116Q8 100 -8 116Q18 106 34 116ZM34 116Q60 96 82 112Q56 106 34 116ZM34 116Q22 90 40 78Q34 98 34 116ZM34 116Q50 128 70 134Q46 128 34 116Z"/>
-  </g>
-  <rect y="186" width="400" height="44" fill="url(#wt)"/>
-  <g stroke="#ffd36a" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M266 194H314M274 202H306M282 210H298"/></g>
-  <g fill="#2a0f3a" stroke="#2a0f3a">
-   <path d="M60 192Q100 208 148 190L151 185Q100 198 58 184Z" stroke="none"/>
-   <path d="M58 184Q50 172 48 162" stroke-width="3" fill="none"/>
-   <path d="M92 184L124 184L119 172L97 172Z" stroke="none"/>
-   <path d="M146 190L190 202" stroke-width="2.5"/>
-  </g>
-  <circle cx="48" cy="161" r="3" fill="#ffd36a"/><circle cx="52" cy="167" r="2.5" fill="#e8483a"/><circle cx="45" cy="168" r="2.5" fill="#fff"/>
-</svg><div class="hero-txt"><div class="th">สวัสดี</div><div class="big" id="cd-big">–</div><p id="cd-txt"></p></div></div>
+<div class="top">
+  <a class="pill-search" href="#trip" aria-label="Retour au voyage">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="t"><b>Thaïlande · 20 déc. 2026</b><span>Phuket · Koh Samui · Bangkok · ประเทศไทย</span></span>
+    <span class="jbadge" id="jb">J-?</span>
+  </a>
   <div class="lai" aria-hidden="true"></div>
-  <h2><span class="th">วันนี้</span><span id="today-h">Programme du jour</span></h2>
-  <div id="today" class="stack"></div>
-  <h2><span class="th">กรุงเทพฯ</span>Les 4 jours à Bangkok</h2>
-  <div id="bkk" class="stack"></div>
-  <h2><span class="th">แผนที่</span>Cartes interactives</h2>
+</div>
+
+<main class="wrap">
+<!-- VOYAGE -->
+<section class="sec on" id="s-trip">
+  <h1 class="h1">Votre voyage</h1>
+  <div class="trip" id="trip-hero"></div>
+  <div class="h2"><span class="th">เส้นทาง</span>Étapes</div>
+  <div class="rail" id="steps"></div>
+  <div class="h2" id="today-wrap"><span class="th">วันนี้</span><span id="today-h">Programme du jour</span></div>
+  <div id="today"></div>
+  <div class="h2"><span class="th">กรุงเทพฯ</span>Programme à Bangkok</div>
+  <div id="bkk"></div>
+  <div class="h2"><span class="th">แผนที่</span>Cartes interactives</div>
   <div class="row">
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg" target="_blank" rel="noopener">Carte Phuket</a>
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA" target="_blank" rel="noopener">Carte Koh Samui</a>
   </div>
 </section>
 
-<!-- LIEUX -->
-<section class="sec" id="s-places">
-  <h2 style="margin-top:6px"><span class="th">สถานที่</span>Lieux à voir</h2>
-  <div class="chips" id="f-dest"></div>
-  <div class="chips" id="f-tag"></div>
-  <p class="muted" id="places-count"></p>
-  <div class="stack" id="places"></div>
+<!-- EXPLORER -->
+<section class="sec" id="s-explore">
+  <div class="cats" id="cats"></div>
+  <div class="seg" id="dest"></div>
+  <p class="muted" id="count" style="margin:-6px 0 14px"></p>
+  <div class="grid" id="places"></div>
 </section>
 
 <!-- DEFIS -->
 <section class="sec" id="s-quests">
-  <h2 style="margin-top:6px"><span class="th">ภารกิจ</span>Défis de la famille</h2>
-  <p class="muted">Touche une initiale pour valider un défi. Les points se cumulent par personne.</p>
-  <div class="score" id="score"></div>
-  <p id="badge" class="muted" style="margin:10px 0 0"></p>
-  <div class="stack" id="quests" style="margin-top:12px"></div>
+  <h1 class="h1">Défis</h1>
+  <p class="muted" style="margin:0 0 14px">Touche une initiale pour valider un défi.</p>
+  <div class="people" id="people"></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <p class="muted" id="badge" style="margin:0"></p>
+  <div id="quests" style="margin-top:8px"></div>
 </section>
 
 <!-- VALISE -->
 <section class="sec" id="s-pack">
-  <h2 style="margin-top:6px"><span class="th">กระเป๋า</span>Valise et papiers</h2>
-  <p class="muted" id="pack-prog"></p>
+  <h1 class="h1">Valise et papiers</h1>
+  <div class="bar"><i id="pbar" style="width:0"></i></div>
+  <p class="muted" id="pack-prog" style="margin:0 0 6px"></p>
   <div id="pack"></div>
 </section>
 
 <!-- OUTILS -->
 <section class="sec" id="s-tools">
-  <h2 style="margin-top:6px"><span class="th">บาท</span>Baht ⇄ Euro</h2>
-  <div class="card calc stack">
+  <h1 class="h1">Outils</h1>
+  <div class="h2" style="margin-top:14px"><span class="th">บาท</span>Baht ⇄ Euro</div>
+  <div class="calc">
     <div><label for="thb">Bahts (฿)</label><input id="thb" inputmode="decimal" placeholder="0"></div>
     <div><label for="eur">Euros (€)</label><input id="eur" inputmode="decimal" placeholder="0"></div>
-    <div class="row"><label for="rate" class="muted" style="margin:0;text-transform:none;letter-spacing:0">1 € =</label>
-      <input id="rate" inputmode="decimal" style="width:100px;font-size:1.1rem;padding:6px 10px"> <span class="muted">฿ (taux modifiable, à mettre à jour avant le départ)</span></div>
+    <div class="row"><label for="rate" style="margin:0">1 € =</label>
+      <input id="rate" inputmode="decimal" style="width:100px;font-size:1.1rem;padding:8px 10px"> <span class="muted">฿ (taux modifiable)</span></div>
     <table><thead><tr><th>Bahts</th><th>Euros</th></tr></thead><tbody id="quick"></tbody></table>
   </div>
-
-  <h2><span class="th">ภาษาไทย</span>Quelques mots de thaï</h2>
-  <div class="card"><table class="thai"><tbody>
-    <tr><td>Bonjour</td><td><span class="thw">สวัสดีครับ / ค่ะ</span><br>Sawatdee khrap / kha</td></tr>
-    <tr><td>Merci</td><td><span class="thw">ขอบคุณครับ / ค่ะ</span><br>Khop khun khrap / kha</td></tr>
-    <tr><td>Combien ça coûte ?</td><td><span class="thw">เท่าไหร่</span><br>Tao rai ?</td></tr>
-    <tr><td>Pas épicé s'il vous plaît</td><td><span class="thw">ไม่เผ็ด</span><br>Mai phet</td></tr>
-    <tr><td>C'est délicieux</td><td><span class="thw">อร่อยมาก</span><br>Aroy mak</td></tr>
-    <tr><td>Non merci</td><td><span class="thw">ไม่เอา</span><br>Mai ao</td></tr>
-    <tr><td>Les toilettes ?</td><td><span class="thw">ห้องน้ำอยู่ที่ไหน</span><br>Hong nam yu tee nai ?</td></tr>
-  </tbody></table>
-  <p class="muted" style="margin:8px 0 0">Les hommes terminent par « khrap », les femmes par « kha ».</p></div>
-
-  <h2><span class="th">ตัวเลข</span>Les chiffres</h2>
-  <div class="nums"><div><b>๑</b>1 · nueng</div><div><b>๒</b>2 · song</div><div><b>๓</b>3 · sam</div><div><b>๔</b>4 · si</div><div><b>๕</b>5 · ha</div><div><b>๖</b>6 · hok</div><div><b>๗</b>7 · chet</div><div><b>๘</b>8 · paet</div><div><b>๙</b>9 · kao</div><div><b>๑๐</b>10 · sip</div><div><b>๒๐</b>20 · yi sip</div><div><b>๑๐๐</b>100 · nueng roi</div></div>
-
-  <h2><span class="th">ควรรู้</span>Bon à savoir</h2>
-  <div class="card stack">
-    <div><b>Temples</b> : épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div>
-    <div><b>Tuk-tuk et taxis</b> : fixe le prix avant de monter, ou exige le compteur.</div>
-    <div><b>Plages</b> : transats et parasols se louent sur place (compte environ 400 ฿ pour 4 transats à Haad Laem Sing).</div>
-  </div>
+  <div class="h2"><span class="th">ภาษาไทย</span>Quelques mots de thaï</div>
+  <table id="phr"></table>
+  <p class="muted">Les hommes terminent par « khrap », les femmes par « kha ».</p>
+  <div class="h2"><span class="th">ตัวเลข</span>Les chiffres</div>
+  <div class="nums" id="nums"></div>
+  <div class="h2"><span class="th">ควรรู้</span>Bon à savoir</div>
+  <div class="info"><i>🛕</i><div><b>Temples</b><br>Épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div></div>
+  <div class="info"><i>🛺</i><div><b>Tuk-tuk et taxis</b><br>Fixe le prix avant de monter, ou exige le compteur.</div></div>
+  <div class="info"><i>🏖️</i><div><b>Plages</b><br>Transats et parasols se louent sur place (environ 400 ฿ pour 4 à Haad Laem Sing).</div></div>
 </section>
 </main>
 
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Afficher la carte</a>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail du lieu">
+  <div class="bd" id="bd"></div>
+  <div class="p" id="sp"></div>
+</div>
+
 <nav id="nav" aria-label="Sections">
-  <a href="#today" data-s="today"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Aujourd'hui</a>
-  <a href="#places" data-s="places"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lieux</a>
+  <a href="#trip" data-s="trip"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Voyage</a>
+  <a href="#explore" data-s="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explorer</a>
   <a href="#quests" data-s="quests"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Défis</a>
   <a href="#pack" data-s="pack"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 8V5a3 3 0 0 1 6 0v3M5 13h14"/></svg>Valise</a>
   <a href="#tools" data-s="tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Outils</a>
@@ -291,108 +320,180 @@ const PACK = [
 ];
 const BADGES = [[0,'Touriste en herbe'],[30,'Explorateur de plages'],[60,'Chasseur de temples'],[100,'Roi ou reine du Pad Thaï'],[150,'Légende de Thaïlande']];
 
+
 /* ---------- État local ---------- */
-let S = {done:{},pack:{},q:{},rate:37,dest:'Toutes',tag:'Tous'};
+let S = {done:{},fav:{},pack:{},q:{},rate:37,dest:'Toutes',tag:'Tous'};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('thai26')||'{}')); }catch(e){}
+S.fav = S.fav||{};
 const save = () => { try{ localStorage.setItem('thai26', JSON.stringify(S)); }catch(e){} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:d}) : '';
+const hash = s => [...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 
-/* ---------- Navigation par hash ---------- */
-const TABS = ['today','places','quests','pack','tools'];
+/* ---------- Scènes illustrées (pas de photos : hors-ligne et gratuit) ---------- */
+const PAL = {
+ beach:[['#7fd6e8','#fde7bd','#1ab4c4','#0b7c9a','#f3d9a4'],['#ffb88a','#ffe2c0','#2cc4b4','#0d8a9a','#f6dca8'],['#9fe0ee','#fff3d0','#1fa9d6','#0a6fa0','#efd49c']],
+ temple:[['#ffb347','#c2306b','#5b1f6b'],['#ffd06a','#e8603c','#6b2b6e'],['#ff9a6a','#a52f7a','#3f1f6e']],
+ jungle:[['#cdeab2','#2f8f4e','#0f5a3a'],['#e5f0a8','#3aa05a','#14633f'],['#bfe6c8','#2a8a5a','#0c4f3c']],
+ reef:[['#5ed0e0','#0b8aa8','#06506e'],['#7adbd0','#0e9aa0','#07566a'],['#62c4ee','#0a7ab5','#063f6e']],
+ market:[['#2b1250','#7a2a6e','#e8603c'],['#1f1446','#8a2f5e','#f2b632'],['#341660','#6b2a7a','#ff7a5c']]
+};
+function kindOf(p){ const t=p.tags[0]; return t==='Culture'?'temple':t==='Nature'?'jungle':t==='Snorkeling'?'reef':t==='Plages'?'beach':'market'; }
+function scene(kind,id){
+  const h=hash(id), g='g'+h, pal=PAL[kind][h%3], o=(h%5)*14;
+  let b='';
+  if(kind==='beach') b=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient>
+   <linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[2]}"/><stop offset="1" stop-color="${pal[3]}"/></linearGradient></defs>
+   <rect width="400" height="300" fill="url(#${g}a)"/><circle cx="${90+o*3}" cy="80" r="30" fill="#fff3b0" opacity=".9"/>
+   <ellipse cx="${300-o}" cy="158" rx="70" ry="14" fill="#2c7a6a" opacity=".85"/><rect y="156" width="400" height="90" fill="url(#${g}b)"/>
+   <path d="M0 300V232Q120 214 230 236T400 226V300Z" fill="${pal[4]}"/>
+   <path d="M${330-o} 260Q${334-o} 200 ${346-o} 160" stroke="#3b2a1a" stroke-width="7" fill="none"/>
+   <path d="M${346-o} 160Q${310-o} 140 ${290-o} 164Q${322-o} 150 ${346-o} 160ZM${346-o} 160Q${380-o} 136 ${404-o} 160Q${376-o} 152 ${346-o} 160ZM${346-o} 160Q${332-o} 128 ${352-o} 118Q${350-o} 140 ${346-o} 160Z" fill="#1f7a4a"/>`;
+  else if(kind==='reef') b=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".6" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient></defs>
+   <rect width="400" height="300" fill="url(#${g}a)"/><g stroke="#fff" opacity=".25" stroke-width="3" stroke-linecap="round"><path d="M40 30L90 80M150 10L210 90M280 20L330 85"/></g>
+   <path d="M0 300V250Q60 230 100 255T200 250Q260 225 320 255T400 245V300Z" fill="#0a3d52"/>
+   <g fill="#ff7a5c"><path d="M60 258Q56 220 68 200Q72 224 84 214Q84 236 78 258Z"/><path d="M290 256Q286 228 298 214Q304 236 314 224Q312 244 308 256Z" fill="#f2b632"/></g>
+   <g><ellipse cx="${150+o}" cy="150" rx="24" ry="13" fill="#ff8a3d"/><path d="M${174+o} 150L${196+o} 136V164Z" fill="#ff8a3d"/><rect x="${140+o}" y="138" width="5" height="24" fill="#fff"/><circle cx="${138+o}" cy="147" r="2.5" fill="#222"/>
+   <ellipse cx="${250-o}" cy="96" rx="18" ry="10" fill="#f2c14e"/><path d="M${232-o} 96L${216-o} 86V106Z" fill="#f2c14e"/></g>`;
+  else if(kind==='temple') b=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".6" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient>
+   <g id="${g}p"><path d="M200 60L203 76L209 84L206 96L214 104L210 118L222 128L216 144L232 158L228 178L246 190L246 300L154 300L154 190L172 178L168 158L184 144L178 128L190 118L186 104L194 96L191 84L197 76Z"/><path d="M200 60V38" stroke="#2a0f3a" stroke-width="3"/></g></defs>
+   <rect width="400" height="300" fill="url(#${g}a)"/><circle cx="${200+(o-28)*2}" cy="190" r="46" fill="#ffd36a" opacity=".9"/>
+   <g fill="#2a0f3a"><use href="#${g}p" transform="translate(95 300) scale(.55) translate(-200 -300)"/><use href="#${g}p" transform="translate(315 300) scale(.5) translate(-200 -300)"/><use href="#${g}p"/></g>`;
+  else if(kind==='jungle') b=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
+   <rect width="400" height="300" fill="url(#${g}a)"/>
+   <path d="M0 300V190Q70 130 150 175T300 150Q360 135 400 170V300Z" fill="${pal[1]}" opacity=".8"/><path d="M0 300V230Q90 190 180 232T400 215V300Z" fill="${pal[2]}"/>
+   <path d="M${70+o} 300Q${74+o} 230 ${86+o} 170" stroke="#2b1b10" stroke-width="8" fill="none"/>
+   <path d="M${86+o} 170Q${46+o} 146 ${22+o} 176Q${60+o} 160 ${86+o} 170ZM${86+o} 170Q${126+o} 142 ${156+o} 172Q${118+o} 162 ${86+o} 170ZM${86+o} 170Q${70+o} 130 ${96+o} 114Q${94+o} 146 ${86+o} 170Z" fill="#0f5a3a"/>
+   <path d="M${280-o} 300Q${284-o} 240 ${292-o} 196" stroke="#2b1b10" stroke-width="6" fill="none"/><path d="M${292-o} 196Q${262-o} 178 ${246-o} 204Q${272-o} 190 ${292-o} 196ZM${292-o} 196Q${322-o} 176 ${344-o} 202Q${318-o} 190 ${292-o} 196Z" fill="#0c4f3c"/>`;
+  else b=`<defs><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
+   <rect width="400" height="300" fill="url(#${g}a)"/>
+   <g fill="${pal[2]}"><circle cx="50" cy="40" r="14"/><circle cx="130" cy="64" r="12" fill="#f2b632"/><circle cx="214" cy="38" r="14" fill="#ff5a78"/><circle cx="300" cy="62" r="12"/><circle cx="364" cy="36" r="14" fill="#f2b632"/></g>
+   <g stroke="#ffd9a8" stroke-width="2" opacity=".6"><path d="M50 0V26M130 0V52M214 0V24M300 0V50M364 0V22"/></g>
+   <path d="M0 150Q50 120 100 150Q150 120 200 150Q250 120 300 150Q350 120 400 150V190H0Z" fill="#ff5a78"/><rect y="190" width="400" height="110" fill="#1a0c33"/>
+   <g fill="#f2c14e"><rect x="40" y="214" width="90" height="12" rx="6"/><rect x="160" y="214" width="90" height="12" rx="6" fill="#ff8a3d"/><rect x="280" y="214" width="80" height="12" rx="6"/></g>
+   <g fill="#fff3d9" opacity=".92"><circle cx="85" cy="246" r="22"/><circle cx="205" cy="246" r="22"/><circle cx="320" cy="246" r="22"/></g>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+}
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.8 6.7 4.8c2 0 3.5 1.1 5.3 3 1.8-1.9 3.3-3 5.3-3 3.3 0 5.7 3.2 4.2 6.9C19.500 16.400 12 21 12 21z"/></svg>';
+const CATS = [['Tous','✨'],['Plages','🏖️'],['Snorkeling','🤿'],['Nature','🌴'],['Culture','🛕'],['Restaurant','🍜']];
+const PHRASES = [['Bonjour','สวัสดีครับ / ค่ะ','Sawatdee khrap / kha'],['Merci','ขอบคุณครับ / ค่ะ','Khop khun khrap / kha'],['Combien ça coûte ?','เท่าไหร่','Tao rai ?'],
+ ["Pas épicé s'il vous plaît",'ไม่เผ็ด','Mai phet'],["C'est délicieux",'อร่อยมาก','Aroy mak'],['Non merci','ไม่เอา','Mai ao'],['Les toilettes ?','ห้องน้ำอยู่ที่ไหน','Hong nam yu tee nai ?']];
+const NUMS = [['๑','1','nueng'],['๒','2','song'],['๓','3','sam'],['๔','4','si'],['๕','5','ha'],['๖','6','hok'],['๗','7','chet'],['๘','8','paet'],['๙','9','kao'],['๑๐','10','sip'],['๒๐','20','yi sip'],['๑๐๐','100','nueng roi']];
+const AVC = {M:'#ff385c',A:'#0f7a5c',I:'#7b3fa0'};
+
+/* ---------- Navigation ---------- */
+const TABS = ['trip','explore','quests','pack','tools'];
 function route(){
-  const h = location.hash.slice(1); const t = TABS.includes(h) ? h : 'today';
+  const h = location.hash.slice(1); const t = TABS.includes(h) ? h : 'trip';
   TABS.forEach(x => $('#s-'+x).classList.toggle('on', x===t));
   document.querySelectorAll('#nav a').forEach(a => { if(a.dataset.s===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  window.scrollTo(0,0);
+  closeSheet(); updateFab(); window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
 
-/* ---------- Aujourd'hui ---------- */
-function dayCard(b){
-  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${b.t} · ${b.d}</h3><span class="pill">Bangkok · กรุงเทพฯ</span></div>
-    <ul style="margin:8px 0 0;padding-left:20px">${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
-}
-function renderToday(){
-  const now = new Date(); const t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const diff = Math.round((START - t0)/864e5);
-  const big=$('#cd-big'), txt=$('#cd-txt');
-  if(diff>0){ big.textContent = diff; txt.textContent = diff===1 ? 'jour avant le départ : demain, Bangkok !' : 'jours avant le départ. Rendez-vous à Bangkok le 20 décembre.'; $('#today-h').textContent='Premier jour : 20/12'; $('#today').innerHTML = dayCard(BKK[0]); }
-  else {
-    const cur = BKK.find(b => +b.day === +t0);
-    big.textContent = 'On y est !'; txt.textContent = 'Bon voyage en famille.';
-    $('#today-h').textContent = 'Programme du jour';
-    $('#today').innerHTML = cur ? dayCard(cur) : `<div class="card">Pas d'étape datée pour aujourd'hui. Pioche dans l'onglet <a href="#places">Lieux</a>.</div>`;
-  }
-  $('#bkk').innerHTML = BKK.map(dayCard).join('');
+/* ---------- Voyage ---------- */
+function dayRow(b){ return `<div class="day"><div class="d"><div>${b.d.slice(0,2)}<small>déc.</small></div></div><div><b>${b.t} · Bangkok</b><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>`; }
+function renderTrip(){
+  const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diff=Math.round((START-t0)/864e5);
+  const started = diff<=0;
+  $('#jb').textContent = started ? 'En route' : 'J-'+diff;
+  $('#trip-hero').innerHTML = scene('temple','hero')+`<div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
+    <div style="font-weight:600;margin-top:4px">${started?'Bon voyage en famille':(diff===1?'jour avant le départ':'jours avant le départ')}</div></div>`;
+  const steps=[['Bangkok','กรุงเทพฯ','20 – 23 déc.','temple','bkk',null],['Phuket','ภูเก็ต','Dates à confirmer','beach','phk','Phuket'],['Koh Samui','เกาะสมุย','Dates à confirmer','reef','smi','Koh Samui']];
+  $('#steps').innerHTML = steps.map(s=>`<button class="listing step" data-step="${s[5]||''}"><div class="img">${scene(s[3],s[4])}</div><div class="meta"><div><b>${s[0]} <span class="th">${s[1]}</span></b><span class="sub">${s[2]}</span></div></div></button>`).join('');
+  const cur = BKK.find(b=>+b.day===+t0);
+  $('#today-wrap').style.display = $('#today').style.display = (started?'':'none');
+  $('#today').innerHTML = cur ? dayRow(cur) : (started?`<p class="muted">Pas d'étape datée aujourd'hui. Pioche dans <a href="#explore" style="text-decoration:underline">Explorer</a>.</p>`:'');
+  $('#bkk').innerHTML = BKK.map(dayRow).join('');
 }
 
-/* ---------- Lieux ---------- */
+/* ---------- Explorer ---------- */
 function renderFilters(){
-  const dests = ['Toutes','Phuket','Koh Samui'];
-  const tags = ['Tous','Plages','Snorkeling','Nature','Culture','Restaurant'];
-  const mk = (arr,key) => arr.map(v=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${v}</button>`).join('');
-  $('#f-dest').innerHTML = mk(dests,'dest'); $('#f-tag').innerHTML = mk(tags,'tag');
+  $('#cats').innerHTML = CATS.map(c=>`<button class="cat" data-tag="${c[0]}" aria-pressed="${S.tag===c[0]}"><i>${c[1]}</i>${c[0]==='Restaurant'?'Manger':c[0]}</button>`).join('')
+   + `<button class="cat" data-tag="Favoris" aria-pressed="${S.tag==='Favoris'}"><i>❤️</i>Favoris</button>`;
+  $('#dest').innerHTML = ['Toutes','Phuket','Koh Samui'].map(d=>`<button class="chip" data-dest="${d}" aria-pressed="${S.dest===d}">${d}</button>`).join('');
 }
+function filtered(){ return PLACES.filter(p=>(S.dest==='Toutes'||p.dest===S.dest)&&(S.tag==='Tous'||(S.tag==='Favoris'?S.fav[p.id]:p.tags.includes(S.tag)))); }
 function renderPlaces(){
-  const list = PLACES.filter(p => (S.dest==='Toutes'||p.dest===S.dest) && (S.tag==='Tous'||p.tags.includes(S.tag)));
-  $('#places-count').textContent = list.length+' lieu'+(list.length>1?'x':'')+' · '+Object.values(S.done).filter(Boolean).length+' fait(s)';
-  $('#places').innerHTML = list.map(p=>`
-   <details class="place">
-    <summary><span style="font-size:1.6rem">${p.e}</span>
-      <span class="t"><b class="${S.done[p.id]?'done-t':''}">${esc(p.n)}</b>${THAI[p.id]?` <span class="thw" style="color:var(--gold)">${THAI[p.id]}</span>`:''}<br><span class="muted">${esc(p.dest)} · ${esc(p.time)}</span></span>
-      ${S.done[p.id]?'<span class="pill">Fait</span>':''}</summary>
-    <div class="body">
-      <div class="row">${p.tags.map(t=>`<span class="pill t-${t}">${t}</span>`).join('')}</div>
-      <div>${esc(p.d)}</div>
-      <div class="row">
-        <a class="btn go" href="${p.m}" target="_blank" rel="noopener">Y aller</a>
-        ${p.l?`<a class="btn" href="${p.l}" target="_blank" rel="noopener">${esc(p.ln)}</a>`:''}
-        <button class="btn" data-done="${p.id}">${S.done[p.id]?'Marquer à faire':'Marquer comme fait'}</button>
-      </div>
-    </div></details>`).join('') || '<p class="muted">Aucun lieu pour ce filtre.</p>';
+  const list=filtered();
+  $('#count').textContent = list.length+' lieu'+(list.length>1?'x':'')+' · '+Object.values(S.done).filter(Boolean).length+' fait(s)';
+  $('#places').innerHTML = list.map(p=>`<div><div class="img">${scene(kindOf(p),p.id)}<span class="badge">${esc(p.dest)}</span>
+     <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Ajouter ${esc(p.n)} aux favoris">${HEART}</button>
+     <button class="listing" data-open="${p.id}" style="position:absolute;inset:0;z-index:0" aria-label="Voir ${esc(p.n)}"></button></div>
+     <button class="listing" data-open="${p.id}"><div class="meta"><div><b>${esc(p.n)}${THAI[p.id]?` <span class="th">${THAI[p.id]}</span>`:''}</b><span class="sub">${esc(p.time)}</span><span class="sub">${p.tags.join(' · ')}</span></div>${S.done[p.id]?'<span class="done">✓ Fait</span>':''}</div></button></div>`).join('')
+    || '<p class="muted">Aucun lieu pour ce filtre.</p>';
+  updateFab();
 }
+function updateFab(){
+  const f=$('#fab'); const on = location.hash==='#explore' && S.dest!=='Toutes';
+  f.classList.toggle('on',on);
+  if(on) f.href = S.dest==='Phuket'?'https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg':'https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA';
+}
+let openId=null;
+function openSheet(id){
+  const p=PLACES.find(x=>x.id===id); if(!p) return; openId=id;
+  $('#sp').innerHTML = `<button class="x" id="xb" aria-label="Fermer">✕</button><div class="img">${scene(kindOf(p),p.id)}
+    <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Favori">${HEART}</button></div>
+   <div class="c"><h2 style="font-size:1.6rem;font-weight:800;letter-spacing:-.01em">${esc(p.n)}</h2>
+   ${THAI[p.id]?`<div class="th" style="font-size:1.1rem">${THAI[p.id]}</div>`:''}
+   <p class="muted" style="margin:6px 0 0">${esc(p.dest)} · ${esc(p.time)}</p>
+   <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+   <p style="margin:0 0 14px">${esc(p.d)}</p>
+   <div class="row">${p.l?`<a class="btn" href="${p.l}" target="_blank" rel="noopener">${esc(p.ln)}</a>`:''}
+   <button class="btn" data-done="${p.id}">${S.done[p.id]?'✓ Fait · annuler':'Marquer comme fait'}</button></div></div>
+   <div class="cta"><a class="btn go" href="${p.m}" target="_blank" rel="noopener">Y aller</a></div>`;
+  $('#sheet').classList.add('on'); document.body.style.overflow='hidden'; $('#xb').focus();
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); document.body.style.overflow=''; openId=null; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 document.addEventListener('click', e=>{
-  const c = e.target.closest('.chip'); if(c){ S[c.dataset.k]=c.dataset.v; save(); renderFilters(); renderPlaces(); return; }
-  const d = e.target.closest('[data-done]'); if(d){ const id=d.dataset.done; const open=[...document.querySelectorAll('details.place[open]')].map(x=>x.querySelector('b').textContent);
-    S.done[id]=!S.done[id]; save(); renderPlaces();
-    document.querySelectorAll('details.place').forEach(x=>{ if(open.includes(x.querySelector('b').textContent)) x.open=true; }); return; }
-  const w = e.target.closest('[data-q]'); if(w){ const [id,k]=w.dataset.q.split('|'); S.q[id]=S.q[id]||{}; S.q[id][k]=!S.q[id][k]; save(); renderQuests(); }
+  const T=e.target;
+  if(T.closest('#bd')||T.closest('#xb')) return closeSheet();
+  const f=T.closest('[data-fav]'); if(f){ e.stopPropagation(); const id=f.dataset.fav; S.fav[id]=!S.fav[id]; save(); renderPlaces(); if(openId) openSheet(openId); return; }
+  const o=T.closest('[data-open]'); if(o) return openSheet(o.dataset.open);
+  const d=T.closest('[data-done]'); if(d){ const id=d.dataset.done; S.done[id]=!S.done[id]; save(); renderPlaces(); openSheet(id); return; }
+  const c=T.closest('[data-tag]'); if(c){ S.tag=c.dataset.tag; save(); renderFilters(); renderPlaces(); return; }
+  const de=T.closest('[data-dest]'); if(de){ S.dest=de.dataset.dest; save(); renderFilters(); renderPlaces(); return; }
+  const st=T.closest('[data-step]'); if(st){ if(st.dataset.step){ S.dest=st.dataset.step; S.tag='Tous'; save(); renderFilters(); renderPlaces(); location.hash='#explore'; } else { document.querySelector('#bkk').scrollIntoView({behavior:'smooth'}); } return; }
+  const w=T.closest('[data-q]'); if(w){ const [id,k]=w.dataset.q.split('|'); S.q[id]=S.q[id]||{}; S.q[id][k]=!S.q[id][k]; save(); renderQuests(); }
 });
 
 /* ---------- Défis ---------- */
 function scores(){ const s={M:0,A:0,I:0}; QUESTS.forEach(x=>PLAYERS.forEach(p=>{ if(S.q[x.id]&&S.q[x.id][p.k]) s[p.k]+=x.p; })); return s; }
 function renderQuests(){
-  const s = scores();
-  $('#score').innerHTML = PLAYERS.map(p=>`<div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">pts</span></div>`).join('');
-  const lead = PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k])[0];
-  const badge = BADGES.filter(b=>s[lead.k]>=b[0]).pop();
-  $('#badge').textContent = s[lead.k]>0 ? `${lead.n} en tête : ${badge[1]}` : 'Aucun point pour l\'instant. Le premier défi est à toi.';
-  $('#quests').innerHTML = QUESTS.map(x=>`<div class="card row" style="justify-content:space-between">
-    <div style="flex:1;min-width:180px"><b>${esc(x.t)}</b><br><span class="muted">${x.p} points</span></div>
-    <div class="who">${PLAYERS.map(p=>`<button data-q="${x.id}|${p.k}" aria-pressed="${!!(S.q[x.id]&&S.q[x.id][p.k])}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.k}</button>`).join('')}</div></div>`).join('');
+  const s=scores();
+  $('#people').innerHTML = PLAYERS.map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.k}</div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">points</span></div>`).join('');
+  const lead=PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k])[0], pts=s[lead.k];
+  const next = BADGES.find(b=>b[0]>pts), cur = BADGES.filter(b=>pts>=b[0]).pop();
+  $('#bar').style.width = (next? Math.min(100,(pts-cur[0])/(next[0]-cur[0])*100) : 100)+'%';
+  $('#badge').textContent = pts>0 ? `${lead.n} en tête : ${cur[1]}${next?` · prochain titre à ${next[0]} pts`:''}` : "Aucun point pour l'instant. Le premier défi est à toi.";
+  $('#quests').innerHTML = QUESTS.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b><br><span class="muted">${x.p} points</span></div>
+    <div class="who">${PLAYERS.map(p=>{const on=!!(S.q[x.id]&&S.q[x.id][p.k]);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.k}</button>`}).join('')}</div></div>`).join('');
 }
 
 /* ---------- Valise ---------- */
 function renderPack(){
   let tot=0,ok=0;
-  $('#pack').innerHTML = PACK.map(([g,items])=>`<h3 style="margin:16px 0 4px">${g}</h3>`+items.map(i=>{ const k=g+'|'+i; tot++; if(S.pack[k]) ok++;
-    return `<label class="check"><input type="checkbox" data-p="${esc(k)}" ${S.pack[k]?'checked':''}><span class="${S.pack[k]?'done-t':''}">${esc(i)}</span></label>`; }).join('')).join('');
-  $('#pack-prog').textContent = ok+' sur '+tot+' prêts';
+  $('#pack').innerHTML = PACK.map(([g,items])=>`<div class="h2" style="margin:22px 0 4px;font-size:1.1rem">${g}</div>`+items.map(i=>{const k=g+'|'+i; tot++; if(S.pack[k]) ok++;
+    return `<label class="check"><input type="checkbox" data-p="${esc(k)}" ${S.pack[k]?'checked':''}><span class="${S.pack[k]?'dn':''}">${esc(i)}</span></label>`;}).join('')).join('');
+  $('#pack-prog').textContent = ok+' sur '+tot+' prêts'; $('#pbar').style.width = (tot?ok/tot*100:0)+'%';
 }
 document.addEventListener('change', e=>{ const p=e.target.dataset&&e.target.dataset.p; if(p){ S.pack[p]=e.target.checked; save(); renderPack(); } });
 
-/* ---------- Calculette ---------- */
+/* ---------- Outils ---------- */
+$('#phr').innerHTML = '<tbody>'+PHRASES.map(([a,t,r])=>`<tr><td>${a}</td><td><span class="thw">${t}</span><br><span class="muted">${r}</span></td></tr>`).join('')+'</tbody>';
+$('#nums').innerHTML = NUMS.map(([a,b,c])=>`<div><b>${a}</b>${b} · ${c}</div>`).join('');
 const num = v => parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 function quick(){ const r=S.rate; $('#quick').innerHTML=[20,50,100,200,500,1000,2000].map(b=>`<tr><td>${fmt(b,0)} ฿</td><td>${fmt(b/r)} €</td></tr>`).join(''); }
-$('#rate').value = S.rate; quick();
-$('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value = isFinite(v)? fmt(v/S.rate).replace(/\s/g,''):''; });
-$('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').value = isFinite(v)? fmt(v*S.rate,0).replace(/\s/g,''):''; });
+$('#rate').value=S.rate; quick();
+$('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value=isFinite(v)?fmt(v/S.rate).replace(/\s/g,''):''; });
+$('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').value=isFinite(v)?fmt(v*S.rate,0).replace(/\s/g,''):''; });
 $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); $('#thb').dispatchEvent(new Event('input')); } });
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
-renderToday(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
+renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
 </script>
 </body>
 </html>
