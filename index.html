@@ -54,6 +54,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* grandes cartes image */
 .img{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
 .img svg{position:absolute;inset:0;width:100%;height:100%}
+.img img.ph,.trip img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.trip .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,5,30,.55),rgba(20,5,30,0) 60%)}
 .heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:0}
 .heart svg{position:static;width:22px;height:22px;fill:rgba(0,0,0,.35);stroke:#fff;stroke-width:2}
 .heart[aria-pressed="true"] svg{fill:var(--rausch);stroke:var(--rausch)}
@@ -68,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* voyage */
 .trip{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:var(--shadow);color:#fff}
 .trip svg{position:absolute;inset:0;width:100%;height:100%}
-.trip .ov{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-start;text-shadow:0 1px 8px rgba(60,10,40,.5)}
+.trip .ov{z-index:1;position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-start;text-shadow:0 1px 8px rgba(60,10,40,.5)}
 .trip .big{font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.03em}
 .trip .tt{font-size:1.5rem;font-weight:600}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
@@ -235,6 +237,7 @@ nav a[aria-current="page"]{color:var(--rausch)}
   <div class="h2"><span class="th">ควรรู้</span>Bon à savoir</div>
   <div class="info"><i>🛕</i><div><b>Temples</b><br>Épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div></div>
   <div class="info"><i>🛺</i><div><b>Tuk-tuk et taxis</b><br>Fixe le prix avant de monter, ou exige le compteur.</div></div>
+  <div class="info"><i>📷</i><div><b>Photos</b><br>Wikimedia Commons (licences libres). Le crédit de chaque photo s'affiche sur la fiche du lieu. Ouvre Explorer une fois avec du réseau pour les garder hors-ligne.</div></div>
   <div class="info"><i>🏖️</i><div><b>Plages</b><br>Transats et parasols se louent sur place (environ 400 ฿ pour 4 à Haad Laem Sing).</div></div>
 </section>
 </main>
@@ -381,6 +384,8 @@ function scene(kind,id){
    <g fill="#fff3d9" opacity=".92"><circle cx="85" cy="246" r="22"/><circle cx="205" cy="246" r="22"/><circle cx="320" cy="246" r="22"/></g>`;
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
 }
+const PHOTO = {"khai":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Isla_Khai_Nok%2C_Tailandia%2C_2013-08-19%2C_DD_05.JPG/960px-Isla_Khai_Nok%2C_Tailandia%2C_2013-08-19%2C_DD_05.JPG","by":"Diego Delso","lic":"CC BY-SA 3.0","s":"https://commons.wikimedia.org/wiki/File:Isla_Khai_Nok,_Tailandia,_2013-08-19,_DD_05.JPG"},"laemsing":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Sunset_at_Laem_Sing_Beach.jpg/960px-Sunset_at_Laem_Sing_Beach.jpg","by":"Patcharapapats","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Sunset_at_Laem_Sing_Beach.jpg"},"jungle":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Near_Bang_Pae_waterfall_2010_-_panoramio.jpg/960px-Near_Bang_Pae_waterfall_2010_-_panoramio.jpg","by":"Roma Neus","lic":"CC BY 3.0","s":"https://commons.wikimedia.org/wiki/File:Near_Bang_Pae_waterfall_2010_-_panoramio.jpg"},"oldtown":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Thalang_Road%2C_Old_Phuket_Town.jpg/960px-Thalang_Road%2C_Old_Phuket_Town.jpg","by":"Christophe95","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Thalang_Road,_Old_Phuket_Town.jpg"},"chalong":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Phuket_Thailand_Wat-Chalong-01.jpg/960px-Phuket_Thailand_Wat-Chalong-01.jpg","by":"CEphoto, Uwe Aranas","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Phuket_Thailand_Wat-Chalong-01.jpg"},"bigb-p":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/The_Big_Buddha%2C_Phuket.jpg/960px-The_Big_Buddha%2C_Phuket.jpg","by":"Subhrajyoti07","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:The_Big_Buddha,_Phuket.jpg"},"juitui":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Phuket-Jui_Tui_Shrine_1432876_960_720.jpg/960px-Phuket-Jui_Tui_Shrine_1432876_960_720.jpg","by":"Auteur inconnu","lic":"CC0","s":"https://commons.wikimedia.org/wiki/File:Phuket-Jui_Tui_Shrine_1432876_960_720.jpg"},"demi":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Phuket_Weekend_Market.jpg/960px-Phuket_Weekend_Market.jpg","by":"Christophe95","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Phuket_Weekend_Market.jpg"},"chaweng":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg/960px-Chaweng_Beach%2C_Koh_Samui_%2827953535942%29.jpg","by":"Damian Moore","lic":"CC BY-SA 2.0","s":"https://commons.wikimedia.org/wiki/File:Chaweng_Beach,_Koh_Samui_(27953535942).jpg"},"lamai":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Lamai_Beach%2C_Koh_Samui_%2848107434707%29.jpg/960px-Lamai_Beach%2C_Koh_Samui_%2848107434707%29.jpg","by":"Fabio Achilli from Milano, Italy","lic":"CC BY 2.0","s":"https://commons.wikimedia.org/wiki/File:Lamai_Beach,_Koh_Samui_(48107434707).jpg"},"choeng":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg/960px-Choeng_Mon_Beach%2C_Koh_Samui_%2827451662213%29.jpg","by":"Damian Moore","lic":"CC BY-SA 2.0","s":"https://commons.wikimedia.org/wiki/File:Choeng_Mon_Beach,_Koh_Samui_(27451662213).jpg"},"maenam":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Maenam_Beach%2C_Koh_Samui_%2848107481886%29.jpg/960px-Maenam_Beach%2C_Koh_Samui_%2848107481886%29.jpg","by":"Fabio Achilli from Milano, Italy","lic":"CC BY 2.0","s":"https://commons.wikimedia.org/wiki/File:Maenam_Beach,_Koh_Samui_(48107481886).jpg"},"lipanoi":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg/960px-Beach%2C_Lipa_Noi%2C_Koh_Samui%2C_Thailand_-_panoramio.jpg","by":"Kim Carter","lic":"CC BY-SA 3.0","s":"https://commons.wikimedia.org/wiki/File:Beach,_Lipa_Noi,_Koh_Samui,_Thailand_-_panoramio.jpg"},"angthong":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Mu_Ko_Ang_Thong_National_Marine_Park.jpg/960px-Mu_Ko_Ang_Thong_National_Marine_Park.jpg","by":"Abrget47j","lic":"CC BY-SA 3.0","s":"https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong_National_Marine_Park.jpg"},"bophut":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bo-phut_op_koh_samui_thailand_-_panoramio.jpg/960px-Bo-phut_op_koh_samui_thailand_-_panoramio.jpg","by":"Dirk Enthoven","lic":"CC BY 3.0","s":"https://commons.wikimedia.org/wiki/File:Bo-phut_op_koh_samui_thailand_-_panoramio.jpg"},"lamainight":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Lamai_Sunday_Night_Market.jpg/960px-Lamai_Sunday_Night_Market.jpg","by":"Christophe95","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Lamai_Sunday_Night_Market.jpg"},"bigb-s":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Koh_Samui%2C_Big_Buddha_01.jpg/960px-Koh_Samui%2C_Big_Buddha_01.jpg","by":"Golfer70","lic":"CC BY-SA 3.0","s":"https://commons.wikimedia.org/wiki/File:Koh_Samui,_Big_Buddha_01.jpg"},"plailaem":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Wat_Plai_Laem_08.jpg/960px-Wat_Plai_Laem_08.jpg","by":"Christophe95","lic":"CC BY-SA 4.0","s":"https://commons.wikimedia.org/wiki/File:Wat_Plai_Laem_08.jpg"},"hero":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg/960px-Templo_Wat_Arun%2C_Bangkok%2C_Tailandia%2C_2013-08-22%2C_DD_30.jpg","by":"Diego Delso","lic":"CC BY-SA 3.0","s":"https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_30.jpg"},"step-bkk":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Bangkok_skyline_at_sunset%2C_Bangkok%2C_Thailand.jpg/960px-Bangkok_skyline_at_sunset%2C_Bangkok%2C_Thailand.jpg","by":"Vyacheslav Argenberg","lic":"CC BY 4.0","s":"https://commons.wikimedia.org/wiki/File:Bangkok_skyline_at_sunset,_Bangkok,_Thailand.jpg"},"step-phk":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Phuket_-_Kata_Beach_001.jpg/960px-Phuket_-_Kata_Beach_001.jpg","by":"ADwarf","lic":"Public domain","s":"https://commons.wikimedia.org/wiki/File:Phuket_-_Kata_Beach_001.jpg"},"step-smi":{"u":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Koh_Samui%2C_Beach%2C_Thailand.jpg/960px-Koh_Samui%2C_Beach%2C_Thailand.jpg","by":"Vyacheslav Argenberg","lic":"CC BY 4.0","s":"https://commons.wikimedia.org/wiki/File:Koh_Samui,_Beach,_Thailand.jpg"}};
+function pic(id,kind,alt){ const f=PHOTO[id]; return scene(kind,id)+(f?`<img class="ph" src="${f.u}" alt="${esc(alt||'')}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''); }
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.8 6.7 4.8c2 0 3.5 1.1 5.3 3 1.8-1.9 3.3-3 5.3-3 3.3 0 5.7 3.2 4.2 6.9C19.500 16.400 12 21 12 21z"/></svg>';
 const CATS = [['Tous','✨'],['Plages','🏖️'],['Snorkeling','🤿'],['Nature','🌴'],['Culture','🛕'],['Restaurant','🍜']];
 const PHRASES = [['Bonjour','สวัสดีครับ / ค่ะ','Sawatdee khrap / kha'],['Merci','ขอบคุณครับ / ค่ะ','Khop khun khrap / kha'],['Combien ça coûte ?','เท่าไหร่','Tao rai ?'],
@@ -405,10 +410,10 @@ function renderTrip(){
   const diff=Math.round((START-t0)/864e5);
   const started = diff<=0;
   $('#jb').textContent = started ? 'En route' : 'J-'+diff;
-  $('#trip-hero').innerHTML = scene('temple','hero')+`<div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
+  $('#trip-hero').innerHTML = pic('hero','temple','Wat Arun, Bangkok')+`<div class="shade"></div><div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
     <div style="font-weight:600;margin-top:4px">${started?'Bon voyage en famille':(diff===1?'jour avant le départ':'jours avant le départ')}</div></div>`;
   const steps=[['Bangkok','กรุงเทพฯ','20 – 23 déc.','temple','bkk',null],['Phuket','ภูเก็ต','Dates à confirmer','beach','phk','Phuket'],['Koh Samui','เกาะสมุย','Dates à confirmer','reef','smi','Koh Samui']];
-  $('#steps').innerHTML = steps.map(s=>`<button class="listing step" data-step="${s[5]||''}"><div class="img">${scene(s[3],s[4])}</div><div class="meta"><div><b>${s[0]} <span class="th">${s[1]}</span></b><span class="sub">${s[2]}</span></div></div></button>`).join('');
+  $('#steps').innerHTML = steps.map(s=>`<button class="listing step" data-step="${s[5]||''}"><div class="img">${pic('step-'+s[4],s[3],s[0])}</div><div class="meta"><div><b>${s[0]} <span class="th">${s[1]}</span></b><span class="sub">${s[2]}</span></div></div></button>`).join('');
   const cur = BKK.find(b=>+b.day===+t0);
   $('#today-wrap').style.display = $('#today').style.display = (started?'':'none');
   $('#today').innerHTML = cur ? dayRow(cur) : (started?`<p class="muted">Pas d'étape datée aujourd'hui. Pioche dans <a href="#explore" style="text-decoration:underline">Explorer</a>.</p>`:'');
@@ -425,7 +430,7 @@ function filtered(){ return PLACES.filter(p=>(S.dest==='Toutes'||p.dest===S.dest
 function renderPlaces(){
   const list=filtered();
   $('#count').textContent = list.length+' lieu'+(list.length>1?'x':'')+' · '+Object.values(S.done).filter(Boolean).length+' fait(s)';
-  $('#places').innerHTML = list.map(p=>`<div><div class="img">${scene(kindOf(p),p.id)}<span class="badge">${esc(p.dest)}</span>
+  $('#places').innerHTML = list.map(p=>`<div><div class="img">${pic(p.id,kindOf(p),p.n)}<span class="badge">${esc(p.dest)}</span>
      <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Ajouter ${esc(p.n)} aux favoris">${HEART}</button>
      <button class="listing" data-open="${p.id}" style="position:absolute;inset:0;z-index:0" aria-label="Voir ${esc(p.n)}"></button></div>
      <button class="listing" data-open="${p.id}"><div class="meta"><div><b>${esc(p.n)}${THAI[p.id]?` <span class="th">${THAI[p.id]}</span>`:''}</b><span class="sub">${esc(p.time)}</span><span class="sub">${p.tags.join(' · ')}</span></div>${S.done[p.id]?'<span class="done">✓ Fait</span>':''}</div></button></div>`).join('')
@@ -440,13 +445,13 @@ function updateFab(){
 let openId=null;
 function openSheet(id){
   const p=PLACES.find(x=>x.id===id); if(!p) return; openId=id;
-  $('#sp').innerHTML = `<button class="x" id="xb" aria-label="Fermer">✕</button><div class="img">${scene(kindOf(p),p.id)}
+  $('#sp').innerHTML = `<button class="x" id="xb" aria-label="Fermer">✕</button><div class="img">${pic(p.id,kindOf(p),p.n)}
     <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Favori">${HEART}</button></div>
    <div class="c"><h2 style="font-size:1.6rem;font-weight:800;letter-spacing:-.01em">${esc(p.n)}</h2>
    ${THAI[p.id]?`<div class="th" style="font-size:1.1rem">${THAI[p.id]}</div>`:''}
    <p class="muted" style="margin:6px 0 0">${esc(p.dest)} · ${esc(p.time)}</p>
    <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-   <p style="margin:0 0 14px">${esc(p.d)}</p>
+   <p style="margin:0 0 14px">${esc(p.d)}</p>${PHOTO[p.id]?`<p class="muted" style="margin:0 0 14px;font-size:.78rem">Photo : ${esc(PHOTO[p.id].by)} · ${esc(PHOTO[p.id].lic)} · <a href="${PHOTO[p.id].s}" target="_blank" rel="noopener" style="text-decoration:underline">Wikimedia Commons</a></p>`:`<p class="muted" style="margin:0 0 14px;font-size:.78rem">Illustration (pas de photo libre trouvée).</p>`}
    <div class="row">${p.l?`<a class="btn" href="${p.l}" target="_blank" rel="noopener">${esc(p.ln)}</a>`:''}
    <button class="btn" data-done="${p.id}">${S.done[p.id]?'✓ Fait · annuler':'Marquer comme fait'}</button></div></div>
    <div class="cta"><a class="btn go" href="${p.m}" target="_blank" rel="noopener">Y aller</a></div>`;
