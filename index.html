@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thaïlande 2026</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e8a8a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thaïlande">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : lagon (teal) + corail + sable. Mobile d'abord, navigation en bas, une carte par lieu. */
+:root{
+  --bg:#f4f1e8; --card:#fffdf7; --ink:#0f2a33; --muted:#5b6f76; --line:#e0dbc9;
+  --sea:#0e8a8a; --sea-soft:#d5efec; --coral:#e8603c; --sun:#f2b632;
+  --display:'Bricolage Grotesque',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --card:#14282f; --ink:#eaf3f1; --muted:#97b0b3; --line:#244048;
+  --sea:#3cc2b8; --sea-soft:#15393c; --coral:#ff8660; --sun:#f6c453; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --card:#14282f; --ink:#eaf3f1; --muted:#97b0b3; --line:#244048;
+  --sea:#3cc2b8; --sea-soft:#15393c; --coral:#ff8660; --sun:#f6c453; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding:0 16px calc(84px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:800}
+h2{font-size:1.35rem;font-weight:700;margin:22px 0 10px}
+h3{font-size:1.05rem;font-weight:700}
+a{color:var(--sea)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.9rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sea-soft);color:var(--sea)}
+.pill.t-Restaurant{background:#fde1d8;color:#b23a18}.pill.t-Culture{background:#f7e8bd;color:#7a5a00}
+.pill.t-Nature{background:#dcefd0;color:#3b6b1c}.pill.t-Snorkeling{background:#d4e6fb;color:#24558f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.t-Restaurant{background:#4a2517;color:#ffb097}
+:root:not([data-theme="light"]) .pill.t-Culture{background:#463a12;color:#f6d77a}
+:root:not([data-theme="light"]) .pill.t-Nature{background:#23381a;color:#a9d68a}
+:root:not([data-theme="light"]) .pill.t-Snorkeling{background:#1b3350;color:#9cc6f2}}
+.hero{background:linear-gradient(135deg,var(--sea),#0b5f6b);color:#fff;border-radius:18px;padding:20px;margin-top:6px}
+.hero .big{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1}
+.hero p{margin:6px 0 0;opacity:.92}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;
+  padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;font-weight:600;font-size:.9rem}
+.btn.go{background:var(--sea);border-color:var(--sea);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.place{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.place summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
+details.place summary::-webkit-details-marker{display:none}
+details.place .t{flex:1;min-width:0}
+details.place .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.done-t{text-decoration:line-through;opacity:.6}
+.check{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--sea);flex:none}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.score div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.score b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1}
+.who{display:flex;gap:6px}
+.who button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.calc input{width:100%;font-size:1.6rem;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-variant-numeric:tabular-nums}
+.calc label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.8rem;color:var(--muted)}
+.thai td:nth-child(2){color:var(--sea);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;padding:6px 2px;border-radius:10px}
+nav a svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current="page"]{color:var(--sea);background:var(--sea-soft)}
+@media (prefers-reduced-motion:no-preference){.hero{animation:rise .5s ease both}@keyframes rise{from{transform:translateY(6px);opacity:.6}}}
+</style>
+</head>
+<body>
+<main>
+<header class="row" style="justify-content:space-between;margin-bottom:4px">
+  <h1>Thaïlande 2026</h1>
+  <span class="muted">Phuket · Koh Samui · Bangkok</span>
+</header>
+
+<!-- AUJOURD'HUI -->
+<section class="sec on" id="s-today">
+  <div class="hero"><div class="big" id="cd-big">–</div><p id="cd-txt"></p></div>
+  <h2 id="today-h">Programme du jour</h2>
+  <div id="today" class="stack"></div>
+  <h2>Les 4 jours à Bangkok</h2>
+  <div id="bkk" class="stack"></div>
+  <h2>Cartes interactives</h2>
+  <div class="row">
+    <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg" target="_blank" rel="noopener">Carte Phuket</a>
+    <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA" target="_blank" rel="noopener">Carte Koh Samui</a>
+  </div>
+</section>
+
+<!-- LIEUX -->
+<section class="sec" id="s-places">
+  <h2 style="margin-top:6px">Lieux à voir</h2>
+  <div class="chips" id="f-dest"></div>
+  <div class="chips" id="f-tag"></div>
+  <p class="muted" id="places-count"></p>
+  <div class="stack" id="places"></div>
+</section>
+
+<!-- DEFIS -->
+<section class="sec" id="s-quests">
+  <h2 style="margin-top:6px">Défis de la famille</h2>
+  <p class="muted">Touche une initiale pour valider un défi. Les points se cumulent par personne.</p>
+  <div class="score" id="score"></div>
+  <p id="badge" class="muted" style="margin:10px 0 0"></p>
+  <div class="stack" id="quests" style="margin-top:12px"></div>
+</section>
+
+<!-- VALISE -->
+<section class="sec" id="s-pack">
+  <h2 style="margin-top:6px">Valise et papiers</h2>
+  <p class="muted" id="pack-prog"></p>
+  <div id="pack"></div>
+</section>
+
+<!-- OUTILS -->
+<section class="sec" id="s-tools">
+  <h2 style="margin-top:6px">Baht ⇄ Euro</h2>
+  <div class="card calc stack">
+    <div><label for="thb">Bahts (฿)</label><input id="thb" inputmode="decimal" placeholder="0"></div>
+    <div><label for="eur">Euros (€)</label><input id="eur" inputmode="decimal" placeholder="0"></div>
+    <div class="row"><label for="rate" class="muted" style="margin:0;text-transform:none;letter-spacing:0">1 € =</label>
+      <input id="rate" inputmode="decimal" style="width:100px;font-size:1.1rem;padding:6px 10px"> <span class="muted">฿ (taux modifiable, à mettre à jour avant le départ)</span></div>
+    <table><thead><tr><th>Bahts</th><th>Euros</th></tr></thead><tbody id="quick"></tbody></table>
+  </div>
+
+  <h2>Quelques mots de thaï</h2>
+  <div class="card"><table class="thai"><tbody>
+    <tr><td>Bonjour</td><td>Sawatdee khrap / kha</td></tr>
+    <tr><td>Merci</td><td>Khop khun khrap / kha</td></tr>
+    <tr><td>Combien ça coûte ?</td><td>Tao rai ?</td></tr>
+    <tr><td>Pas épicé s'il vous plaît</td><td>Mai phet</td></tr>
+    <tr><td>C'est délicieux</td><td>Aroy mak</td></tr>
+    <tr><td>Non merci</td><td>Mai ao</td></tr>
+    <tr><td>Les toilettes ?</td><td>Hong nam yu tee nai ?</td></tr>
+  </tbody></table>
+  <p class="muted" style="margin:8px 0 0">Les hommes terminent par « khrap », les femmes par « kha ».</p></div>
+
+  <h2>Bon à savoir</h2>
+  <div class="card stack">
+    <div><b>Temples</b> : épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div>
+    <div><b>Tuk-tuk et taxis</b> : fixe le prix avant de monter, ou exige le compteur.</div>
+    <div><b>Plages</b> : transats et parasols se louent sur place (compte environ 400 ฿ pour 4 transats à Haad Laem Sing).</div>
+  </div>
+</section>
+</main>
+
+<nav id="nav" aria-label="Sections">
+  <a href="#today" data-s="today"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Aujourd'hui</a>
+  <a href="#places" data-s="places"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lieux</a>
+  <a href="#quests" data-s="quests"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Défis</a>
+  <a href="#pack" data-s="pack"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 8V5a3 3 0 0 1 6 0v3M5 13h14"/></svg>Valise</a>
+  <a href="#tools" data-s="tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Outils</a>
+</nav>
+
+<script>
+/* ---------- Données (issues du Trello) ---------- */
+const START = new Date(2026,11,20);           // 20/12/2026
+const BKK = [
+  {d:'20/12', day:new Date(2026,11,20), t:'Jour 1', items:['Arrivée à Bangkok','Dîner au bord de la rivière']},
+  {d:'21/12', day:new Date(2026,11,21), t:'Jour 2', items:['À définir']},
+  {d:'22/12', day:new Date(2026,11,22), t:'Jour 3', items:[
+    'Talat Noi : le quartier le plus authentique, street art et ruelles',
+    'Sampeng Market : le petit Chatuchak',
+    'Song Wat Road : street art et déjeuner',
+    'ICONSIAM : le temple du shopping']},
+  {d:'23/12', day:new Date(2026,11,23), t:'Jour 4', items:['À définir']}
+];
+const q = n => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n);
+const PLACES = [
+ // Phuket
+ {id:'khai',dest:'Phuket',e:'🏝️',n:'Îles Khai',tags:['Plages','Snorkeling','Restaurant'],time:'15 min en hors-bord depuis Laem Hin',m:'https://maps.app.goo.gl/fuwNVpTFw7ocrtbx5',
+  d:"Archipel de trois petites îles (Nai, Nok, Nui) aux eaux turquoise et aux récifs coralliens. Snorkeling spectaculaire. Parfait pour une journée détente."},
+ {id:'rang',dest:'Phuket',e:'🏝️',n:'Rang Island',tags:['Plages','Restaurant'],time:'20 min de bateau',m:q('Koh Rang Yai Phuket'),
+  d:"Petit paradis inattendu à 5 km de la côte est de Phuket. Plus calme que les grandes plages, souvent oublié des voyageurs."},
+ {id:'sirey',dest:'Phuket',e:'🏖️',n:'Koh Sirey',tags:['Plages','Restaurant','Culture'],time:'28 min',m:'https://maps.app.goo.gl/TH3uTupQc6LxY5hR8',
+  d:"Une île reliée à Phuket Town par un petit pont. Peu connue, avec le Westin Siray Bay Resort."},
+ {id:'laemsing',dest:'Phuket',e:'🏖️',n:'Haad Laem Sing',tags:['Plages','Snorkeling','Restaurant'],time:'45 min',m:'https://maps.app.goo.gl/7EoMvCswPQgNHy7Y7',
+  d:"Crique tranquille et peu connue, qui se mérite. L'escalier depuis le point de vue est fermé : passer par la plage de Surin (sentier 15 min, bonnes chaussures) ou en boat taxi. Transats : 400 ฿ pour 4. Snorkeling tout au bout près des rochers. Jet ski : 1 500 ฿ les 20 min."},
+ {id:'jungle',dest:'Phuket',e:'🌳',n:'Jungle trek Khao Phra Thaeo',tags:['Nature'],time:'49 min',m:'https://maps.app.goo.gl/83XuzDmKroS3uvK8A',
+  d:"Sentiers de forêt tropicale avec cascade pour se rafraîchir. Gibbons, iguanes et autres animaux à repérer. Treks guidés possibles (Viator).",
+  l:'https://www.viator.com/fr-FR/tours/Phuket/Phuket-Jungle-Trekking-Experience-at-Khao-Phra-Taew-National-Park/d349-110534P529',ln:'Trek guidé (Viator)'},
+ {id:'oldtown',dest:'Phuket',e:'🏘️',n:'Phuket Old Town',tags:['Culture','Restaurant'],time:'22 min',m:'https://maps.app.goo.gl/ssPuoW5vShXcYP5z9',
+  d:"Maisons sino-portugaises colorées, à visiter à pied : Thalang Road, Dibuk Road, Krabi Road, Soi Romanee. Cafés et street food."},
+ {id:'chalong',dest:'Phuket',e:'🏛️',n:'Wat Chalong',tags:['Culture'],time:'38 min · 19 km',m:'https://maps.app.goo.gl/2DaC72yFUYVqLY2V9',
+  d:"Le temple bouddhiste le plus important de Phuket, avec ses chedis. Entrée gratuite. Épaules et genoux couverts."},
+ {id:'bigb-p',dest:'Phuket',e:'🏛️',n:'Big Buddha de Phuket',tags:['Culture'],time:'54 min · 27 km',m:'https://maps.app.goo.gl/EQM5SzYvrKcxyfHaA',
+  d:"Statue de marbre blanc de 45 m. Vue à 360° sur l'île, magique au coucher du soleil."},
+ {id:'juitui',dest:'Phuket',e:'⛩️',n:'Jui Tui Shrine',tags:['Culture'],time:'21 min · 8 km',m:'https://maps.app.goo.gl/Z2xTUKgQ8GuzvCcX6',
+  d:"Temple chinois fondé en 1911, au cœur du Festival Végétarien d'octobre. Entrée gratuite. À combiner avec la Kuan Im Teng shrine voisine."},
+ {id:'demi',dest:'Phuket',e:'🗺️',n:'Idée de demi-journée',tags:['Culture'],time:'Circuit',m:q('Big Buddha Phuket'),
+  d:"Laem Hin → Big Buddha (30-35 min, photos 360°) → Wat Chalong (15 min) → Old Town (20-30 min, Thalang Rd + Dibuk Rd + cafés) → temples à pied (Mongkhon Nimit, Jui Tui) → déjeuner au marché ou Thai Hua Museum."},
+ // Koh Samui
+ {id:'chaweng',dest:'Koh Samui',e:'🏖️',n:'Chaweng Beach',tags:['Plages','Restaurant'],time:'5 min · 1,5 km',m:q('Chaweng Beach Koh Samui'),
+  d:"La plus grande plage de Samui : 7 km de sable blanc, restaurants, bars et vie nocturne. Touristique mais idéale en famille."},
+ {id:'lamai',dest:'Koh Samui',e:'🏖️',n:'Lamai Beach',tags:['Plages','Restaurant'],time:'5 min · 1,5 km',m:q('Lamai Beach Koh Samui'),
+  d:"Plage animée de la côte sud-est, avec restaurants et marché de nuit tout près."},
+ {id:'choeng',dest:'Koh Samui',e:'🏖️',n:'Choeng Mon Beach',tags:['Plages','Restaurant'],time:'20 min · 10 km',m:q('Choeng Mon Beach Koh Samui'),
+  d:"Turquoise et calme, très peu touristique. Vue sur Koh Phangan, sable fin blanc."},
+ {id:'maenam',dest:'Koh Samui',e:'🏖️',n:'Mae Nam Beach',tags:['Plages','Restaurant'],time:'22 min · 10 km',m:q('Mae Nam Beach Koh Samui'),
+  d:"Petite plage décontractée, eaux calmes, vue sur Koh Phangan. Tranquillité assurée."},
+ {id:'lipanoi',dest:'Koh Samui',e:'🏖️',n:'Lipa Noi Beach',tags:['Plages'],time:'35 min · 20 km',m:q('Lipa Noi Beach Koh Samui'),
+  d:"Moins connue, côte ouest : couchers de soleil spectaculaires, restaurants simples."},
+ {id:'angthong',dest:'Koh Samui',e:'🌊',n:'Ang Thong Marine Park',tags:['Nature','Snorkeling','Plages'],time:'50 min de route + 1 h de bateau',m:q('Ang Thong Marine National Park'),
+  d:"Archipel de 42 îles, lagons émeraude, falaises karstiques. Snorkeling, kayak, randos. Les tours incluent transport, déjeuner et équipement."},
+ {id:'bophut',dest:'Koh Samui',e:'🏘️',n:"Bophut & Fisherman's Village",tags:['Restaurant','Culture'],time:'20 min · 9 km',m:q("Fisherman's Village Bophut Koh Samui"),
+  d:"Village de pêcheurs avec marché de nuit le vendredi, fruits de mer et artisanat."},
+ {id:'lamainight',dest:'Koh Samui',e:'🍜',n:'Lamai Night Market',tags:['Restaurant'],time:'18 min · 8 km',m:'https://maps.app.goo.gl/2GW2roPpdZ7RRWNn6',
+  d:"Street food variée et bon marché, ambiance de quartier, pas touristique."},
+ {id:'bigb-s',dest:'Koh Samui',e:'🏛️',n:'Big Buddha (Wat Phra Yai)',tags:['Culture'],time:'21 min · 8,5 km',m:q('Big Buddha Wat Phra Yai Koh Samui'),
+  d:"Le Big Buddha qui veille sur l'île, vue panoramique. Épaules et genoux couverts."},
+ {id:'plailaem',dest:'Koh Samui',e:'🏮',n:'Wat Plai Laem',tags:['Culture'],time:'23 min · 9 km · à 5 min de Wat Phra Yai',m:q('Wat Plai Laem Koh Samui'),
+  d:"Temple coloré au bord de l'eau, statue de Guanyin. Accès gratuit, tenue correcte."}
+];
+const QUESTS = [
+ {id:'q1',t:'Goûter un fruit inconnu',p:10},{id:'q2',t:'Marchander un souvenir et gagner',p:15},
+ {id:'q3',t:'Commander en thaï (« Mai phet » compte !)',p:10},{id:'q4',t:'Manger de la street food au marché de nuit',p:10},
+ {id:'q5',t:'Lever de soleil ou coucher de soleil sur la plage',p:10},{id:'q6',t:'Snorkeling : voir un poisson clown',p:20},
+ {id:'q7',t:'Visiter un temple en tenue correcte',p:10},{id:'q8',t:'Trajet en tuk-tuk',p:10},
+ {id:'q9',t:'Photo de famille devant le Big Buddha',p:15},{id:'q10',t:'Dire merci en thaï à 5 personnes',p:10},
+ {id:'q11',t:'Se baigner dans une cascade (Phuket)',p:20},{id:'q12',t:'Repérer un gibbon ou un iguane',p:20}
+];
+const PLAYERS = [{k:'M',n:'Mandjé'},{k:'A',n:'Aude'},{k:'I',n:'Iris'}];
+const PACK = [
+ ['Papiers',['Passeports (validité 6 mois)','Billets d\'avion','Réservations hôtels et bateaux','Assurance voyage','Carte bancaire sans frais à l\'étranger','Un peu d\'espèces en euros']],
+ ['Santé',['Anti-moustiques','Crème solaire (haute protection)','Trousse pharmacie','Médicaments personnels','Gel hydroalcoolique']],
+ ['Plage et activités',['Maillots de bain','Chaussures d\'eau','Masque et tuba (ou location sur place)','Sac étanche pour le téléphone','Chapeau et lunettes de soleil','Bonnes chaussures de marche (trek, Haad Laem Sing)']],
+ ['Temples',['Pantalon léger ou paréo (genoux couverts)','T-shirts ou chemises (épaules couvertes)','Foulard']],
+ ['Électronique',['Adaptateur de prise','Batterie externe','Chargeurs','Carte SIM ou eSIM thaï']]
+];
+const BADGES = [[0,'Touriste en herbe'],[30,'Explorateur de plages'],[60,'Chasseur de temples'],[100,'Roi ou reine du Pad Thaï'],[150,'Légende de Thaïlande']];
+
+/* ---------- État local ---------- */
+let S = {done:{},pack:{},q:{},rate:37,dest:'Toutes',tag:'Tous'};
+try{ Object.assign(S, JSON.parse(localStorage.getItem('thai26')||'{}')); }catch(e){}
+const save = () => { try{ localStorage.setItem('thai26', JSON.stringify(S)); }catch(e){} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:d}) : '';
+
+/* ---------- Navigation par hash ---------- */
+const TABS = ['today','places','quests','pack','tools'];
+function route(){
+  const h = location.hash.slice(1); const t = TABS.includes(h) ? h : 'today';
+  TABS.forEach(x => $('#s-'+x).classList.toggle('on', x===t));
+  document.querySelectorAll('#nav a').forEach(a => { if(a.dataset.s===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- Aujourd'hui ---------- */
+function dayCard(b){
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${b.t} · ${b.d}</h3><span class="pill">Bangkok</span></div>
+    <ul style="margin:8px 0 0;padding-left:20px">${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
+}
+function renderToday(){
+  const now = new Date(); const t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diff = Math.round((START - t0)/864e5);
+  const big=$('#cd-big'), txt=$('#cd-txt');
+  if(diff>0){ big.textContent = diff; txt.textContent = diff===1 ? 'jour avant le départ : demain, Bangkok !' : 'jours avant le départ. Rendez-vous à Bangkok le 20 décembre.'; $('#today-h').textContent='Premier jour : 20/12'; $('#today').innerHTML = dayCard(BKK[0]); }
+  else {
+    const cur = BKK.find(b => +b.day === +t0);
+    big.textContent = 'On y est !'; txt.textContent = 'Bon voyage en famille.';
+    $('#today-h').textContent = 'Programme du jour';
+    $('#today').innerHTML = cur ? dayCard(cur) : `<div class="card">Pas d'étape datée pour aujourd'hui. Pioche dans l'onglet <a href="#places">Lieux</a>.</div>`;
+  }
+  $('#bkk').innerHTML = BKK.map(dayCard).join('');
+}
+
+/* ---------- Lieux ---------- */
+function renderFilters(){
+  const dests = ['Toutes','Phuket','Koh Samui'];
+  const tags = ['Tous','Plages','Snorkeling','Nature','Culture','Restaurant'];
+  const mk = (arr,key) => arr.map(v=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${v}</button>`).join('');
+  $('#f-dest').innerHTML = mk(dests,'dest'); $('#f-tag').innerHTML = mk(tags,'tag');
+}
+function renderPlaces(){
+  const list = PLACES.filter(p => (S.dest==='Toutes'||p.dest===S.dest) && (S.tag==='Tous'||p.tags.includes(S.tag)));
+  $('#places-count').textContent = list.length+' lieu'+(list.length>1?'x':'')+' · '+Object.values(S.done).filter(Boolean).length+' fait(s)';
+  $('#places').innerHTML = list.map(p=>`
+   <details class="place">
+    <summary><span style="font-size:1.6rem">${p.e}</span>
+      <span class="t"><b class="${S.done[p.id]?'done-t':''}">${esc(p.n)}</b><br><span class="muted">${esc(p.dest)} · ${esc(p.time)}</span></span>
+      ${S.done[p.id]?'<span class="pill">Fait</span>':''}</summary>
+    <div class="body">
+      <div class="row">${p.tags.map(t=>`<span class="pill t-${t}">${t}</span>`).join('')}</div>
+      <div>${esc(p.d)}</div>
+      <div class="row">
+        <a class="btn go" href="${p.m}" target="_blank" rel="noopener">Y aller</a>
+        ${p.l?`<a class="btn" href="${p.l}" target="_blank" rel="noopener">${esc(p.ln)}</a>`:''}
+        <button class="btn" data-done="${p.id}">${S.done[p.id]?'Marquer à faire':'Marquer comme fait'}</button>
+      </div>
+    </div></details>`).join('') || '<p class="muted">Aucun lieu pour ce filtre.</p>';
+}
+document.addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(c){ S[c.dataset.k]=c.dataset.v; save(); renderFilters(); renderPlaces(); return; }
+  const d = e.target.closest('[data-done]'); if(d){ const id=d.dataset.done; const open=[...document.querySelectorAll('details.place[open]')].map(x=>x.querySelector('b').textContent);
+    S.done[id]=!S.done[id]; save(); renderPlaces();
+    document.querySelectorAll('details.place').forEach(x=>{ if(open.includes(x.querySelector('b').textContent)) x.open=true; }); return; }
+  const w = e.target.closest('[data-q]'); if(w){ const [id,k]=w.dataset.q.split('|'); S.q[id]=S.q[id]||{}; S.q[id][k]=!S.q[id][k]; save(); renderQuests(); }
+});
+
+/* ---------- Défis ---------- */
+function scores(){ const s={M:0,A:0,I:0}; QUESTS.forEach(x=>PLAYERS.forEach(p=>{ if(S.q[x.id]&&S.q[x.id][p.k]) s[p.k]+=x.p; })); return s; }
+function renderQuests(){
+  const s = scores();
+  $('#score').innerHTML = PLAYERS.map(p=>`<div><span class="muted">${p.n}</span><b>${s[p.k]}</b><span class="muted">pts</span></div>`).join('');
+  const lead = PLAYERS.slice().sort((a,b)=>s[b.k]-s[a.k])[0];
+  const badge = BADGES.filter(b=>s[lead.k]>=b[0]).pop();
+  $('#badge').textContent = s[lead.k]>0 ? `${lead.n} en tête : ${badge[1]}` : 'Aucun point pour l\'instant. Le premier défi est à toi.';
+  $('#quests').innerHTML = QUESTS.map(x=>`<div class="card row" style="justify-content:space-between">
+    <div style="flex:1;min-width:180px"><b>${esc(x.t)}</b><br><span class="muted">${x.p} points</span></div>
+    <div class="who">${PLAYERS.map(p=>`<button data-q="${x.id}|${p.k}" aria-pressed="${!!(S.q[x.id]&&S.q[x.id][p.k])}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.k}</button>`).join('')}</div></div>`).join('');
+}
+
+/* ---------- Valise ---------- */
+function renderPack(){
+  let tot=0,ok=0;
+  $('#pack').innerHTML = PACK.map(([g,items])=>`<h3 style="margin:16px 0 4px">${g}</h3>`+items.map(i=>{ const k=g+'|'+i; tot++; if(S.pack[k]) ok++;
+    return `<label class="check"><input type="checkbox" data-p="${esc(k)}" ${S.pack[k]?'checked':''}><span class="${S.pack[k]?'done-t':''}">${esc(i)}</span></label>`; }).join('')).join('');
+  $('#pack-prog').textContent = ok+' sur '+tot+' prêts';
+}
+document.addEventListener('change', e=>{ const p=e.target.dataset&&e.target.dataset.p; if(p){ S.pack[p]=e.target.checked; save(); renderPack(); } });
+
+/* ---------- Calculette ---------- */
+const num = v => parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
+function quick(){ const r=S.rate; $('#quick').innerHTML=[20,50,100,200,500,1000,2000].map(b=>`<tr><td>${fmt(b,0)} ฿</td><td>${fmt(b/r)} €</td></tr>`).join(''); }
+$('#rate').value = S.rate; quick();
+$('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value = isFinite(v)? fmt(v/S.rate).replace(/\s/g,''):''; });
+$('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').value = isFinite(v)? fmt(v*S.rate,0).replace(/\s/g,''):''; });
+$('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); $('#thb').dispatchEvent(new Event('input')); } });
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderToday(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
+</script>
+</body>
+</html>
