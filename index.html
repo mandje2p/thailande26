@@ -282,6 +282,7 @@ button.person{background:var(--card);cursor:pointer}
 .hungry-cat{background:linear-gradient(90deg,#ff385c,#e00b41)!important;color:#fff!important;box-shadow:0 3px 8px rgba(224,11,65,.35)!important}
 .exh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.exh .h1{margin-right:auto}.hungry-btn{flex:none;margin-bottom:12px;border:0;border-radius:99px;padding:10px 16px;font-weight:700;font-size:.95rem;color:#fff;background:linear-gradient(90deg,#ff385c,#e00b41);box-shadow:0 3px 8px rgba(224,11,65,.35)}
 .stats div,.pcard,.bigcard{background:var(--card)}
+.eat{display:flex;flex-direction:column;gap:10px;margin:0 0 22px}.eat .img{aspect-ratio:16/10;border-radius:20px}.eat .c2 b{display:block;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -961,11 +962,44 @@ function openSheet(id){
   $('#sheet').classList.add('on'); document.body.style.overflow='hidden'; $('#xb').focus();
 }
 const s_lab=d=>d.iso?dFR(d.iso):d.label;
+const EATS=[
+ {id:'e-helix',d:'Bangkok',k:'r',n:'Helix (EmQuartier)',sub:'Centre commercial, Sukhumvit',tags:['Climatisé','Carte variée'],tip:'Classiques américains et plats thaïs : chacun trouve son bonheur, même les plus difficiles.'},
+ {id:'e-rinji',d:'Bangkok',k:'r',n:'Rinji Japanese Dining',sub:'Bangkok',tags:['Chaises hautes','Menu enfants','Coin jeux'],tip:'Chaises hautes, menu enfants et espace de jeu : idéal quand les petits n\'en peuvent plus.'},
+ {id:'e-guzzo',d:'Bangkok',k:'r',n:'Guzzo Steak',sub:'Quartier de Siam',tags:['Menu enfants','Spacieux'],tip:'Beaucoup de place pour bouger et un menu enfants.'},
+ {id:'e-baanying',d:'Bangkok',k:'r',n:'Baan Ying',sub:'Bangkok',tags:['Thaï doux','Prix doux'],tip:'Cuisine thaïe connue, sans piment excessif : sûr pour les enfants.'},
+ {id:'e-cabbages',d:'Bangkok',k:'r',n:'Cabbages & Condoms',sub:'Sukhumvit',tags:['Jardin','Thaï'],tip:'Cadre de jardin, cuisine thaïe classique ; demande « mai phet » (pas épicé) pour les enfants.'},
+ {id:'e-paragon',d:'Bangkok',k:'r',n:'Siam Paragon : étage restauration',sub:'Siam',tags:['Climatisé','Choix énorme'],tip:'Zone plus calme que le reste du centre : pause fraîcheur et grand choix pour tous les goûts.'},
+ {id:'e-3monkeys',d:'Phuket',k:'r',n:'Three Monkeys',sub:'Phuket',tags:['Cadre jungle','Ambiance'],tip:'Restaurant dans la canopée : cadre spectaculaire, les enfants adorent.'},
+ {id:'e-efe',d:'Phuket',k:'r',n:'Efe Turkish Restaurant',sub:'Phuket',tags:['Aire de jeux','Menu enfants'],tip:'Espace de jeu à l\'étage : les parents mangent tranquilles.'},
+ {id:'e-bigboys',d:'Phuket',k:'r',n:'Big Boys\' Burger Club',sub:'Rawai',tags:['Menu enfants','Végé'],tip:'Burgers, options végétariennes et menus enfants.'},
+ {id:'e-eat',d:'Phuket',k:'r',n:'EAT. Bar & Grill',sub:'Karon',tags:['Menu enfants','Cuisine ouverte'],tip:'Menu enfants et cuisine ouverte, les petits regardent cuisiner.'},
+ {id:'e-dino',d:'Phuket',k:'r',n:'Dino Park Mini Golf & Restaurant',sub:'Karon',tags:['Mini-golf','Thème dinosaures'],tip:'Mini-golf préhistorique avec restaurant : repas et jeu au même endroit.'},
+ {id:'e-mormu',d:'Phuket',k:'r',n:'Mor Mu Dong',sub:'Chalong',tags:['Thaï local','Prix doux'],tip:'Adresse thaïe locale, populaire : va-y tôt le soir.'},
+ {id:'e-jung',d:'Phuket',k:'r',n:'Jungceylon : restaurants',sub:'Patong',tags:['Climatisé','Aire de jeux'],tip:'Centre commercial avec aires de jeux, cinéma et fontaine musicale.'},
+ {id:'e-leo',d:'Koh Samui',k:'r',n:'Leo & Lily',sub:'Koh Samui',tags:['Aire de jeux séparée','Cosy'],tip:'Espace de jeux séparé de la salle : repas calme pour les parents.'},
+ {id:'e-monster',d:'Koh Samui',k:'r',n:'Monster Café',sub:'Koh Samui',tags:['Jeux','Activités enfants'],tip:'Jeux et activités pour enfants sur place.'},
+ {id:'e-superchef',d:'Koh Samui',k:'r',n:'Super Chef Restaurant',sub:'Koh Samui',tags:['Jouets','Accueillant'],tip:'Des jouets sont proposés aux enfants.'},
+ {id:'e-limlong',d:'Koh Samui',k:'r',n:'LimLongBar & Restaurant',sub:'Koh Samui',tags:['Enfants servis en premier','Prix doux'],tip:'Le personnel conseille de commander les plats des enfants en premier.'},
+ {id:'e-central',d:'Koh Samui',k:'r',n:'Central Festival Samui : restaurants',sub:'Chaweng',tags:['Climatisé','Choix large'],tip:'Pause climatisée avec beaucoup de choix quand il fait trop chaud.'},
+ {id:'e-fourseasons',d:'Koh Samui',k:'r',n:'Four Seasons Koh Samui : restaurants',sub:'Koh Samui',tags:['Luxe','Menu enfants'],tip:'Pour un extra : menus enfants, gratuit pour les moins de 5 ans.'},
+ {id:'e-padthai',d:'*',k:'t',n:'Pad Thaï de rue',tags:['Sans piment possible','~60 ฿'],tip:'Le classique. Demande « mai phet » pour pas épicé.'},
+ {id:'e-mango',d:'*',k:'t',n:'Mango sticky rice',tags:['Dessert','~100 ฿'],tip:'Riz gluant, mangue, lait de coco : le dessert que tous adorent.'},
+ {id:'e-roti',d:'*',k:'t',n:'Roti banane',tags:['Goûter','~50 ฿'],tip:'Crêpe croustillante à la banane et au lait concentré, préparée devant toi.'},
+ {id:'e-coconut',d:'*',k:'t',n:'Noix de coco fraîche',tags:['Boisson','~50 ฿'],tip:'Idéale sous la chaleur, avec la chair à la cuillère.'},
+ {id:'e-icecream',d:'*',k:'t',n:'Glace à la noix de coco',tags:['Dessert','~40 ฿'],tip:'Servie dans une demi-noix ou un petit pain, avec cacahuètes et riz gluant.'},
+ {id:'e-moo',d:'*',k:'t',n:'Brochettes de porc grillé (moo ping)',tags:['Facile pour les petits','~10 ฿'],tip:'Peu pimenté, se mange avec du riz gluant.'}
+];
+const eMap=e=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.n.replace(/ : .*/,'')+' '+(e.d==='*'?'':e.d));
 function hungrySheet(){
-  const r=PLACES.filter(p=>p.tags.includes('Restaurant')&&(S.dest==='Toutes'||p.dest===S.dest));
-  showForm(`<h2 class="h2" style="margin:0 0 8px">🍜 On a faim</h2><p class="muted" style="margin:0 0 12px">Une table avec vue, ou n'importe quoi autour de vous.</p>
-   <a class="btn go" style="width:100%;margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('restaurant près de moi')}">Restos près de moi</a>
-   ${r.map(p=>`<button class="listing resrow" data-open="${p.id}"><b>${p.e} ${esc(p.n)}</b><span class="sub">${esc(p.dest)} · ${esc(p.time)}</span></button>`).join('')}`);
+  const dd=['Bangkok','Phuket','Koh Samui']; const d=G.hd||(dd.includes(S.dest)?S.dest:'Bangkok'), k=G.hk||'r';
+  const l=EATS.filter(e=>k==='t'?e.k==='t':(e.k==='r'&&e.d===d));
+  showForm(`<h2 class="h2" style="margin:0 0 4px">🍜 On a faim</h2><p class="muted" style="margin:0 0 12px">Sélection pensée pour la famille. Les notes et photos Google s'ouvrent en un tap.</p>
+   <div class="seg scrollx" style="margin:0 -20px 8px;padding:0 20px">${dd.map(x=>`<button class="chip" data-hd="${x}" aria-pressed="${k==='r'&&d===x}">${x}</button>`).join('')}<button class="chip" data-hk="t" aria-pressed="${k==='t'}">🥥 Petits trucs</button></div>
+   <a class="btn go" style="width:100%;margin:6px 0 14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('restaurant près de moi')}">Restos près de moi (Google Maps)</a>
+   ${l.map(e=>`<div class="eat"><div class="img">${pic(e.id,'market',e.n)}</div><div class="c2"><b>${esc(e.n)}</b>${e.sub?`<span class="muted">${esc(e.sub)}</span>`:''}
+     <div class="tags" style="margin:6px 0">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p style="margin:0 0 10px">${esc(e.tip)}</p>
+     ${e.k==='r'?`<a class="btn" target="_blank" rel="noopener" href="${eMap(e)}">⭐ Notes et photos sur Google Maps</a>`:`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.n+' near me')}">Trouver près de moi</a>`}</div></div>`).join('')}
+   <p class="muted" style="font-size:.78rem;margin-top:14px">Adresses choisies d'après des guides famille (Hotels.com, Atly, Honey Kids Asia, Little Steps Asia…). Je ne copie pas les notes Google ici : elles changent, vérifie-les et les horaires sur Google Maps avant d'y aller.</p>`);
 }
 /* ---------- Défis ---------- */
 const grpPlayers=g=>g==='team'?PLAYERS:g==='kids'?KIDS:ADULTS;
@@ -1125,6 +1159,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 document.addEventListener('click',e=>{
   const T=e.target, c=x=>T.closest(x); let el;
   if(c('#bd')||c('#xb')) return closeSheet();
+  if(el=c('[data-hd]')){ G.hd=el.dataset.hd; G.hk='r'; return hungrySheet(); }
+  if(el=c('[data-hk]')){ G.hk=el.dataset.hk; return hungrySheet(); }
   if(el=c('[data-pv]')){ S.pv=el.dataset.pv; save(); renderProfile(); scrollTo(0,0); return; }
   if(el=c('[data-who-set]')){ S.who=el.dataset.whoSet; S.qtab=S.qtab||'Bangkok'; save(); return; }
   if(el=c('[data-jump]')){ const j=el.dataset.jump; if(j==='top') scrollTo({top:0,behavior:'smooth'}); else { const t=document.getElementById(j); t&&t.scrollIntoView({behavior:'smooth',block:'start'}); } document.querySelectorAll('#homechips .pchip2').forEach(x=>x.setAttribute('aria-pressed',x===el?'true':'false')); return; }
