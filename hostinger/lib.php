@@ -65,3 +65,16 @@ function daily_message($kv,$todayIso){
   }
   return null;
 }
+
+/** Qui a le droit d'écrire quoi : chacun pour soi ; un adulte peut aussi jouer pour un enfant. */
+function may_write($who,$key,$val){
+  $kids=['S','E','B','D']; $target=null;
+  if(preg_match('/^q:[^|]+\|([A-Z])$/',$key,$m)) $target=$m[1];
+  elseif(preg_match('/^z:([A-Z])\|/',$key,$m)) $target=$m[1];
+  elseif(preg_match('/^m:([A-Z])$/',$key,$m)) $target=$m[1];
+  elseif(preg_match('/^b:([A-Z])\|/',$key,$m)) $target=$m[1];
+  elseif(preg_match('/^vote:[^|]+\|([A-Z])$/',$key,$m)) $target=$m[1];
+  elseif(strpos($key,'jr:')===0 && is_array($val) && isset($val['k'])) $target=$val['k'];
+  if($target===null) return true;
+  return $target===$who || (!in_array($who,$kids,true) && in_array($target,$kids,true));
+}

@@ -617,14 +617,14 @@ async function pull(){
   if(!sbOn()) return;
   try{
     const r=await fetch(SB.url,{headers:HD()});
-    if(!r.ok){ setSync(r.status===403?'code':'err'); return; }
+    if(!r.ok){ setSync(r.status===403?'code':'err'); if(r.status===403&&!S._lf){ S._lf=1; S.code=''; S.me=''; save(); codeForm('Ton code n\'est plus valide : entre ton code personnel.',1); } return; }
     const rows=await r.json(); let ch=false;
     rows.forEach(({key,val})=>{ if(key in S.pend) return; if(JSON.stringify(S.kv[key])!==JSON.stringify(val)){ S.kv[key]=val; ch=true; } });
     save(); setSync('ok'); if(ch) refresh(); flush();
   }catch(e){ setSync('offline'); }
 }
 function setSync(s){ syncState=s; const el=$('#syncst'); if(el) el.textContent=SYNC_TXT(); }
-const SYNC_TXT=()=>!SB.url?'Mode local : les scores restent sur cet appareil.':({ok:'Synchronisé avec la famille.',code:'Code famille incorrect ou manquant.',offline:'Hors-ligne : tes actions seront envoyées au retour du réseau.',err:'Erreur de synchro, nouvel essai bientôt.',local:'…'}[syncState]||'');
+const SYNC_TXT=()=>!SB.url?'Mode local : les scores restent sur cet appareil.':({ok:'Synchronisé avec la famille.',code:'Pas connecté : entre ton code personnel.',offline:'Hors-ligne : tes actions seront envoyées au retour du réseau.',err:'Erreur de synchro, nouvel essai bientôt.',local:'…'}[syncState]||'');
 function refresh(){
   const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
   if($('#sheet').classList.contains('on') && !openId) return;
@@ -797,7 +797,7 @@ function renderRes(){
 }
 function renderJournal(){
   const l=entries('jr:').sort((a,b)=>b.id.localeCompare(a.id)).slice(0,12);
-  $('#jr-who').innerHTML=PLAYERS.map(p=>`<option value="${p.k}"${S.who===p.k?' selected':''}>${p.n}</option>`).join('');
+  $('#jr-who').innerHTML=canPlay().map(p=>`<option value="${p.k}"${S.who===p.k?' selected':''}>${p.n}</option>`).join('');
   $('#jr-list').innerHTML=l.map(j=>`<div class="jr"><span class="av sm" style="background:${AVC[j.k]||'#888'}">${(PLAYERS.find(p=>p.k===j.k)||{a:'?'}).a}</span><div><span class="muted">${dFR(j.d)} · ${esc(pname(j.k))}</span><div>${esc(j.t)}</div></div></div>`).join('');
 }
 /* ---------- Formulaires en tiroir ---------- */
@@ -830,10 +830,21 @@ function topicForm(){
    <div class="fld"><label for="t-o">Choix (un par ligne, 2 à 4)</label><textarea id="t-o" rows="4" placeholder="Plage&#10;Temple"></textarea></div>
    <div class="row"><button class="btn go" data-act="savetopic">Lancer le vote</button></div>`);
 }
-function codeForm(msg){
-  showForm(`<h2 class="h2" style="margin:0 0 8px">Code famille</h2><p class="muted" style="margin:0 0 14px">${msg||'Entre le code pour partager scores, planning et réservations avec la famille.'}</p>
-   <div class="fld"><label for="f-c">Code</label><input id="f-c" value="${esc(S.code||'')}" autocomplete="off" autocapitalize="off"></div>
-   <div class="row"><button class="btn go" data-act="savecode">Valider</button></div>`);
+function codeForm(msg,bad){
+  showForm(`<h2 class="h2" style="margin:0 0 8px">Connexion</h2><p class="muted" style="margin:0 0 14px">${bad?'<b style="color:var(--rausch-2)">'+msg+'</b>':(msg||'Entre ton code personnel (demande-le à Mandjé). Il te reconnaît automatiquement : pas besoin de choisir ton profil.')}</p>
+   <div class="fld"><label for="f-c">Ton code personnel</label><input id="f-c" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="prénom-xxxx"></div>
+   <div class="row"><button class="btn go" data-act="savecode">Se connecter</button></div>`);
+}
+const canPlay=()=>S.me?PLAYERS.filter(p=>p.k===S.me||(grp(S.me)==='a'&&p.g==='e')):PLAYERS;
+async function login(c){
+  c=c.trim().toLowerCase(); if(!c) return codeForm('Entre ton code.',1);
+  try{
+    const r=await fetch(SB.url+'?me=1',{headers:{'X-Family-Code':c,'Content-Type':'application/json'}});
+    if(r.status===403) return codeForm('Code incorrect. Vérifie-le auprès de Mandjé.',1);
+    if(!r.ok) return codeForm('Le serveur ne répond pas, réessaie dans un instant.',1);
+    const j=await r.json(); S.code=c; S.me=j.who; S.who=j.who; S._lf=0; save(); closeSheet();
+    setSync('local'); await pull(); flush(); refresh(); renderSyncCard(); maybeAskNotif(); subscribePush();
+  }catch(e){ codeForm('Pas de réseau : connecte-toi à internet pour te connecter.',1); }
 }
 /* ---------- Explorer ---------- */
 const G={};
@@ -909,9 +920,9 @@ function renderQuests(){
   const list=QUESTS.filter(x=>x.ph===S.qtab), done=list.filter(x=>PLAYERS.some(p=>qOn(x.id,p.k))).length;
   $('#quests').innerHTML=`<p class="muted" style="margin:0">${done} défi${done>1?'s':''} sur ${list.length} relevé${done>1?'s':''} · touche ton prénom pour valider</p>`+
    list.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b> <span class="pts">+${x.p}</span>${x.aud!=='*'?`<span class="aud">${x.aud==='k'?'Enfants':'Adultes'}</span>`:''}</div>
-    <div class="who">${PLAYERS.filter(p=>eligible(x,p)).map(p=>{const on=qOn(x.id,p.k);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
+    <div class="who">${PLAYERS.filter(p=>eligible(x,p)).map(p=>{const on=qOn(x.id,p.k);return `<button data-q="${x.id}|${p.k}" ${canPlay().some(c=>c.k===p.k)?'':'disabled'} aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
 }
-function whoBar(){return `<div class="seg scrollx" style="margin:0 -20px 12px;padding:0 20px">${PLAYERS.map(p=>`<button class="chip" data-who="${p.k}" aria-pressed="${S.who===p.k}">${p.n}</button>`).join('')}</div>`}
+function whoBar(){return `<div class="seg scrollx" style="margin:0 -20px 12px;padding:0 20px">${canPlay().map(p=>`<button class="chip" data-who="${p.k}" aria-pressed="${S.who===p.k}">${p.n}</button>`).join('')}</div>`}
 function renderGames(){
   const k=S.who, pl=PLAYERS.find(p=>p.k===k), qs=quizOf(k); let h='';
   if(!S.gm){
@@ -977,7 +988,7 @@ function renderExpenses(){
   $('#exp-list').innerHTML=l.slice(0,30).map(x=>`<div class="exp"><span class="muted">${dFR(x.d,{day:'numeric',month:'short'})}</span><span class="grow">${esc(x.l)}</span><b>${fmt(+x.b,0)} ฿</b><button class="mini" data-act="delexp" data-id="${x.id}" aria-label="Supprimer">✕</button></div>`).join('');
 }
 function renderSyncCard(){
-  $('#sync').innerHTML=`<b>Synchronisation famille</b><span class="muted" id="syncst">${SYNC_TXT()}</span>${SB.url?`<button class="btn" data-act="code">${S.code?'Changer le code famille':'Entrer le code famille'}</button>`:''}`;
+  $('#sync').innerHTML=`<b>Synchronisation</b><span class="muted" id="syncst">${SYNC_TXT()}</span>${S.me?`<b>Connecté : ${esc(pname(S.me))}</b>`:''}${SB.url?`<button class="btn" data-act="code">${S.code?'Changer de profil':'Se connecter'}</button>`:''}`;
 }
 function renderPhrases(){
   $('#phr').innerHTML='<tbody>'+PHRASES.map(([a,t,r],i)=>`<tr><td>${a}</td><td><span class="thw">${t}</span><br><span class="muted">${r}</span></td><td><button class="mini say" data-say="${i}" aria-label="Écouter : ${esc(a)}">🔊</button></td></tr>`).join('')+'</tbody>';
@@ -1092,7 +1103,7 @@ document.addEventListener('click',e=>{
     if(a==='notifLater'){ S.nAsked=1; save(); return nSheet(false); }
     if(a==='notifTest'){ localNotify('Test réussi ✅','Les notifications fonctionnent sur cet appareil.'); return; }
     if(a==='code') return codeForm();
-    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); maybeAskNotif(); subscribePush(); return; }
+    if(a==='savecode') return login(val('f-c'));
   }
 });
 document.addEventListener('change',e=>{
@@ -1110,6 +1121,7 @@ $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!window.__rl){ window.__rl=1; location.reload(); } }); }
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
 loadWeather(); maybeAskNotif(new URLSearchParams(location.search).has('notif')); setTimeout(launchNotify,3000); subscribePush();
+if(S.me&&!canPlay().some(p=>p.k===S.who)){ S.who=S.me; save(); }
 if(SB.url&&!S.code) setTimeout(()=>codeForm(),600);
 if(sbOn()){ pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
 
