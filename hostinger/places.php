@@ -1,0 +1,23 @@
+<?php
+$PLACE_NAMES=[
+  "khai"=>"Îles Khai",
+  "rang"=>"Rang Island",
+  "sirey"=>"Koh Sirey",
+  "laemsing"=>"Haad Laem Sing",
+  "jungle"=>"Jungle trek Khao Phra Thaeo",
+  "oldtown"=>"Phuket Old Town",
+  "chalong"=>"Wat Chalong",
+  "bigb-p"=>"Big Buddha de Phuket",
+  "juitui"=>"Jui Tui Shrine",
+  "demi"=>"Idée de demi-journée",
+  "chaweng"=>"Chaweng Beach",
+  "lamai"=>"Lamai Beach",
+  "choeng"=>"Choeng Mon Beach",
+  "maenam"=>"Mae Nam Beach",
+  "lipanoi"=>"Lipa Noi Beach",
+  "angthong"=>"Ang Thong Marine Park",
+  "lamainight"=>"Lamai Night Market",
+  "bigb-s"=>"Big Buddha (Wat Phra Yai)",
+  "bophut"=>"Bophut & Fisherman's Village",
+  "plailaem"=>"Wat Plai Laem",
+];

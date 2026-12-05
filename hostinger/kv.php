@@ -1,6 +1,6 @@
 <?php
 // API de synchro thailande26 (Hostinger, PHP + MySQL). Voir hostinger/LISEZMOI.txt
-require __DIR__.'/config.php'; // définit $DB_HOST,$DB_NAME,$DB_USER,$DB_PASS,$FAMILY_CODE,$ALLOW_ORIGIN
+require __DIR__.'/lib.php'; // config + base + notifications
 header('Access-Control-Allow-Origin: '.$ALLOW_ORIGIN);
 header('Access-Control-Allow-Headers: Content-Type, X-Family-Code');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -9,14 +9,29 @@ if($_SERVER['REQUEST_METHOD']==='OPTIONS'){ http_response_code(204); exit; }
 $code=$_SERVER['HTTP_X_FAMILY_CODE']??'';
 if(!hash_equals($FAMILY_CODE,$code)){ http_response_code(403); echo '{"error":"code"}'; exit; }
 try{
-  $db=new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4",$DB_USER,$DB_PASS,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-  $db->exec("CREATE TABLE IF NOT EXISTS kv(k VARCHAR(190) PRIMARY KEY, v MEDIUMTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)");
+  $db=db_open();
+  if($_SERVER['REQUEST_METHOD']==='POST' && isset($_GET['sub'])){ // inscription d'un appareil aux notifications
+    $b=json_decode(file_get_contents('php://input'),true); $sub=$b['sub']??null;
+    if(!$sub||empty($sub['endpoint'])||empty($sub['keys']['p256dh'])||empty($sub['keys']['auth'])){ http_response_code(400); echo '{"error":"bad"}'; exit; }
+    $who=preg_replace('/[^A-Z]/','',strtoupper(substr($b['who']??'',0,1)));
+    $db->prepare("REPLACE INTO push_subs(h,endpoint,p256dh,auth,who) VALUES(?,?,?,?,?)")->execute([sha1($sub['endpoint']),$sub['endpoint'],$sub['keys']['p256dh'],$sub['keys']['auth'],$who]);
+    echo '{"ok":1}'; exit;
+  }
   if($_SERVER['REQUEST_METHOD']==='POST'){
     $rows=json_decode(file_get_contents('php://input'),true);
     if(!is_array($rows)||count($rows)>500){ http_response_code(400); echo '{"error":"bad"}'; exit; }
-    $st=$db->prepare("INSERT INTO kv(k,v) VALUES(?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)");
-    foreach($rows as $r){ if(!isset($r['key'])||strlen($r['key'])>190) continue; $st->execute([$r['key'],json_encode($r['val'],JSON_UNESCAPED_UNICODE)]); }
-    echo '{"ok":1}'; exit;
+    $keys=array_values(array_filter(array_map(fn($r)=>$r['key']??null,$rows)));
+    $old=[]; if($keys){ $in=implode(',',array_fill(0,count($keys),'?')); $q=$db->prepare("SELECT k,v FROM kv WHERE k IN ($in)"); $q->execute($keys); foreach($q as $r) $old[$r['k']]=json_decode($r['v'],true); }
+    $st=$db->prepare("INSERT INTO kv(k,v) VALUES(?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)"); $lines=[];
+    foreach($rows as $r){ if(!isset($r['key'])||strlen($r['key'])>190) continue; $st->execute([$r['key'],json_encode($r['val'],JSON_UNESCAPED_UNICODE)]);
+      $l=event_line($r['key'],$r['val'],$old[$r['key']]??null); if($l) $lines[]=$l; }
+    $resp='{"ok":1}'; ignore_user_abort(true); header('Connection: close'); header('Content-Length: '.strlen($resp)); echo $resp;
+    if($lines){ // répond d'abord, notifie ensuite
+      if(function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif(function_exists('litespeed_finish_request')) litespeed_finish_request(); else { @ob_flush(); flush(); }
+      $n=count($lines); $body=implode("\n",array_slice($lines,0,3)).($n>3?"\n+ ".($n-3)." autre(s)":'');
+      try{ push_send($db,'Thaïlande 2026',$body,substr($_GET['who']??'',0,1)); }catch(Throwable $e){}
+    }
+    exit;
   }
   $out=[]; foreach($db->query("SELECT k,v FROM kv") as $r){ $out[]=['key'=>$r['k'],'val'=>json_decode($r['v'],true)]; }
   echo json_encode($out,JSON_UNESCAPED_UNICODE);
