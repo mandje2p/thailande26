@@ -183,42 +183,125 @@ nav a[aria-current="page"]{color:var(--rausch)}
 .exp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 #exp-tot{font-size:1.3rem}.say{font-size:1.3rem}
 #sync{gap:8px}
+
+/* ===== Refonte façon application Airbnb ===== */
+:root{--topbg:#ebebeb;--pillbg:#fffefc;--rausch:#ff385c;--rausch-2:#e00b41;--chipsh:0 2px 5px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--topbg:#2a2a2a;--pillbg:#262626}}
+body{background:linear-gradient(180deg,var(--topbg) 0,var(--bg) 260px) no-repeat,var(--bg);padding-bottom:calc(88px + env(safe-area-inset-bottom));letter-spacing:-.005em}
+.wrap{padding:0 24px}
+.top{position:static;background:none;padding:calc(14px + env(safe-area-inset-top)) 0 0}
+.pill-search{max-width:none;justify-content:center;gap:12px;height:58px;padding:0 24px;border:0;border-radius:99px;background:var(--pillbg);
+  box-shadow:0 4px 12px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);font-weight:600;font-size:1rem}
+.pill-search span{display:inline;font-size:1rem;color:var(--ink);font-weight:600}
+.pill-search svg{flex:none}
+.chips,.cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:22px -24px 0;padding:6px 24px 10px;border:0}
+.chips::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.pchip2,.cat{flex:none;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 12px;border:0;border-radius:99px;background:var(--pillbg);
+  box-shadow:var(--chipsh);font-size:1rem;font-weight:500;color:var(--ink);border-bottom:0;text-align:left}
+.pchip2 i,.cat i{font-style:normal;font-size:1.6rem;line-height:1;display:inline;filter:none;opacity:1}
+.pchip2[aria-pressed="true"],.cat[aria-pressed="true"]{background:#e3e3e3;box-shadow:inset 0 2px 4px rgba(0,0,0,.18);border:0;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pchip2[aria-pressed="true"],:root:not([data-theme="light"]) .cat[aria-pressed="true"]{background:#444}}
+.seg{margin:6px 0 14px;gap:8px}
+.chip{border:0;background:var(--pillbg);box-shadow:var(--chipsh);padding:9px 16px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.bigcard{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:24px;padding:22px 22px 22px 24px;margin:14px 0 16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.09),0 0 0 .5px rgba(0,0,0,.05);text-align:left;width:100%;border:0}
+.bigcard .k{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}
+.bigcard h3{font-size:1.3rem;font-weight:600;letter-spacing:-.015em;margin:6px 0 6px;text-wrap:balance}
+.bigcard .s{color:var(--muted);font-size:.95rem;line-height:1.35}
+.cal{flex:none;width:92px;height:96px;border-radius:14px;background:#fffdf9;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.2),inset 0 -6px 0 rgba(160,110,70,.35);border:5px solid #b98b5e;border-top-width:9px}
+.cal:before,.cal:after{content:"";position:absolute;top:-17px;width:9px;height:22px;border-radius:5px;background:linear-gradient(90deg,#d9d9d9,#8f8f8f);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cal:before{left:20px}.cal:after{right:20px}
+.cal small{font-size:.62rem;font-weight:600;letter-spacing:.04em;color:#555;text-transform:uppercase}
+.cal b{font-size:2.4rem;line-height:1;font-weight:700;color:var(--rausch-2);letter-spacing:-.03em}
+.rail{gap:12px;margin:0 -24px;padding:0 24px 8px;scroll-padding-left:24px}
+.rail.promo>*{width:84%;max-width:330px}
+.rail:not(.promo)>*{width:122px;max-width:none}
+.pcard{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:22px;padding:20px 18px 20px 22px;min-height:118px;
+  box-shadow:0 4px 18px rgba(0,0,0,.09),0 0 0 .5px rgba(0,0,0,.05)}
+.pcard b{display:block;font-size:1.1rem;font-weight:600;line-height:1.25;margin-bottom:10px;text-wrap:balance}
+.pcard a,.pcard button{display:inline-block;background:var(--soft);border:0;border-radius:99px;padding:9px 16px;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink)}
+.pcard .ic{font-size:3.2rem;line-height:1;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin:32px 0 14px}
+.sh h2{font-size:1.45rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.sh .th{display:inline;font-size:.85rem;margin-left:6px}
+.sh p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.step .img{aspect-ratio:1/1;border-radius:18px}
+.step .meta{padding:8px 0 0}
+.step b{font-weight:500;font-size:.95rem;line-height:1.25}.step .sub{font-size:.85rem}
+.h1{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:calc(26px + env(safe-area-inset-top)) 0 12px}
+.h2{font-size:1.45rem;font-weight:600;letter-spacing:-.02em}
+.grid{gap:30px}
+.grid .img{aspect-ratio:1/1;border-radius:22px}
+.listing b{font-weight:600}
+.calc,.wxc,.topic,.person,.resrow{border:0;border-radius:22px;box-shadow:0 4px 18px rgba(0,0,0,.09),0 0 0 .5px rgba(0,0,0,.05);background:var(--card)}
+.resrow{padding:14px 18px}
+.btn{border-radius:99px}
+.btn.big{width:100%;min-height:54px;font-size:1rem}
+.btn.plain{border:0;background:transparent;color:var(--ink);text-decoration:underline}
+/* barre d'onglets */
+nav{background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px);border-top:.5px solid rgba(0,0,0,.18);
+  padding:8px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:rgba(18,18,18,.94)}}
+nav a{max-width:none;font-size:.72rem;font-weight:500;color:#6a6a6a;padding:2px 0}
+nav a svg{width:30px;height:30px;margin-bottom:2px;stroke-width:1.5}
+nav a[aria-current="page"]{color:var(--rausch)}
+nav a[aria-current="page"] svg{stroke-width:2}
+.sheet .p{border-radius:28px 28px 0 0}
+/* feuille notifications */
+.nsheet{position:fixed;inset:0;z-index:40;visibility:hidden}
+.nsheet .nbd{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.nsheet .np{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 24px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .42s cubic-bezier(.22,.9,.28,1);box-shadow:0 -10px 40px rgba(0,0,0,.25);text-align:center}
+.nsheet.on{visibility:visible}.nsheet.on .nbd{background:rgba(0,0,0,.45)}.nsheet.on .np{transform:none}
+.nsheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 18px}
+.nsheet .nic{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:2.4rem;background:linear-gradient(135deg,#ff6a85,#e00b41);box-shadow:0 8px 20px rgba(224,11,65,.35)}
+.nsheet h2{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+.nsheet p{color:var(--muted);margin:8px 0 20px}
+.nsheet .btn+.btn{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.nsheet .np{transition:none}}
 </style>
 </head>
 <body>
-<div class="top">
-  <a class="pill-search" href="#trip" aria-label="Retour au voyage">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <span class="t"><b>Thaïlande · 20 déc. 2026</b><span>Phuket · Koh Samui · Bangkok · ประเทศไทย</span></span>
-    <span class="jbadge" id="jb">J-?</span>
-  </a>
-  <div class="lai" aria-hidden="true"></div>
-</div>
-
 <main class="wrap">
 <!-- VOYAGE -->
 <section class="sec on" id="s-trip">
-  <h1 class="h1">Votre voyage</h1>
-  <div class="trip" id="trip-hero"></div>
-  <div class="h2"><span class="th">เส้นทาง</span>Étapes</div>
+  <div class="top">
+    <a class="pill-search" href="#explore" aria-label="Explorer les lieux">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Commencer l'exploration</span>
+    </a>
+  </div>
+  <div class="chips" id="homechips">
+    <button class="pchip2" data-jump="top" aria-pressed="true"><i>🌏</i>Tout voir</button>
+    <button class="pchip2" data-jump="a-steps" aria-pressed="false"><i>🛕</i>Étapes</button>
+    <button class="pchip2" data-jump="a-plan" aria-pressed="false"><i>📅</i>Planning</button>
+    <button class="pchip2" data-jump="a-res" aria-pressed="false"><i>🎟️</i>Réservations</button>
+    <button class="pchip2" data-jump="a-wx" aria-pressed="false"><i>⛅</i>Météo</button>
+    <button class="pchip2" data-jump="a-jr" aria-pressed="false"><i>📓</i>Journal</button>
+  </div>
+  <div class="bigcard" id="nextcard"></div>
+  <div class="rail promo" id="promos"></div>
+  <div class="sh" id="a-steps"><div><h2>Les étapes <span class="th">เส้นทาง</span></h2><p>Bangkok, Phuket, Koh Samui</p></div></div>
   <div class="rail" id="steps"></div>
   <div class="h2" id="today-wrap"><span class="th">วันนี้</span><span id="today-h">Programme du jour</span></div>
   <div id="today"></div>
-  <div class="h2"><span class="th">อากาศ</span>Météo et coucher de soleil</div>
+  <div class="sh" id="a-wx"><div><h2>Météo et coucher de soleil <span class="th">อากาศ</span></h2><p>Prévisions sur 6 jours</p></div></div>
   <div id="wx"></div>
-  <div class="h2"><span class="th">แผน</span>Planning</div>
+  <div class="sh" id="a-plan"><div><h2>Planning <span class="th">แผน</span></h2><p>Jour par jour, avec un rythme adapté aux enfants</p></div></div>
   <div class="row" style="margin-bottom:6px"><button class="btn" data-act="editdates">📅 Dates du voyage</button></div>
   <div id="plan"></div>
-  <div class="h2"><span class="th">จอง</span>Réservations</div>
+  <div class="sh" id="a-res"><div><h2>Réservations <span class="th">จอง</span></h2><p>Vols, hôtels, ferries, restos</p></div></div>
   <div class="row" style="margin-bottom:6px"><button class="btn" data-act="addres">+ Ajouter</button></div>
   <div id="res"></div>
-  <div class="h2"><span class="th">บันทึก</span>Journal du voyage</div>
+  <div class="sh" id="a-jr"><div><h2>Journal du voyage <span class="th">บันทึก</span></h2><p>Un souvenir par jour</p></div></div>
   <div class="calc" style="gap:8px">
     <div class="fld"><label for="jr-who">Qui écrit ?</label><select id="jr-who"></select></div>
     <div class="fld"><label for="jr-t">Un souvenir du jour</label><textarea id="jr-t" rows="2" placeholder="Abel a goûté un insecte…"></textarea></div>
     <button class="btn go" data-act="jrsave">Ajouter au journal</button></div>
   <div id="jr-list"></div>
-  <div class="h2"><span class="th">แผนที่</span>Cartes interactives</div>
+  <div class="sh"><div><h2>Cartes interactives <span class="th">แผนที่</span></h2></div></div>
   <p class="muted" style="margin:0 0 8px">Astuce hors-ligne : ouvre la carte dans Google Maps, puis « Télécharger la carte hors connexion » pour la zone. Elle marchera sans réseau.</p>
   <div class="row">
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg" target="_blank" rel="noopener">Carte Phuket</a>
@@ -228,6 +311,7 @@ nav a[aria-current="page"]{color:var(--rausch)}
 
 <!-- EXPLORER -->
 <section class="sec" id="s-explore">
+  <h1 class="h1">Explorer</h1>
   <div class="cats" id="cats"></div>
   <div class="seg" id="dest"></div>
   <p class="muted" id="count" style="margin:-6px 0 14px"></p>
@@ -236,7 +320,7 @@ nav a[aria-current="page"]{color:var(--rausch)}
 
 <!-- DEFIS -->
 <section class="sec" id="s-quests">
-  <h1 class="h1">Défis et jeux</h1>
+  <h1 class="h1">Défis</h1>
   <div class="calc" id="team" style="gap:6px;padding:14px 16px;margin-bottom:14px"></div>
   <div class="people" id="people"></div>
   <p class="muted" id="badge" style="margin:10px 0 0"></p>
@@ -276,6 +360,8 @@ nav a[aria-current="page"]{color:var(--rausch)}
   <p class="muted">Les hommes terminent par « khrap », les femmes par « kha ».</p>
   <div class="h2"><span class="th">ตัวเลข</span>Les chiffres</div>
   <div class="nums" id="nums"></div>
+  <div class="h2"><span class="th">แจ้งเตือน</span>Notifications</div>
+  <div class="calc" id="notifcard"></div>
   <div class="h2"><span class="th">ซิงค์</span>Famille</div>
   <div class="calc" id="sync"></div>
   <div class="h2"><span class="th">ควรรู้</span>Bon à savoir</div>
@@ -293,6 +379,16 @@ nav a[aria-current="page"]{color:var(--rausch)}
   <div class="p" id="sp"></div>
 </div>
 
+<div class="nsheet" id="nsheet" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+  <div class="nbd" data-act="notifLater"></div>
+  <div class="np"><div class="grab"></div>
+    <div class="nic">🔔</div>
+    <h2 id="ntitle">Reste au courant du voyage</h2>
+    <p>Active les notifications pour recevoir le programme du jour, le compte à rebours et les nouveautés de la famille dès que tu ouvres l'appli.</p>
+    <button class="btn go big" data-act="notifOn">Activer les notifications</button>
+    <button class="btn plain big" data-act="notifLater">Plus tard</button>
+  </div>
+</div>
 <nav id="nav" aria-label="Sections">
   <a href="#trip" data-s="trip"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Voyage</a>
   <a href="#explore" data-s="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explorer</a>
@@ -615,7 +711,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 /* ---------- Dates et planning ---------- */
-const cfg=()=>kvGet('cfg:dates',{order:['phuket','samui'],phuket:['',''],samui:['',''],back:''});
+const cfg=()=>kvGet('cfg:dates',{order:['phuket','samui'],phuket:['',''],samui:['2026-12-28','2027-01-02'],back:''});
 function rangeDays(from,to){ const out=[]; if(!from||!to||to<from) return out; let d=new Date(from+'T12:00:00'); const e=new Date(to+'T12:00:00');
   while(d<=e&&out.length<21){ out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); d=new Date(d.getTime()+864e5); } return out; }
 function steps(){
@@ -644,9 +740,17 @@ function renderPlanning(){
 function renderTrip(){
   const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const diff=Math.round((START-t0)/864e5), started=diff<=0;
-  $('#jb').textContent=started?'En route':'J-'+diff;
-  $('#trip-hero').innerHTML=pic('hero','temple','Wat Arun, Bangkok')+`<div class="shade"></div><div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
-    <div style="font-weight:600;margin-top:4px">${started?'Bon voyage en famille':(diff===1?'jour avant le départ':'jours avant le départ')}</div></div>`;
+  const st0=steps(), cur0=st0.find(x=>x.days.some(d=>d.iso===todayISO()))||st0[0];
+  const dn=started?Math.max(1,Math.round((t0-START)/864e5)+1):diff;
+  $('#nextcard').innerHTML=`<div><div class="k">📍 ${started?'Étape en cours':'Prochaine étape'}</div><h3>${esc(cur0.name)} <span class="th">${cur0.th}</span></h3>
+    <div class="s">${stepRange(cur0)}${st0.length>1?' · puis '+st0.slice(st0.indexOf(cur0)+1).map(x=>x.name).join(' et '):''}</div></div>
+    <div class="cal" aria-label="${started?'Jour '+dn+' du voyage':'Dans '+diff+' jours'}"><small>${started?'Jour':'Dans'}</small><b>${dn}</b><small>${started?'du voyage':(diff>1?'jours':'jour')}</small></div>`;
+  $('#nextcard').dataset.jump='a-plan';
+  const fam=PLAYERS.reduce((a,p)=>a+total(p.k),0), dep=entries('dep:').reduce((a,x)=>a+(+x.b||0),0);
+  let pk=0,pt=0; PACK.forEach(([g,it])=>it.forEach(i=>{pt++; if(S.pack[g+'|'+i]) pk++;}));
+  $('#promos').innerHTML=`<div class="pcard"><div><b>${fmt(fam,0)} points pour la famille</b><a href="#quests">Voir les défis</a></div><span class="ic">🏆</span></div>
+   <div class="pcard"><div><b>${fmt(dep,0)} ฿ dépensés ≈ ${fmt(dep/S.rate,0)} €</b><a href="#tools">Ajouter une dépense</a></div><span class="ic">💸</span></div>
+   <div class="pcard"><div><b>Valise : ${pk} sur ${pt} prêts</b><a href="#pack">Ouvrir la valise</a></div><span class="ic">🧳</span></div>`;
   const st=steps();
   $('#steps').innerHTML=st.map(s=>{ const k={bkk:['temple','bkk'],phuket:['beach','phk'],samui:['reef','smi']}[s.key];
     return `<button class="listing step" data-step="${s.key==='bkk'?'':s.dest}"><div class="img">${pic('step-'+k[1],k[0],s.name)}</div><div class="meta"><div><b>${s.name} <span class="th">${s.th}</span></b><span class="sub">${stepRange(s)}</span></div></div></button>`; }).join('');
@@ -874,11 +978,56 @@ function renderPhrases(){
 }
 function speak(txt){ if(!('speechSynthesis' in window)) return alert('Lecture audio indisponible sur cet appareil.'); const u=new SpeechSynthesisUtterance(txt); u.lang='th-TH'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
 
+
+/* ---------- Notifications ---------- */
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const nSupported=()=>'Notification' in window&&'serviceWorker' in navigator;
+async function localNotify(title,body){
+  try{ const r=await navigator.serviceWorker.ready; await r.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'thai26',renotify:true,data:{url:'./'}}); return true; }catch(e){ return false; }
+}
+function nSheet(on){ $('#nsheet').classList.toggle('on',on); if(on) setTimeout(()=>{ const b=$('#nsheet [data-act="notifOn"]'); b&&b.focus(); },450); }
+function maybeAskNotif(force){
+  if(!nSupported()||Notification.permission!=='default'||(SB.url&&!S.code)) return;
+  if(!force&&(S.nAsked||!(standalone()||S.askNotif))) return;
+  setTimeout(()=>nSheet(true),1300);
+}
+async function enableNotif(){
+  nSheet(false); S.nAsked=1; save();
+  let p='denied'; try{ p=await Notification.requestPermission(); }catch(e){}
+  if(p==='granted'){ localNotify('Notifications activées 🎉','Tu recevras le programme du jour et les nouveautés de la famille quand tu ouvres l\'appli.'); S.lastN=todayISO(); save(); }
+  renderNotifCard();
+}
+function renderNotifCard(){
+  const el=$('#notifcard'); if(!el) return; let h;
+  if(!nSupported()) h='<span class="muted">Sur iPhone : ajoute l\'appli à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil), ouvre-la, puis reviens ici.</span>';
+  else if(Notification.permission==='granted') h='<b>Notifications activées ✓</b><span class="muted">Programme du jour, compte à rebours et nouveautés de la famille à chaque ouverture.</span><button class="btn" data-act="notifTest">Envoyer un test</button>';
+  else if(Notification.permission==='denied') h='<b>Notifications bloquées</b><span class="muted">Autorise-les dans les réglages de ton téléphone pour cette appli.</span>';
+  else h='<b>Notifications désactivées</b><span class="muted">Reçois le programme du jour et les nouveautés de la famille.</span><button class="btn go" data-act="notifOn">Activer les notifications</button>';
+  el.innerHTML=h;
+}
+const WATCH=['q:','jr:','vote:','res:','d:','dep:','topic:'];
+function launchNotify(){
+  if(!nSupported()||Notification.permission!=='granted') return;
+  const keys=Object.entries(S.kv).filter(([k,v])=>v&&!v.del&&WATCH.some(p=>k.startsWith(p))).map(([k])=>k);
+  const fresh=S.seen?keys.filter(k=>!S.seen.includes(k)).length:0; S.seen=keys; save();
+  const iso=todayISO(); if(S.lastN===iso&&!fresh) return; const lines=[];
+  if(S.lastN!==iso){
+    const d=Math.round((START-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);
+    if(d>0) lines.push(d===1?'Départ demain pour la Thaïlande !':'J-'+d+' avant la Thaïlande.');
+    else{ const st=steps(); let cd=null,cs=null; st.forEach(s=>s.days.forEach(x=>{ if(x.iso===iso){cd=x;cs=s;} }));
+      if(cd){ const pl=PLACES.filter(p=>kvGet('plan:'+p.id,false)===cd.id).map(p=>p.n); lines.push(cs.name+' aujourd\'hui : '+(pl.length?pl.join(', '):(cd.items[0]||'jour libre'))+'.'); } }
+  }
+  if(fresh) lines.push(fresh+' nouveauté'+(fresh>1?'s':'')+' de la famille (défis, votes, journal…).');
+  if(lines.length){ S.lastN=iso; save(); localNotify('Thaïlande 2026',lines.join('\n')); }
+}
+addEventListener('appinstalled',()=>{ S.askNotif=1; save(); maybeAskNotif(true); });
+
 /* ---------- Clics ---------- */
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 document.addEventListener('click',e=>{
   const T=e.target, c=x=>T.closest(x); let el;
   if(c('#bd')||c('#xb')) return closeSheet();
+  if(el=c('[data-jump]')){ const j=el.dataset.jump; if(j==='top') scrollTo({top:0,behavior:'smooth'}); else { const t=document.getElementById(j); t&&t.scrollIntoView({behavior:'smooth',block:'start'}); } document.querySelectorAll('#homechips .pchip2').forEach(x=>x.setAttribute('aria-pressed',x===el?'true':'false')); return; }
   if(el=c('[data-fav]')){ e.stopPropagation(); const id=el.dataset.fav; S.fav[id]=!S.fav[id]; save(); renderPlaces(); if(openId) openSheet(openId); return; }
   if(el=c('[data-open]')){ return openSheet(el.dataset.open); }
   if(el=c('[data-done]')){ const id=el.dataset.done; kvSet('d:'+id,!isDone(id)); renderPlaces(); openSheet(id); return; }
@@ -921,8 +1070,11 @@ document.addEventListener('click',e=>{
     if(a==='addexp'){ const l=val('dep-l').trim(), b=num(val('dep-b')); if(!l||!(b>0)) return; kvSet('dep:'+uid(),{d:todayISO(),l,b}); $('#dep-l').value='';$('#dep-b').value=''; renderExpenses(); return; }
     if(a==='delexp'){ kvSet('dep:'+id,{del:1}); renderExpenses(); return; }
     if(a==='jrsave'){ const t=val('jr-t').trim(); if(!t) return; kvSet('jr:'+uid(),{k:val('jr-who'),t,d:todayISO()}); $('#jr-t').value=''; renderJournal(); return; }
+    if(a==='notifOn') return enableNotif();
+    if(a==='notifLater'){ S.nAsked=1; save(); return nSheet(false); }
+    if(a==='notifTest'){ localNotify('Test réussi ✅','Les notifications fonctionnent sur cet appareil.'); return; }
     if(a==='code') return codeForm();
-    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); return; }
+    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); maybeAskNotif(); return; }
   }
 });
 document.addEventListener('change',e=>{
@@ -931,7 +1083,7 @@ document.addEventListener('change',e=>{
 });
 
 /* ---------- Démarrage ---------- */
-renderPhrases(); renderSyncCard(); renderExpenses();
+renderPhrases(); renderSyncCard(); renderExpenses(); renderNotifCard();
 const quick0=()=>{ $('#rate').value=S.rate; quick(); };
 quick0();
 $('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value=isFinite(v)?fmt(v/S.rate).replace(/\s/g,''):''; });
@@ -939,7 +1091,7 @@ $('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').v
 $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); renderExpenses(); $('#thb').dispatchEvent(new Event('input')); } });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
-loadWeather();
+loadWeather(); maybeAskNotif(new URLSearchParams(location.search).has('notif')); setTimeout(launchNotify,3000);
 if(SB.url&&!S.code) setTimeout(()=>codeForm(),600);
 if(sbOn()){ pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
 
