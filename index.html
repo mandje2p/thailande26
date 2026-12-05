@@ -374,7 +374,7 @@ const PACK = [
 
 
 /* ---------- Joueurs, défis, quiz, objectifs ---------- */
-const SB = {url:'', key:''};   // synchro Supabase : à remplir quand la base thailande26 existe
+const SB = {url:'https://frosty-cyan-camel-77.hostingersite.com/thailande26-api/kv.php'};   // API de synchro (PHP + MySQL, Hostinger)
 const PLAYERS=[{k:'N',n:'Nicole',a:'Ni',g:'a'},{k:'A',n:'Aude',a:'Au',g:'a'},{k:'V',n:'Vincent',a:'Vi',g:'a'},{k:'S',n:'Sasha',a:'Sa',g:'e'},
  {k:'E',n:'Inès',a:'In',g:'e'},{k:'I',n:'Iris',a:'Ir',g:'a'},{k:'M',n:'Mandjé',a:'Ma',g:'a'},{k:'B',n:'Abel',a:'Ab',g:'e'},{k:'D',n:'Dune',a:'Du',g:'e'}];
 const AVC={N:'#e8603c',A:'#0f7a5c',V:'#2a6fb8',S:'#c28a00',E:'#d6336c',I:'#7b3fa0',M:'#ff385c',B:'#2f8f4e',D:'#0b8aa8'};
@@ -940,7 +940,8 @@ $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
 loadWeather();
-if(sbOn()){ if(!S.code) setSync('code'); pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
+if(SB.url&&!S.code) setTimeout(()=>codeForm(),600);
+if(sbOn()){ pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
 
 </script>
 </body>
