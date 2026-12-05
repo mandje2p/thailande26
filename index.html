@@ -162,6 +162,27 @@ nav a svg{display:block;margin:0 auto 3px;width:26px;height:26px;stroke:currentC
 nav a[aria-current="page"]{color:var(--rausch)}
 @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:no-preference){.sheet.on .p{animation:up .25s ease}@keyframes up{from{transform:translateY(40px);opacity:.5}}}
+
+.who{display:flex!important;flex-wrap:wrap;gap:8px!important}.who button{width:40px!important;height:40px;aspect-ratio:auto!important}
+.aud{margin-left:6px;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.eff{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff;background:var(--c)}
+.famtip{border-left:4px solid var(--c);background:var(--soft);padding:10px 12px;border-radius:10px;margin:0 0 14px;font-size:.92rem}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;flex:1}.fld label{font-size:.8rem;font-weight:700;color:var(--muted)}
+.fld input,.fld select,.fld textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.grow{flex:1;min-width:0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stephd{margin:16px 0 0;padding-top:6px}.pchip{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;background:var(--soft);border-radius:10px;cursor:pointer;font-size:.9rem}
+.pchip button,.mini{border:0;background:transparent;font-size:1rem;padding:6px 8px;color:var(--muted)}
+.wxc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}.wxs{display:flex;justify-content:space-between;margin-top:8px;text-align:center;font-size:.8rem}.wxs div{display:flex;flex-direction:column;gap:2px;flex:1}
+.resrow{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;background:var(--card)}
+.resrow .sub{display:block;color:var(--muted);font-size:.85rem}
+.jr{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.av.sm{width:30px;height:30px;font-size:.7rem;flex:none}
+.chip.hungry{margin-left:auto;border-color:var(--rausch);color:var(--rausch)}
+.topic{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.vopt{position:relative;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);overflow:hidden;font:inherit;text-align:left}
+.vopt i{position:absolute;inset:0 auto 0 0;background:rgba(255,56,92,.14)}.vopt span,.vopt b{position:relative}.vopt.mine{border-color:var(--rausch);border-width:2px}
+.exp{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#exp-tot{font-size:1.3rem}.say{font-size:1.3rem}
+#sync{gap:8px}
 </style>
 </head>
 <body>
@@ -183,9 +204,22 @@ nav a[aria-current="page"]{color:var(--rausch)}
   <div class="rail" id="steps"></div>
   <div class="h2" id="today-wrap"><span class="th">วันนี้</span><span id="today-h">Programme du jour</span></div>
   <div id="today"></div>
-  <div class="h2"><span class="th">กรุงเทพฯ</span>Programme à Bangkok</div>
-  <div id="bkk"></div>
+  <div class="h2"><span class="th">อากาศ</span>Météo et coucher de soleil</div>
+  <div id="wx"></div>
+  <div class="h2"><span class="th">แผน</span>Planning</div>
+  <div class="row" style="margin-bottom:6px"><button class="btn" data-act="editdates">📅 Dates du voyage</button></div>
+  <div id="plan"></div>
+  <div class="h2"><span class="th">จอง</span>Réservations</div>
+  <div class="row" style="margin-bottom:6px"><button class="btn" data-act="addres">+ Ajouter</button></div>
+  <div id="res"></div>
+  <div class="h2"><span class="th">บันทึก</span>Journal du voyage</div>
+  <div class="calc" style="gap:8px">
+    <div class="fld"><label for="jr-who">Qui écrit ?</label><select id="jr-who"></select></div>
+    <div class="fld"><label for="jr-t">Un souvenir du jour</label><textarea id="jr-t" rows="2" placeholder="Abel a goûté un insecte…"></textarea></div>
+    <button class="btn go" data-act="jrsave">Ajouter au journal</button></div>
+  <div id="jr-list"></div>
   <div class="h2"><span class="th">แผนที่</span>Cartes interactives</div>
+  <p class="muted" style="margin:0 0 8px">Astuce hors-ligne : ouvre la carte dans Google Maps, puis « Télécharger la carte hors connexion » pour la zone. Elle marchera sans réseau.</p>
   <div class="row">
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg" target="_blank" rel="noopener">Carte Phuket</a>
     <a class="btn go" href="https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA" target="_blank" rel="noopener">Carte Koh Samui</a>
@@ -206,9 +240,11 @@ nav a[aria-current="page"]{color:var(--rausch)}
   <div class="calc" id="team" style="gap:6px;padding:14px 16px;margin-bottom:14px"></div>
   <div class="people" id="people"></div>
   <p class="muted" id="badge" style="margin:10px 0 0"></p>
+  <div class="seg" id="lbtabs" style="margin-bottom:10px"></div>
   <div class="seg scrollx" id="qtabs" style="margin:16px -20px 10px;padding:0 20px"></div>
   <div id="quests"></div>
   <div id="games"></div>
+  <div id="votes"></div>
 </section>
 
 <!-- VALISE -->
@@ -230,11 +266,18 @@ nav a[aria-current="page"]{color:var(--rausch)}
       <input id="rate" inputmode="decimal" style="width:100px;font-size:1.1rem;padding:8px 10px"> <span class="muted">฿ (taux modifiable)</span></div>
     <table><thead><tr><th>Bahts</th><th>Euros</th></tr></thead><tbody id="quick"></tbody></table>
   </div>
+  <div class="h2"><span class="th">ค่าใช้จ่าย</span>Dépenses (en bahts)</div>
+  <div class="calc">
+    <div class="row"><div class="fld grow"><label for="dep-l">Quoi ?</label><input id="dep-l" placeholder="Glaces, tuk-tuk…"></div><div class="fld" style="width:110px"><label for="dep-b">฿</label><input id="dep-b" inputmode="decimal" placeholder="0"></div></div>
+    <button class="btn go" data-act="addexp">Ajouter la dépense</button>
+    <div id="exp-tot"></div><div id="exp-list"></div></div>
   <div class="h2"><span class="th">ภาษาไทย</span>Quelques mots de thaï</div>
   <table id="phr"></table>
   <p class="muted">Les hommes terminent par « khrap », les femmes par « kha ».</p>
   <div class="h2"><span class="th">ตัวเลข</span>Les chiffres</div>
   <div class="nums" id="nums"></div>
+  <div class="h2"><span class="th">ซิงค์</span>Famille</div>
+  <div class="calc" id="sync"></div>
   <div class="h2"><span class="th">ควรรู้</span>Bon à savoir</div>
   <div class="info"><i>🛕</i><div><b>Temples</b><br>Épaules et genoux couverts (Wat Chalong, Wat Phra Yai, Wat Plai Laem, Jui Tui).</div></div>
   <div class="info"><i>🛺</i><div><b>Tuk-tuk et taxis</b><br>Fixe le prix avant de monter, ou exige le compteur.</div></div>
@@ -321,7 +364,6 @@ const PLACES = [
 const THAI = {khai:'เกาะไข่',rang:'เกาะรังใหญ่',sirey:'เกาะสิเหร่',laemsing:'หาดแหลมสิงห์',jungle:'เขาพระแทว',oldtown:'ย่านเมืองเก่าภูเก็ต',
  chalong:'วัดฉลอง','bigb-p':'พระใหญ่ภูเก็ต',juitui:'ศาลเจ้าจุ้ยตุ่ย',chaweng:'หาดเฉวง',lamai:'หาดละไม',choeng:'หาดเชิงมน',maenam:'หาดแม่น้ำ',
  lipanoi:'หาดลิปะน้อย',angthong:'หมู่เกาะอ่างทอง',bophut:'บ่อผุด',lamainight:'ตลาดละไม','bigb-s':'วัดพระใหญ่',plailaem:'วัดปลายแหลม'};
-const PLAYERS = [{k:'N',n:'Nicole',a:'Ni'},{k:'A',n:'Aude',a:'Au'},{k:'V',n:'Vincent',a:'Vi'},{k:'S',n:'Sasha',a:'Sa'},{k:'E',n:'Inès',a:'In'},{k:'I',n:'Iris',a:'Ir'},{k:'M',n:'Mandjé',a:'Ma'},{k:'B',n:'Abel',a:'Ab'},{k:'D',n:'Dune',a:'Du'}];
 const PACK = [
  ['Papiers',['Passeports (validité 6 mois)','Billets d\'avion','Réservations hôtels et bateaux','Assurance voyage','Carte bancaire sans frais à l\'étranger','Un peu d\'espèces en euros']],
  ['Santé',['Anti-moustiques','Crème solaire (haute protection)','Trousse pharmacie','Médicaments personnels','Gel hydroalcoolique']],
@@ -331,16 +373,188 @@ const PACK = [
 ];
 
 
-/* ---------- État local ---------- */
-let S = {done:{},fav:{},pack:{},q:{},rate:37,dest:'Toutes',tag:'Tous'};
+/* ---------- Joueurs, défis, quiz, objectifs ---------- */
+const SB = {url:'', key:''};   // synchro Supabase : à remplir quand la base thailande26 existe
+const PLAYERS=[{k:'N',n:'Nicole',a:'Ni',g:'a'},{k:'A',n:'Aude',a:'Au',g:'a'},{k:'V',n:'Vincent',a:'Vi',g:'a'},{k:'S',n:'Sasha',a:'Sa',g:'e'},
+ {k:'E',n:'Inès',a:'In',g:'e'},{k:'I',n:'Iris',a:'Ir',g:'a'},{k:'M',n:'Mandjé',a:'Ma',g:'a'},{k:'B',n:'Abel',a:'Ab',g:'e'},{k:'D',n:'Dune',a:'Du',g:'e'}];
+const AVC={N:'#e8603c',A:'#0f7a5c',V:'#2a6fb8',S:'#c28a00',E:'#d6336c',I:'#7b3fa0',M:'#ff385c',B:'#2f8f4e',D:'#0b8aa8'};
+const KIDS=PLAYERS.filter(p=>p.g==='e'), ADULTS=PLAYERS.filter(p=>p.g==='a');
+// [titre, points, public : '*' tous, 'k' enfants, 'a' adultes]
+const QD={
+ 'Bangkok':['b',[
+  ['Monter dans un tuk-tuk',30],['Dîner au bord du fleuve Chao Phraya',20],['Prendre le bateau-bus sur le fleuve',30],['Manger un Pad Thaï de rue',20],
+  ['Goûter un mango sticky rice',20],['Traverser une grande rue de Bangkok sans stresser',30],['Photo street art à Talat Noi ou Song Wat Road',30],
+  ['Boire un jus de fruit frais pressé devant toi',20],['Visiter un temple en tenue correcte',40],["Trouver le marché flottant intérieur d'ICONSIAM",40],
+  ['Marchander à Sampeng Market et obtenir -30 %',60,'a'],['Photo de groupe au coucher du soleil sur le fleuve',40],['Commander tout un repas en thaï',80],['Goûter un insecte grillé',100],
+  ['Compter 10 tuk-tuks de couleurs différentes',40,'k'],['Trouver un chat dans un temple et le dessiner',50,'k'],['Dire « sawatdee » à un vendeur et obtenir un sourire',30,'k'],
+  ['Négocier un trajet en tuk-tuk avant de monter',60,'a'],['Dénicher le meilleur resto de rue du quartier',50,'a']]],
+ 'Phuket':['p',[
+  ['Snorkeling aux îles Khai : voir un poisson-clown',80],['Compter 10 espèces de poissons différentes',60],['Rejoindre Haad Laem Sing par le sentier',50],
+  ['Jungle trek : repérer un gibbon',150],['Jungle trek : repérer un varan ou un iguane',80],['Se baigner sous la cascade',80],['Photo à 360° au Big Buddha',40],
+  ['Coucher de soleil depuis le Big Buddha',50],['Old Town : trouver la plus belle maison sino-portugaise',30],['Prendre un boat taxi',40],['Fruits de mer les pieds dans le sable',40],
+  ['Construire un château de sable digne de Siam',30],['Wat Chalong : faire le tour du chedi en silence',40],['Se baigner dans 3 plages différentes',100],
+  ['Trouver 10 coquillages ou galets différents',50,'k'],['Faire la course sur le sable avec tes cousins',30,'k'],['Mettre la tête sous l\'eau avec le masque',60,'k'],
+  ['Dessiner un poisson vu en snorkeling',50,'k'],['Lire le menu d\'un resto en thaï et deviner un plat',60,'a'],['Rester 30 minutes sans téléphone sur la plage',50,'a']]],
+ 'Koh Samui':['s',[
+  ['Ang Thong : faire du kayak dans le lagon',100],['Ang Thong : snorkeling parmi les récifs',80],['Ang Thong : monter au point de vue',100],['Lever de soleil à Lamai',60],
+  ['Marché de nuit de Lamai : goûter 3 plats différents',50],["Fisherman's Village le vendredi soir",40],['Wat Plai Laem : photo avec Guanyin aux 18 bras',30],
+  ['Big Buddha (Wat Phra Yai) : monter les marches',30],['Coucher de soleil à Lipa Noi',50],['Nager dans 4 plages de Samui',100],['Boire une noix de coco fraîche',20],
+  ['Massage thaï des pieds',40],['Trouver les rochers Hin Ta Hin Yai (Lamai)',60],['Vue sur Koh Phangan depuis Mae Nam',20],
+  ['Compter les marches du Big Buddha à voix haute',40,'k'],['Trouver un bateau longtail et le prendre en photo',30,'k'],['Faire un trou dans le sable jusqu\'à voir l\'eau',40,'k'],
+  ['Organiser la soirée jeux de la famille',60,'a'],['Goûter un cocktail local sans alcool ou avec (au choix)',30,'a']]],
+ 'Tout le séjour':['t',[
+  ['Dire « khop khun » à 20 personnes',60],['Goûter 10 plats différents',100],['Goûter 5 fruits tropicaux inconnus',80],['Goûter du durian (le courageux)',150],
+  ['Faire un wai respectueux à un local',20],['Une photo par jour pendant tout le séjour',150],["Compter jusqu'à 10 en thaï sans se tromper",60],
+  ['Se faire masser',50,'a'],['Repérer 5 chats de temple',50],['Acheter un souvenir pour quelqu\'un resté en France',30],['Photo des 9 réunis',100],
+  ['Se baigner dans la mer tous les jours sur les îles',150],['Cinq jours sans se plaindre de la chaleur',200],['Trouver un 7-Eleven et acheter un snack inconnu',20],
+  ['Écrire une carte postale à un proche',60,'k'],['Apprendre 5 mots de thaï et les enseigner à un adulte',100,'k'],['Tenir un carnet de voyage avec un dessin par jour',150,'k'],
+  ['Gérer le budget d\'une journée en bahts',100,'a'],['Aider un enfant à relever 3 défis',80,'a']]]
+};
+const QUESTS=Object.entries(QD).flatMap(([ph,[c,arr]])=>arr.map((a,i)=>({id:c+(i+1),ph,t:a[0],p:a[1],aud:a[2]||'*'})));
+const LEVELS=[[0,'Touriste en herbe'],[100,'Voyageur curieux'],[250,'Mangeur de Pad Thaï'],[450,'Chasseur de temples'],[700,'Roi du marchandage'],[1000,'Pilote de tuk-tuk'],
+ [1400,"Plongeur d'Andaman"],[1900,'Gibbon agile'],[2500,'Naga protecteur'],[3200,'Sage de Siam'],[4000,'Légende de Thaïlande']];
+const GOALS={
+ team:[[1500,'🍜 Le classement choisit le resto du soir'],[3500,'🎉 Soirée spéciale choisie par les enfants'],[6000,'🏆 Diplôme officiel de Siam pour la famille']],
+ kids:[[400,'🍦 Une glace chacun'],[1000,'🏝️ Les enfants choisissent la plage du jour'],[2000,'🎬 Soirée film ou jeux choisie par les enfants']],
+ adults:[[800,'🍹 Le dernier du classement offre la première tournée'],[2000,'😴 Matinée tranquille pour le meilleur'],[3500,'🍽️ Dîner choisi par les adultes']]
+};
+const QUIZ=[
+ // lv : 'k' enfants, 'a' adultes, '*' tous
+ {id:'z1',lv:'*',q:'Quelle est la monnaie de la Thaïlande ?',o:['Le dong','Le baht','La roupie','Le yuan'],a:1,pts:20,ex:'Le baht (฿).'},
+ {id:'z2',lv:'*',q:'« Sawatdee » veut dire…',o:['Merci','Bonjour','Au revoir','Délicieux'],a:1,pts:20,ex:'Sawatdee = bonjour, avec khrap (hommes) ou kha (femmes).'},
+ {id:'z3',lv:'*',q:'Quel plat est fait de nouilles de riz sautées ?',o:['Tom Yum','Pad Thaï','Massaman','Som Tam'],a:1,pts:20,ex:'Le Pad Thaï, souvent avec crevettes, cacahuètes et citron vert.'},
+ {id:'z4',lv:'a',q:"Comment s'appelle le salut thaï, mains jointes ?",o:['Le wai','Le sawa','Le khop','Le nam'],a:0,pts:30,ex:'Le wai : plus les mains sont hautes, plus on marque le respect.'},
+ {id:'z5',lv:'a',q:'Quelle partie du corps est sacrée en Thaïlande ?',o:['Les mains','Les pieds','La tête','Le dos'],a:2,pts:30,ex:'La tête : on évite de toucher la tête des gens, enfants compris.'},
+ {id:'z6',lv:'*',q:'Dans un temple, que faut-il couvrir ?',o:['Les cheveux','Épaules et genoux','Les bras seulement','Rien'],a:1,pts:20,ex:'Épaules et genoux couverts.'},
+ {id:'z7',lv:'a',q:'Phuket borde quelle mer ?',o:['Mer de Chine',"Mer d'Andaman",'Mer Jaune','Mer de Java'],a:1,pts:35,ex:"La mer d'Andaman, côté ouest."},
+ {id:'z8',lv:'a',q:'Koh Samui se trouve dans…',o:['Le golfe de Thaïlande',"La mer d'Andaman",'Le Mékong','Le golfe du Bengale'],a:0,pts:35,ex:'Côté est, dans le golfe de Thaïlande.'},
+ {id:'z9',lv:'*',q:'Quel fruit est célèbre pour son odeur très forte ?',o:['Le ramboutan','Le durian','La papaye','Le litchi'],a:1,pts:20,ex:'Le durian, parfois interdit dans les hôtels.'},
+ {id:'z10',lv:'a',q:"Combien d'îles compte le parc d'Ang Thong ?",o:['12','27','42','100'],a:2,pts:45,ex:'42 îles, au large de Koh Samui.'},
+ {id:'z11',lv:'a',q:'Quelle hauteur fait le Big Buddha de Phuket ?',o:['12 m','25 m','45 m','90 m'],a:2,pts:45,ex:'45 mètres, en marbre blanc.'},
+ {id:'z12',lv:'*',q:'Que veut dire « Mai phet » ?',o:['Très épicé','Pas épicé','Un peu salé','Sans viande'],a:1,pts:25,ex:'Mai phet = pas épicé. Très utile !'},
+ {id:'z13',lv:'*',q:'Le Muay Thaï est…',o:['Une danse','Un massage','La boxe thaïe','Un plat'],a:2,pts:20,ex:"La boxe thaïe, « l'art des huit membres »."},
+ {id:'z14',lv:'*',q:"Un tuk-tuk, c'est…",o:['Un bateau','Un taxi à trois roues','Un train','Un marché'],a:1,pts:20,ex:'Un taxi à trois roues. Négocie le prix avant de monter.'},
+ {id:'z15',lv:'a',q:'Quel ancien nom portait la Thaïlande ?',o:['Siam','Annam','Birmanie','Ceylan'],a:0,pts:35,ex:"Siam, jusqu'en 1939."},
+ {id:'z16',lv:'a',q:'En 2026, quelle année est-ce en Thaïlande ?',o:['2026','2569','1405','2300'],a:1,pts:50,ex:"2569 : l'ère bouddhiste ajoute 543 ans."},
+ {id:'z17',lv:'*',q:'Songkran, le nouvel an thaï, c\'est…',o:["Une bataille d'eau",'Un feu d\'artifice','Une course de bateaux','Une fête des lanternes'],a:0,pts:30,ex:"Une immense bataille d'eau, en avril."},
+ {id:'z18',lv:'*',q:'« Aroy mak » veut dire…',o:['Merci beaucoup','Très bon','Trop cher','Encore'],a:1,pts:25,ex:'Aroy mak = très bon. Dis-le au cuisinier !'},
+ {id:'z19',lv:'a',q:'Wat Arun est surnommé…',o:["Le temple de l'aube",'Le temple d\'or','Le temple du lotus','Le temple blanc'],a:0,pts:45,ex:"Le temple de l'aube, sur le fleuve à Bangkok."},
+ {id:'z20',lv:'*',q:'Comment dit-on « 3 » en thaï ?',o:['Nueng','Song','Sam','Si'],a:2,pts:30,ex:'๓ = sam. (nueng 1, song 2, sam 3, si 4)'},
+ {id:'k1',lv:'k',q:'Quel animal est le symbole de la Thaïlande ?',o:['Le lion','L\'éléphant','Le kangourou','L\'ours'],a:1,pts:15,ex:'L\'éléphant !'},
+ {id:'k2',lv:'k',q:'Comment dit-on « merci » en thaï ?',o:['Khop khun','Sawatdee','Mai phet','Aroy'],a:0,pts:15,ex:'Khop khun (kha ou khrap à la fin).'},
+ {id:'k3',lv:'k',q:'Quel fruit jaune se mange avec du riz gluant ?',o:['La banane','La mangue','L\'ananas','Le citron'],a:1,pts:15,ex:'La mangue : c\'est le mango sticky rice.'},
+ {id:'k4',lv:'k',q:'De quelle couleur est la robe des moines ?',o:['Bleue','Verte','Orange','Rose'],a:2,pts:15,ex:'Orange safran.'},
+ {id:'k5',lv:'k',q:'Que fait-on avant d\'entrer dans beaucoup de temples ?',o:['On chante','On enlève ses chaussures','On court','On mange'],a:1,pts:15,ex:'On enlève ses chaussures.'},
+ {id:'k6',lv:'k',q:'Quel animal saute d\'arbre en arbre dans la jungle de Phuket ?',o:['Le gibbon','Le lion','Le pingouin','Le loup'],a:0,pts:15,ex:'Le gibbon, un petit singe acrobate.'},
+ {id:'k7',lv:'k',q:'Un bateau longtail a…',o:['Une queue très longue (le moteur)','Des ailes','Des roues','Une voile rose'],a:0,pts:20,ex:'Son moteur est au bout d\'une très longue tige.'},
+ {id:'k8',lv:'k',q:'Combien font ๑ + ๒ ?',o:['2','3','4','5'],a:1,pts:20,ex:'1 + 2 = 3, en thaï ๓ (sam).'},
+ {id:'k9',lv:'k',q:'À quoi sert un masque et un tuba ?',o:['À regarder les poissons sous l\'eau','À manger','À dormir','À voler'],a:0,pts:15,ex:'Pour regarder les poissons !'},
+ {id:'k10',lv:'k',q:'Que met-on avant d\'aller à la plage ?',o:['De la crème solaire','Un manteau','Des gants','Une écharpe'],a:0,pts:15,ex:'De la crème solaire, toutes les 2 heures.'}
+];
+const MEMO=[['สวัสดี','Bonjour'],['ขอบคุณ','Merci'],['ไม่เผ็ด','Pas épicé'],['อร่อย','Délicieux'],['ช้าง','Éléphant'],['น้ำ','Eau']];
+const BINGO=['Un moine en robe orange','Un chat de temple','Un éléphant','Un tuk-tuk coloré','Un 7-Eleven','Un varan','Un coucher de soleil rouge','Une noix de coco fraîche',
+ 'Une maison des esprits','3 personnes sur un scooter','Un bateau longtail','Un poisson-clown','Une statue dorée','Un fruit du dragon','Un marché flottant','Une enseigne 100 % thaï'];
+const LINES=(()=>{const L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);return L})();
+// En famille : effort + conseil par lieu
+const FAM={
+ khai:['Moyen','Hors-bord rapide : gilets pour les enfants, crème, chapeau, eau. Peu d\'ombre sur l\'île.'],
+ rang:['Moyen','Trajet en bateau : gilets, crème, eau. Prévoir un pique-nique.'],
+ sirey:['Facile','Balade tranquille, bonne pause pour les petits.'],
+ laemsing:['Moyen','Sentier d\'environ 15 min : bonnes chaussures, pas de poussette. Plage calme, courants possibles.'],
+ jungle:['Fatigant','Trek : eau, chaussures fermées, anti-moustiques. Avec des enfants, choisis un trek guidé et court.'],
+ oldtown:['Facile','Visite à pied : chapeaux, eau, pauses glace à l\'ombre.'],
+ chalong:['Facile','Épaules et genoux couverts. Enlever ses chaussures dans les salles.'],
+ 'bigb-p':['Moyen','Route sinueuse (cœur sensible), puis marches. Mieux en fin d\'après-midi.'],
+ juitui:['Facile','Visite courte, tenue correcte. Odeur d\'encens forte.'],
+ demi:['Moyen','Programme chargé : coupe-le en deux si les enfants fatiguent.'],
+ chaweng:['Facile','Grande plage animée : surveille les enfants, drapeaux de baignade, crème.'],
+ lamai:['Facile','Plage et marché de nuit tout près : bonne journée détente.'],
+ choeng:['Facile','Eau calme et peu profonde : idéale pour les petits.'],
+ maenam:['Facile','Plage tranquille, eau calme.'],
+ lipanoi:['Facile','Eau peu profonde, couchers de soleil. Pas d\'ombre l\'après-midi.'],
+ angthong:['Fatigant','Journée longue : 50 min de route + 1 h de bateau, gilets, crème, casse-croûte, anti-mal des transports.'],
+ bophut:['Facile','Promenade du soir, marché le vendredi : dîner tôt avec les petits.'],
+ lamainight:['Facile','Foule le soir : on garde les enfants par la main, on goûte à plusieurs.'],
+ 'bigb-s':['Moyen','Une série de marches à monter : eau, chapeau, bonnes chaussures. Tenue correcte.'],
+ plailaem:['Facile','Visite courte et colorée, les enfants adorent les statues.']
+};
+const EFFORT_C={'Facile':'#1a9a5e','Moyen':'#c28a00','Fatigant':'#d62b2b'};
+const CITY={bkk:['Bangkok',13.7563,100.5018],phuket:['Phuket',7.8804,98.3923],samui:['Koh Samui',9.5120,100.0136]};
+/* ---------- État local + synchro ---------- */
+let S={kv:{},pend:{},fav:{},pack:{},rate:37,dest:'Toutes',tag:'Tous',qtab:'Bangkok',who:'M',gm:null,lb:'team',code:''};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('thai26')||'{}')); }catch(e){}
-S.fav = S.fav||{};
-const save = () => { try{ localStorage.setItem('thai26', JSON.stringify(S)); }catch(e){} };
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = (n,d=2) => isFinite(n) ? n.toLocaleString('fr-FR',{maximumFractionDigits:d}) : '';
-const hash = s => [...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+S.kv=S.kv||{}; S.pend=S.pend||{}; S.fav=S.fav||{}; S.pack=S.pack||{};
+if(!S.mig){ // reprise des anciens scores de cet appareil
+  const mv=(k,v)=>{ if(v && S.kv[k]===undefined) S.kv[k]=v; };
+  Object.entries(S.done||{}).forEach(([id,v])=>mv('d:'+id,!!v));
+  Object.entries(S.q||{}).forEach(([id,o])=>Object.entries(o||{}).forEach(([k,v])=>mv('q:'+id+'|'+k,!!v)));
+  Object.entries(S.qz||{}).forEach(([k,o])=>Object.entries(o||{}).forEach(([id,v])=>{ if(v!==undefined && S.kv['z:'+k+'|'+id]===undefined) S.kv['z:'+k+'|'+id]=v; }));
+  Object.entries(S.mm||{}).forEach(([k,v])=>mv('m:'+k,v));
+  Object.entries(S.bg||{}).forEach(([k,o])=>Object.entries(o||{}).forEach(([i,v])=>mv('b:'+k+'|'+i,!!v)));
+  S.mig=1;
+}
+const save=()=>{ try{ localStorage.setItem('thai26', JSON.stringify(S)); }catch(e){} };
+const kvGet=(k,d)=>S.kv[k]===undefined?d:S.kv[k];
+let syncState='local';
+function kvSet(k,v){ S.kv[k]=v; S.pend[k]=v; save(); flush(); }
+const sbOn=()=>!!(SB.url&&S.code);
+const HD=()=>({apikey:SB.key,Authorization:'Bearer '+SB.key,'x-family-code':S.code,'Content-Type':'application/json'});
+let flushing=false;
+async function flush(){
+  if(!sbOn()||flushing) return; const ent=Object.entries(S.pend); if(!ent.length) return; flushing=true;
+  try{
+    const r=await fetch(SB.url+'/rest/v1/kv?on_conflict=key',{method:'POST',headers:{...HD(),Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(ent.map(([key,val])=>({key,val,updated_at:new Date().toISOString()})))});
+    if(r.ok){ ent.forEach(([k,v])=>{ if(JSON.stringify(S.pend[k])===JSON.stringify(v)) delete S.pend[k]; }); save(); setSync('ok'); }
+    else if(r.status===401||r.status===403){ setSync('code'); }
+    else setSync('err');
+  }catch(e){ setSync('offline'); }
+  flushing=false;
+}
+async function pull(){
+  if(!sbOn()) return;
+  try{
+    const r=await fetch(SB.url+'/rest/v1/kv?select=key,val&limit=10000',{headers:HD()});
+    if(!r.ok){ setSync(r.status===401||r.status===403?'code':'err'); return; }
+    const rows=await r.json();
+    if(!rows.length){ setSync('code'); return; }
+    let ch=false;
+    rows.forEach(({key,val})=>{ if(key==='ping'||(key in S.pend)) return; if(JSON.stringify(S.kv[key])!==JSON.stringify(val)){ S.kv[key]=val; ch=true; } });
+    save(); setSync('ok'); if(ch) refresh();
+  }catch(e){ setSync('offline'); }
+}
+function setSync(s){ syncState=s; const el=$('#syncst'); if(el) el.textContent=SYNC_TXT(); }
+const SYNC_TXT=()=>!SB.url?'Mode local : les scores restent sur cet appareil.':({ok:'Synchronisé avec la famille.',code:'Code famille incorrect ou manquant.',offline:'Hors-ligne : tes actions seront envoyées au retour du réseau.',err:'Erreur de synchro, nouvel essai bientôt.',local:'…'}[syncState]||'');
+function refresh(){
+  const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  if($('#sheet').classList.contains('on') && !openId) return;
+  renderTrip(); renderPlaces(); renderPack(); renderExpenses(); renderSyncCard();
+  if(!(S.gm==='memo'&&G.mem&&!G.mem.cards.every(c=>c.m)) && !G.fb) renderQuests();
+  if(openId) openSheet(openId);
+}
 
+/* ---------- Aides ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=2)=>isFinite(n)?n.toLocaleString('fr-FR',{maximumFractionDigits:d}):'';
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const grp=k=>PLAYERS.find(p=>p.k===k).g;
+const pname=k=>(PLAYERS.find(p=>p.k===k)||{}).n||'';
+const eligible=(x,p)=>x.aud==='*'||(x.aud==='k'?p.g==='e':p.g==='a');
+const entries=pref=>Object.entries(S.kv).filter(([k,v])=>k.startsWith(pref)&&v&&!v.del).map(([k,v])=>({id:k.slice(pref.length),...v}));
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dFR=(iso,o={weekday:'short',day:'numeric',month:'short'})=>iso?new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',o):'';
+
+/* ---------- Scores ---------- */
+const qOn=(id,k)=>!!kvGet('q:'+id+'|'+k,false);
+const questPts=k=>QUESTS.reduce((a,x)=>a+(qOn(x.id,k)?x.p:0),0);
+const quizOf=k=>QUIZ.filter(q=>q.lv==='*'||q.lv===grp(k));
+const quizPts=k=>quizOf(k).reduce((a,q)=>a+(kvGet('z:'+k+'|'+q.id)===true?q.pts:0),0);
+const memoPts=k=>{const c=kvGet('m:'+k,0);return c?50+Math.min(c-1,4)*10:0};
+function bingoInfo(k){ const on=i=>!!kvGet('b:'+k+'|'+i,false); let n=0; for(let i=0;i<16;i++) if(on(i)) n++; const ln=LINES.filter(l=>l.every(on)).length; return {n,ln,on,pts:n*15+ln*60+(n===16?200:0)}; }
+const total=k=>questPts(k)+quizPts(k)+memoPts(k)+bingoInfo(k).pts;
+const levelOf=(p,g)=>{ const sc=g==='e'?0.6:1; let i=0; LEVELS.forEach((l,j)=>{ if(p>=l[0]*sc) i=j; }); return i; };
 /* ---------- Scènes illustrées (pas de photos : hors-ligne et gratuit) ---------- */
 const PAL = {
  beach:[['#7fd6e8','#fde7bd','#1ab4c4','#0b7c9a','#f3d9a4'],['#ffb88a','#ffe2c0','#2cc4b4','#0d8a9a','#f6dca8'],['#9fe0ee','#fff3d0','#1fa9d6','#0a6fa0','#efd49c']],
@@ -392,191 +606,223 @@ const CATS = [['Tous','✨'],['Plages','🏖️'],['Snorkeling','🤿'],['Nature
 const PHRASES = [['Bonjour','สวัสดีครับ / ค่ะ','Sawatdee khrap / kha'],['Merci','ขอบคุณครับ / ค่ะ','Khop khun khrap / kha'],['Combien ça coûte ?','เท่าไหร่','Tao rai ?'],
  ["Pas épicé s'il vous plaît",'ไม่เผ็ด','Mai phet'],["C'est délicieux",'อร่อยมาก','Aroy mak'],['Non merci','ไม่เอา','Mai ao'],['Les toilettes ?','ห้องน้ำอยู่ที่ไหน','Hong nam yu tee nai ?']];
 const NUMS = [['๑','1','nueng'],['๒','2','song'],['๓','3','sam'],['๔','4','si'],['๕','5','ha'],['๖','6','hok'],['๗','7','chet'],['๘','8','paet'],['๙','9','kao'],['๑๐','10','sip'],['๒๐','20','yi sip'],['๑๐๐','100','nueng roi']];
-const AVC = {N:'#e8603c',A:'#0f7a5c',V:'#2a6fb8',S:'#c28a00',E:'#d6336c',I:'#7b3fa0',M:'#ff385c',B:'#2f8f4e',D:'#0b8aa8'};
 
 /* ---------- Navigation ---------- */
-const TABS = ['trip','explore','quests','pack','tools'];
+const TABS=['trip','explore','quests','pack','tools'];
 function route(){
-  const h = location.hash.slice(1); const t = TABS.includes(h) ? h : 'trip';
-  TABS.forEach(x => $('#s-'+x).classList.toggle('on', x===t));
-  document.querySelectorAll('#nav a').forEach(a => { if(a.dataset.s===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const h=location.hash.slice(1); const t=TABS.includes(h)?h:'trip';
+  TABS.forEach(x=>$('#s-'+x).classList.toggle('on',x===t));
+  document.querySelectorAll('#nav a').forEach(a=>{ if(a.dataset.s===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   closeSheet(); updateFab(); window.scrollTo(0,0);
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange',route);
 
+/* ---------- Dates et planning ---------- */
+const cfg=()=>kvGet('cfg:dates',{order:['phuket','samui'],phuket:['',''],samui:['',''],back:''});
+function rangeDays(from,to){ const out=[]; if(!from||!to||to<from) return out; let d=new Date(from+'T12:00:00'); const e=new Date(to+'T12:00:00');
+  while(d<=e&&out.length<21){ out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); d=new Date(d.getTime()+864e5); } return out; }
+function steps(){
+  const c=cfg(); const st=[{key:'bkk',dest:'Bangkok',name:'Bangkok',th:'กรุงเทพฯ',dated:true,days:BKK.map((b,i)=>({id:'bkk-'+(i+1),iso:'2026-12-'+b.d.slice(0,2),label:b.t,items:b.items}))}];
+  c.order.forEach(k=>{ const ds=rangeDays(...c[k]); const n=ds.length||4;
+    st.push({key:k,dest:k==='phuket'?'Phuket':'Koh Samui',name:k==='phuket'?'Phuket':'Koh Samui',th:k==='phuket'?'ภูเก็ต':'เกาะสมุย',dated:!!ds.length,range:c[k],
+      days:Array.from({length:n},(_,i)=>({id:k+'-'+(i+1),iso:ds[i]||'',label:'Jour '+(i+1),items:[]}))}); });
+  return st;
+}
+const stepRange=s=>s.key==='bkk'?'20 – 23 déc.':(s.dated?dFR(s.range[0],{day:'numeric',month:'short'})+' – '+dFR(s.range[1],{day:'numeric',month:'short'}):'Dates à confirmer');
+function dayRow(d,pl,showEmpty){
+  const num=d.iso?dFR(d.iso,{day:'numeric'}):d.id.split('-')[1], mon=d.iso?dFR(d.iso,{month:'short'}):'jour';
+  return `<div class="day"><div class="d"><div>${num}<small>${mon}</small></div></div><div class="grow"><b>${d.iso?dFR(d.iso):d.label}</b>
+   ${d.items.length?`<ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+   ${pl.map(p=>`<div class="pchip" data-open="${p.id}"><span>${p.e} ${esc(p.n)} <span class="muted">· ${esc(p.time)}</span></span><button data-act="unplan" data-id="${p.id}" aria-label="Retirer ${esc(p.n)} du planning">✕</button></div>`).join('')}
+   ${showEmpty&&!d.items.length&&!pl.length?'<div class="muted">Rien de prévu. Ajoute un lieu depuis Explorer.</div>':''}</div></div>`;
+}
+function renderPlanning(){
+  const st=steps(); const plan={}; PLACES.forEach(p=>{ const v=kvGet('plan:'+p.id,false); if(v) plan[p.id]=v; });
+  const un=PLACES.filter(p=>!plan[p.id]&&p.id!=='demi').length;
+  $('#plan').innerHTML=`<p class="muted" style="margin:0 0 4px">Rythme conseillé avec les enfants : une activité le matin, pause calme de 12 h à 15 h, plage ou marché en fin de journée.</p>`
+   +st.map(s=>`<div class="stephd"><b>${s.name}</b> <span class="th">${s.th}</span><span class="muted"> · ${stepRange(s)}</span></div>`+s.days.map(d=>dayRow(d,PLACES.filter(p=>plan[p.id]===d.id),true)).join('')).join('')
+   +`<p class="muted" style="margin:10px 0 0">${un} lieu${un>1?'x':''} pas encore planifié${un>1?'s':''}.</p>`;
+}
 /* ---------- Voyage ---------- */
-function dayRow(b){ return `<div class="day"><div class="d"><div>${b.d.slice(0,2)}<small>déc.</small></div></div><div><b>${b.t} · Bangkok</b><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>`; }
 function renderTrip(){
   const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const diff=Math.round((START-t0)/864e5);
-  const started = diff<=0;
-  $('#jb').textContent = started ? 'En route' : 'J-'+diff;
-  $('#trip-hero').innerHTML = pic('hero','temple','Wat Arun, Bangkok')+`<div class="shade"></div><div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
+  const diff=Math.round((START-t0)/864e5), started=diff<=0;
+  $('#jb').textContent=started?'En route':'J-'+diff;
+  $('#trip-hero').innerHTML=pic('hero','temple','Wat Arun, Bangkok')+`<div class="shade"></div><div class="ov"><div class="tt">สวัสดี</div><div class="big">${started?'On y est !':diff}</div>
     <div style="font-weight:600;margin-top:4px">${started?'Bon voyage en famille':(diff===1?'jour avant le départ':'jours avant le départ')}</div></div>`;
-  const steps=[['Bangkok','กรุงเทพฯ','20 – 23 déc.','temple','bkk',null],['Phuket','ภูเก็ต','Dates à confirmer','beach','phk','Phuket'],['Koh Samui','เกาะสมุย','Dates à confirmer','reef','smi','Koh Samui']];
-  $('#steps').innerHTML = steps.map(s=>`<button class="listing step" data-step="${s[5]||''}"><div class="img">${pic('step-'+s[4],s[3],s[0])}</div><div class="meta"><div><b>${s[0]} <span class="th">${s[1]}</span></b><span class="sub">${s[2]}</span></div></div></button>`).join('');
-  const cur = BKK.find(b=>+b.day===+t0);
-  $('#today-wrap').style.display = $('#today').style.display = (started?'':'none');
-  $('#today').innerHTML = cur ? dayRow(cur) : (started?`<p class="muted">Pas d'étape datée aujourd'hui. Pioche dans <a href="#explore" style="text-decoration:underline">Explorer</a>.</p>`:'');
-  $('#bkk').innerHTML = BKK.map(dayRow).join('');
+  const st=steps();
+  $('#steps').innerHTML=st.map(s=>{ const k={bkk:['temple','bkk'],phuket:['beach','phk'],samui:['reef','smi']}[s.key];
+    return `<button class="listing step" data-step="${s.key==='bkk'?'':s.dest}"><div class="img">${pic('step-'+k[1],k[0],s.name)}</div><div class="meta"><div><b>${s.name} <span class="th">${s.th}</span></b><span class="sub">${stepRange(s)}</span></div></div></button>`; }).join('');
+  const iso=todayISO(); let cur=null,curS=null; st.forEach(s=>s.days.forEach(d=>{ if(d.iso===iso){cur=d;curS=s;} }));
+  const plan={}; PLACES.forEach(p=>{ const v=kvGet('plan:'+p.id,false); if(v) plan[p.id]=v; });
+  $('#today-wrap').style.display=$('#today').style.display=started?'':'none';
+  $('#today').innerHTML=cur?`<div class="stephd"><b>${curS.name}</b></div>`+dayRow(cur,PLACES.filter(p=>plan[p.id]===cur.id),true):(started?`<p class="muted">Pas d'étape datée aujourd'hui. Renseigne les dates dans le planning.</p>`:'');
+  renderPlanning(); renderRes(); renderJournal(); renderWeather(JSON.parse(localStorage.getItem('thai26wx')||'{}'));
 }
-
+/* météo (Open-Meteo, sans clé) */
+const WXI=c=>({0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️'}[c]||(c>=95?'⛈️':c>=80?'🌦️':c>=51?'🌧️':'⛅'));
+async function loadWeather(){
+  let cache={}; try{ cache=JSON.parse(localStorage.getItem('thai26wx')||'{}'); }catch(e){}
+  for(const [k,[n,la,lo]] of Object.entries(CITY)){
+    if(cache[k]&&Date.now()-cache[k].t<3*3600e3) continue;
+    try{ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FBangkok&forecast_days=7`);
+      if(r.ok) cache[k]={t:Date.now(),d:(await r.json()).daily}; }catch(e){}
+  }
+  try{ localStorage.setItem('thai26wx',JSON.stringify(cache)); }catch(e){}
+  renderWeather(cache);
+}
+function renderWeather(c){
+  const ok=Object.keys(CITY).filter(k=>c[k]&&c[k].d);
+  $('#wx').innerHTML=ok.length?ok.map(k=>{ const d=c[k].d;
+    return `<div class="wxc"><div class="row" style="justify-content:space-between"><b>${CITY[k][0]}</b><span class="muted">${Math.round(d.temperature_2m_min[0])}° – ${Math.round(d.temperature_2m_max[0])}° · pluie ${d.precipitation_probability_max[0]}% · 🌅 ${d.sunset[0].slice(11,16)}</span></div>
+     <div class="wxs">${d.time.slice(0,6).map((t,i)=>`<div><span class="muted">${dFR(t,{weekday:'short'})}</span><span style="font-size:1.4rem">${WXI(d.weathercode[i])}</span><span>${Math.round(d.temperature_2m_max[i])}°</span></div>`).join('')}</div></div>`; }).join('')
+    +'<p class="muted" style="margin:6px 0 0;font-size:.75rem">Prévisions Open-Meteo, 7 jours à partir d\'aujourd\'hui.</p>'
+    :'<p class="muted">Météo indisponible pour le moment (pas de réseau).</p>';
+}
+/* réservations */
+const RT={vol:'✈️ Vol',hotel:'🏨 Hôtel',ferry:'⛴️ Ferry',resto:'🍽️ Resto',act:'🎟️ Activité',autre:'📌 Autre'};
+function renderRes(){
+  const l=entries('res:').sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')||(a.h||'').localeCompare(b.h||''));
+  $('#res').innerHTML=l.length?l.map(r=>`<button class="listing resrow" data-act="editres" data-id="${r.id}"><b>${RT[r.ty]||'📌'} ${esc(r.t||'')}</b>
+    <span class="sub">${r.d?dFR(r.d):'Date à définir'}${r.h?' · '+esc(r.h):''}</span>${r.n?`<span class="sub" style="white-space:pre-line">${esc(r.n)}</span>`:''}</button>`).join('')
+    :'<p class="muted" style="margin:0">Aucune réservation. Ajoute vols, hôtels, ferries et restos : tout le monde les verra.</p>';
+}
+function renderJournal(){
+  const l=entries('jr:').sort((a,b)=>b.id.localeCompare(a.id)).slice(0,12);
+  $('#jr-who').innerHTML=PLAYERS.map(p=>`<option value="${p.k}"${S.who===p.k?' selected':''}>${p.n}</option>`).join('');
+  $('#jr-list').innerHTML=l.map(j=>`<div class="jr"><span class="av sm" style="background:${AVC[j.k]||'#888'}">${(PLAYERS.find(p=>p.k===j.k)||{a:'?'}).a}</span><div><span class="muted">${dFR(j.d)} · ${esc(pname(j.k))}</span><div>${esc(j.t)}</div></div></div>`).join('');
+}
+/* ---------- Formulaires en tiroir ---------- */
+let openId=null;
+function showSheet(html){ $('#sp').innerHTML=html; $('#sheet').classList.add('on'); document.body.style.overflow='hidden'; const x=$('#xb'); if(x) x.focus(); }
+function showForm(inner){ showSheet(`<button class="x" id="xb" aria-label="Fermer">✕</button><div class="c" style="padding-top:64px">${inner}</div>`); openId=null; }
+function closeSheet(){ $('#sheet').classList.remove('on'); document.body.style.overflow=''; openId=null; }
+const val=id=>($('#'+id)||{}).value||'';
+function resForm(id){
+  const r=id?kvGet('res:'+id,{}):{};
+  showForm(`<h2 class="h2" style="margin:0 0 14px">${id?'Modifier':'Ajouter'} une réservation</h2>
+   <div class="fld"><label for="r-ty">Type</label><select id="r-ty">${Object.entries(RT).map(([k,v])=>`<option value="${k}"${r.ty===k?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="fld"><label for="r-t">Titre</label><input id="r-t" value="${esc(r.t||'')}" placeholder="Ex. Vol Paris - Bangkok"></div>
+   <div class="row"><div class="fld"><label for="r-d">Date</label><input id="r-d" type="date" value="${r.d||''}"></div><div class="fld"><label for="r-h">Heure</label><input id="r-h" type="time" value="${r.h||''}"></div></div>
+   <div class="fld"><label for="r-n">Adresse, code de réservation, notes</label><textarea id="r-n" rows="3">${esc(r.n||'')}</textarea></div>
+   <div class="row"><button class="btn go" data-act="saveres" data-id="${id||''}">Enregistrer</button>${id?`<button class="btn" data-act="delres" data-id="${id}">Supprimer</button>`:''}</div>`);
+}
+function datesForm(){
+  const c=cfg();
+  showForm(`<h2 class="h2" style="margin:0 0 6px">Dates du voyage</h2><p class="muted" style="margin:0 0 14px">Bangkok : du 20 au 23 décembre. Renseigne les autres étapes, le planning se met à jour pour tout le monde.</p>
+   <div class="fld"><label for="c-o">Ordre des îles</label><select id="c-o"><option value="ps"${c.order[0]==='phuket'?' selected':''}>Phuket puis Koh Samui</option><option value="sp"${c.order[0]==='samui'?' selected':''}>Koh Samui puis Phuket</option></select></div>
+   <div class="row"><div class="fld"><label for="c-pf">Phuket : arrivée</label><input id="c-pf" type="date" value="${c.phuket[0]}"></div><div class="fld"><label for="c-pt">Phuket : départ</label><input id="c-pt" type="date" value="${c.phuket[1]}"></div></div>
+   <div class="row"><div class="fld"><label for="c-sf">Koh Samui : arrivée</label><input id="c-sf" type="date" value="${c.samui[0]}"></div><div class="fld"><label for="c-st">Koh Samui : départ</label><input id="c-st" type="date" value="${c.samui[1]}"></div></div>
+   <div class="fld"><label for="c-b">Retour en France</label><input id="c-b" type="date" value="${c.back||''}"></div>
+   <div class="row"><button class="btn go" data-act="savedates">Enregistrer</button></div>`);
+}
+function topicForm(){
+  showForm(`<h2 class="h2" style="margin:0 0 14px">Nouveau vote</h2>
+   <div class="fld"><label for="t-q">Question</label><input id="t-q" placeholder="Ex. Plage ou temple demain ?"></div>
+   <div class="fld"><label for="t-o">Choix (un par ligne, 2 à 4)</label><textarea id="t-o" rows="4" placeholder="Plage&#10;Temple"></textarea></div>
+   <div class="row"><button class="btn go" data-act="savetopic">Lancer le vote</button></div>`);
+}
+function codeForm(msg){
+  showForm(`<h2 class="h2" style="margin:0 0 8px">Code famille</h2><p class="muted" style="margin:0 0 14px">${msg||'Entre le code pour partager scores, planning et réservations avec la famille.'}</p>
+   <div class="fld"><label for="f-c">Code</label><input id="f-c" value="${esc(S.code||'')}" autocomplete="off" autocapitalize="off"></div>
+   <div class="row"><button class="btn go" data-act="savecode">Valider</button></div>`);
+}
 /* ---------- Explorer ---------- */
+const G={};
 function renderFilters(){
-  $('#cats').innerHTML = CATS.map(c=>`<button class="cat" data-tag="${c[0]}" aria-pressed="${S.tag===c[0]}"><i>${c[1]}</i>${c[0]==='Restaurant'?'Manger':c[0]}</button>`).join('')
-   + `<button class="cat" data-tag="Favoris" aria-pressed="${S.tag==='Favoris'}"><i>❤️</i>Favoris</button>`;
-  $('#dest').innerHTML = ['Toutes','Phuket','Koh Samui'].map(d=>`<button class="chip" data-dest="${d}" aria-pressed="${S.dest===d}">${d}</button>`).join('');
+  $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-tag="${c[0]}" aria-pressed="${S.tag===c[0]}"><i>${c[1]}</i>${c[0]==='Restaurant'?'Manger':c[0]}</button>`).join('')
+   +`<button class="cat" data-tag="Favoris" aria-pressed="${S.tag==='Favoris'}"><i>❤️</i>Favoris</button>`;
+  $('#dest').innerHTML=['Toutes','Phuket','Koh Samui'].map(d=>`<button class="chip" data-dest="${d}" aria-pressed="${S.dest===d}">${d}</button>`).join('')
+   +`<button class="chip hungry" data-act="hungry">🍜 On a faim</button>`;
 }
-function filtered(){ return PLACES.filter(p=>(S.dest==='Toutes'||p.dest===S.dest)&&(S.tag==='Tous'||(S.tag==='Favoris'?S.fav[p.id]:p.tags.includes(S.tag)))); }
+const filtered=()=>PLACES.filter(p=>(S.dest==='Toutes'||p.dest===S.dest)&&(S.tag==='Tous'||(S.tag==='Favoris'?S.fav[p.id]:p.tags.includes(S.tag))));
+const isDone=id=>!!kvGet('d:'+id,false);
+const effPill=id=>FAM[id]?`<span class="eff" style="--c:${EFFORT_C[FAM[id][0]]}">${FAM[id][0]}</span>`:'';
 function renderPlaces(){
   const list=filtered();
-  $('#count').textContent = list.length+' lieu'+(list.length>1?'x':'')+' · '+Object.values(S.done).filter(Boolean).length+' fait(s)';
-  $('#places').innerHTML = list.map(p=>`<div><div class="img">${pic(p.id,kindOf(p),p.n)}<span class="badge">${esc(p.dest)}</span>
+  $('#count').textContent=list.length+' lieu'+(list.length>1?'x':'')+' · '+PLACES.filter(p=>isDone(p.id)).length+' fait(s)';
+  $('#places').innerHTML=list.map(p=>`<div><div class="img">${pic(p.id,kindOf(p),p.n)}<span class="badge">${esc(p.dest)}</span>
      <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Ajouter ${esc(p.n)} aux favoris">${HEART}</button>
      <button class="listing" data-open="${p.id}" style="position:absolute;inset:0;z-index:0" aria-label="Voir ${esc(p.n)}"></button></div>
-     <button class="listing" data-open="${p.id}"><div class="meta"><div><b>${esc(p.n)}${THAI[p.id]?` <span class="th">${THAI[p.id]}</span>`:''}</b><span class="sub">${esc(p.time)}</span><span class="sub">${p.tags.join(' · ')}</span></div>${S.done[p.id]?'<span class="done">✓ Fait</span>':''}</div></button></div>`).join('')
-    || '<p class="muted">Aucun lieu pour ce filtre.</p>';
+     <button class="listing" data-open="${p.id}"><div class="meta"><div><b>${esc(p.n)}${THAI[p.id]?` <span class="th">${THAI[p.id]}</span>`:''}</b><span class="sub">${esc(p.time)}</span><span class="sub">${p.tags.join(' · ')} ${effPill(p.id)}</span></div>${isDone(p.id)?'<span class="done">✓ Fait</span>':''}</div></button></div>`).join('')
+    ||'<p class="muted">Aucun lieu pour ce filtre.</p>';
   updateFab();
 }
 function updateFab(){
-  const f=$('#fab'); const on = location.hash==='#explore' && S.dest!=='Toutes';
-  f.classList.toggle('on',on);
-  if(on) f.href = S.dest==='Phuket'?'https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg':'https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA';
+  const f=$('#fab'); const on=location.hash==='#explore'&&S.dest!=='Toutes'; f.classList.toggle('on',on);
+  if(on) f.href=S.dest==='Phuket'?'https://www.google.com/maps/d/viewer?mid=1Tqy6QiOq2n42pSIcrbzKPwyCEE8CQXg':'https://www.google.com/maps/d/viewer?mid=1hDm5bxZdG-10fNxM4SToCf5wNOKzHBA';
 }
-let openId=null;
 function openSheet(id){
   const p=PLACES.find(x=>x.id===id); if(!p) return; openId=id;
-  $('#sp').innerHTML = `<button class="x" id="xb" aria-label="Fermer">✕</button><div class="img">${pic(p.id,kindOf(p),p.n)}
+  const pl=kvGet('plan:'+id,false), f=FAM[id], dayOpts=steps().filter(s=>s.dest===p.dest).flatMap(s=>s.days);
+  const pd=dayOpts.find(d=>d.id===pl); let cd='';
+  if(pd&&pd.iso){ const n=Math.round((new Date(pd.iso+'T12:00:00')-new Date())/864e5); cd=n>0?` · dans ${n} jour${n>1?'s':''}`:n===0?' · aujourd\'hui':''; }
+  $('#sp').innerHTML=`<button class="x" id="xb" aria-label="Fermer">✕</button><div class="img">${pic(p.id,kindOf(p),p.n)}
     <button class="heart" data-fav="${p.id}" aria-pressed="${!!S.fav[p.id]}" aria-label="Favori">${HEART}</button></div>
    <div class="c"><h2 style="font-size:1.6rem;font-weight:800;letter-spacing:-.01em">${esc(p.n)}</h2>
    ${THAI[p.id]?`<div class="th" style="font-size:1.1rem">${THAI[p.id]}</div>`:''}
    <p class="muted" style="margin:6px 0 0">${esc(p.dest)} · ${esc(p.time)}</p>
    <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-   <p style="margin:0 0 14px">${esc(p.d)}</p>${PHOTO[p.id]?`<p class="muted" style="margin:0 0 14px;font-size:.78rem">${PHOTO[p.id].sim?'Photo d\'ambiance (lieu similaire, pas le lieu exact)':'Photo'} : ${esc(PHOTO[p.id].by)} · ${esc(PHOTO[p.id].lic)} · <a href="${PHOTO[p.id].s}" target="_blank" rel="noopener" style="text-decoration:underline">Wikimedia Commons</a></p>`:`<p class="muted" style="margin:0 0 14px;font-size:.78rem">Illustration (pas de photo libre trouvée).</p>`}
+   <p style="margin:0 0 14px">${esc(p.d)}</p>
+   ${f?`<div class="famtip" style="--c:${EFFORT_C[f[0]]}"><b>En famille · ${f[0]}</b><br>${esc(f[1])}</div>`:''}
+   <div class="fld"><label for="plan-sel">Planifier ce lieu${cd}</label><select id="plan-sel" data-plan="${id}"><option value="">Pas planifié</option>${dayOpts.map(d=>`<option value="${d.id}"${pl===d.id?' selected':''}>${s_lab(d)}</option>`).join('')}</select></div>
+   ${PHOTO[p.id]?`<p class="muted" style="margin:0 0 14px;font-size:.78rem">${PHOTO[p.id].sim?'Photo d\'ambiance (lieu similaire, pas le lieu exact)':'Photo'} : ${esc(PHOTO[p.id].by)} · ${esc(PHOTO[p.id].lic)} · <a href="${PHOTO[p.id].s}" target="_blank" rel="noopener" style="text-decoration:underline">Wikimedia Commons</a></p>`:`<p class="muted" style="margin:0 0 14px;font-size:.78rem">Illustration (pas de photo libre trouvée).</p>`}
    <div class="row">${p.l?`<a class="btn" href="${p.l}" target="_blank" rel="noopener">${esc(p.ln)}</a>`:''}
-   <button class="btn" data-done="${p.id}">${S.done[p.id]?'✓ Fait · annuler':'Marquer comme fait'}</button></div></div>
+   <button class="btn" data-done="${p.id}">${isDone(id)?'✓ Fait · annuler':'Marquer comme fait'}</button></div></div>
    <div class="cta"><a class="btn go" href="${p.m}" target="_blank" rel="noopener">Y aller</a></div>`;
   $('#sheet').classList.add('on'); document.body.style.overflow='hidden'; $('#xb').focus();
 }
-function closeSheet(){ $('#sheet').classList.remove('on'); document.body.style.overflow=''; openId=null; }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
-document.addEventListener('click', e=>{
-  const T=e.target;
-  if(T.closest('#bd')||T.closest('#xb')) return closeSheet();
-  const f=T.closest('[data-fav]'); if(f){ e.stopPropagation(); const id=f.dataset.fav; S.fav[id]=!S.fav[id]; save(); renderPlaces(); if(openId) openSheet(openId); return; }
-  const o=T.closest('[data-open]'); if(o) return openSheet(o.dataset.open);
-  const d=T.closest('[data-done]'); if(d){ const id=d.dataset.done; S.done[id]=!S.done[id]; save(); renderPlaces(); openSheet(id); return; }
-  const c=T.closest('[data-tag]'); if(c){ S.tag=c.dataset.tag; save(); renderFilters(); renderPlaces(); return; }
-  const de=T.closest('[data-dest]'); if(de){ S.dest=de.dataset.dest; save(); renderFilters(); renderPlaces(); return; }
-  const st=T.closest('[data-step]'); if(st){ if(st.dataset.step){ S.dest=st.dataset.step; S.tag='Tous'; save(); renderFilters(); renderPlaces(); location.hash='#explore'; } else { document.querySelector('#bkk').scrollIntoView({behavior:'smooth'}); } return; }
-  const w=T.closest('[data-q]'); if(w){ const [id,k]=w.dataset.q.split('|'); S.q[id]=S.q[id]||{}; S.q[id][k]=!S.q[id][k]; save(); renderQuests(); }
-});
-
-/* ---------- Défis & jeux ---------- */
-const QD = {
- 'Bangkok':['b',[
-  ['Monter dans un tuk-tuk',30],['Dîner au bord du fleuve Chao Phraya',20],['Prendre le bateau-bus sur le fleuve',30],['Manger un Pad Thaï de rue',20],
-  ['Goûter un mango sticky rice',20],['Traverser une grande rue de Bangkok sans stresser',30],['Photo street art à Talat Noi ou Song Wat Road',30],
-  ['Boire un jus de fruit frais pressé devant toi',20],['Visiter un temple en tenue correcte',40],["Trouver le marché flottant intérieur d'ICONSIAM",40],
-  ['Marchander à Sampeng Market et obtenir -30 %',60],['Photo de groupe au coucher du soleil sur le fleuve',40],['Commander tout un repas en thaï',80],['Goûter un insecte grillé',100]]],
- 'Phuket':['p',[
-  ['Snorkeling aux îles Khai : voir un poisson-clown',80],['Compter 10 espèces de poissons différentes',60],['Rejoindre Haad Laem Sing par le sentier',50],
-  ['Jungle trek : repérer un gibbon',150],['Jungle trek : repérer un varan ou un iguane',80],['Se baigner sous la cascade',80],['Photo à 360° au Big Buddha',40],
-  ['Coucher de soleil depuis le Big Buddha',50],['Old Town : trouver la plus belle maison sino-portugaise',30],['Prendre un boat taxi',40],['Fruits de mer les pieds dans le sable',40],
-  ['Construire un château de sable digne de Siam',30],['Wat Chalong : faire le tour du chedi en silence',40],['Se baigner dans 3 plages différentes',100]]],
- 'Koh Samui':['s',[
-  ['Ang Thong : faire du kayak dans le lagon',100],['Ang Thong : snorkeling parmi les récifs',80],['Ang Thong : monter au point de vue',100],['Lever de soleil à Lamai',60],
-  ['Marché de nuit de Lamai : goûter 3 plats différents',50],["Fisherman's Village le vendredi soir",40],['Wat Plai Laem : photo avec Guanyin aux 18 bras',30],
-  ['Big Buddha (Wat Phra Yai) : monter les marches',30],['Coucher de soleil à Lipa Noi',50],['Nager dans 4 plages de Samui',100],['Boire une noix de coco fraîche',20],
-  ['Massage thaï des pieds',40],['Trouver les rochers Hin Ta Hin Yai (Lamai)',60],['Vue sur Koh Phangan depuis Mae Nam',20]]],
- 'Tout le séjour':['t',[
-  ['Dire « khop khun » à 20 personnes',60],['Goûter 10 plats différents',100],['Goûter 5 fruits tropicaux inconnus',80],['Goûter du durian (le courageux)',150],
-  ['Faire un wai respectueux à un local',20],['Une photo par jour pendant tout le séjour',150],["Compter jusqu'à 10 en thaï sans se tromper",60],
-  ['Se faire masser',50],['Repérer 5 chats de temple',50],['Acheter un souvenir pour quelqu\'un resté en France',30],['Photo des 9 réunis',100],
-  ['Se baigner dans la mer tous les jours sur les îles',150],['Cinq jours sans se plaindre de la chaleur',200],['Trouver un 7-Eleven et acheter un snack inconnu',20]]]
-};
-const QUESTS = Object.entries(QD).flatMap(([ph,[c,arr]])=>arr.map((a,i)=>({id:c+(i+1),ph,t:a[0],p:a[1]})));
-const LEVELS=[[0,'Touriste en herbe'],[100,'Voyageur curieux'],[250,'Mangeur de Pad Thaï'],[450,'Chasseur de temples'],[700,'Roi du marchandage'],[1000,'Pilote de tuk-tuk'],
- [1400,"Plongeur d'Andaman"],[1900,'Gibbon agile'],[2500,'Naga protecteur'],[3200,'Sage de Siam'],[4000,'Légende de Thaïlande']];
-const GOALS=[[1000,'🍦 Glaces pour tout le monde'],[2500,'🍜 Le classement choisit le resto du soir'],[5000,'🏆 Diplôme officiel de Siam pour la famille']];
-const QUIZ=[
- {id:'z1',q:'Quelle est la monnaie de la Thaïlande ?',o:['Le dong','Le baht','La roupie','Le yuan'],a:1,pts:20,ex:'Le baht (฿).'},
- {id:'z2',q:'« Sawatdee » veut dire…',o:['Merci','Bonjour','Au revoir','Délicieux'],a:1,pts:20,ex:'Sawatdee = bonjour, avec khrap (hommes) ou kha (femmes).'},
- {id:'z3',q:'Quel plat est fait de nouilles de riz sautées ?',o:['Tom Yum','Pad Thaï','Massaman','Som Tam'],a:1,pts:20,ex:'Le Pad Thaï, souvent avec crevettes, cacahuètes et citron vert.'},
- {id:'z4',q:"Comment s'appelle le salut thaï, mains jointes ?",o:['Le wai','Le sawa','Le khop','Le nam'],a:0,pts:25,ex:'Le wai : plus les mains sont hautes, plus on marque le respect.'},
- {id:'z5',q:'Quelle partie du corps est sacrée en Thaïlande ?',o:['Les mains','Les pieds','La tête','Le dos'],a:2,pts:25,ex:'La tête : on évite de toucher la tête des gens, enfants compris.'},
- {id:'z6',q:'Dans un temple, que faut-il couvrir ?',o:['Les cheveux','Épaules et genoux','Les bras seulement','Rien'],a:1,pts:20,ex:'Épaules et genoux couverts.'},
- {id:'z7',q:'Phuket borde quelle mer ?',o:['Mer de Chine',"Mer d'Andaman",'Mer Jaune','Mer de Java'],a:1,pts:30,ex:"La mer d'Andaman, côté ouest."},
- {id:'z8',q:'Koh Samui se trouve dans…',o:['Le golfe de Thaïlande',"La mer d'Andaman",'Le Mékong','Le golfe du Bengale'],a:0,pts:30,ex:'Côté est, dans le golfe de Thaïlande.'},
- {id:'z9',q:'Quel fruit est célèbre pour son odeur très forte ?',o:['Le ramboutan','Le durian','La papaye','Le litchi'],a:1,pts:20,ex:'Le durian, parfois interdit dans les hôtels.'},
- {id:'z10',q:"Combien d'îles compte le parc d'Ang Thong ?",o:['12','27','42','100'],a:2,pts:40,ex:'42 îles, au large de Koh Samui.'},
- {id:'z11',q:'Quelle hauteur fait le Big Buddha de Phuket ?',o:['12 m','25 m','45 m','90 m'],a:2,pts:40,ex:'45 mètres, en marbre blanc.'},
- {id:'z12',q:'Que veut dire « Mai phet » ?',o:['Très épicé','Pas épicé','Un peu salé','Sans viande'],a:1,pts:25,ex:'Mai phet = pas épicé. Très utile !'},
- {id:'z13',q:'Le Muay Thaï est…',o:['Une danse','Un massage','La boxe thaïe','Un plat'],a:2,pts:20,ex:"La boxe thaïe, « l'art des huit membres »."},
- {id:'z14',q:"Un tuk-tuk, c'est…",o:['Un bateau','Un taxi à trois roues','Un train','Un marché'],a:1,pts:20,ex:'Un taxi à trois roues. Négocie le prix avant de monter.'},
- {id:'z15',q:'Quel ancien nom portait la Thaïlande ?',o:['Siam','Annam','Birmanie','Ceylan'],a:0,pts:30,ex:"Siam, jusqu'en 1939."},
- {id:'z16',q:'En 2026, quelle année est-ce en Thaïlande ?',o:['2026','2569','1405','2300'],a:1,pts:40,ex:"2569 : l'ère bouddhiste ajoute 543 ans."},
- {id:'z17',q:'Songkran, le nouvel an thaï, c\'est…',o:["Une bataille d'eau",'Un feu d\'artifice','Une course de bateaux','Une fête des lanternes'],a:0,pts:30,ex:"Une immense bataille d'eau, en avril."},
- {id:'z18',q:'« Aroy mak » veut dire…',o:['Merci beaucoup','Très bon','Trop cher','Encore'],a:1,pts:25,ex:'Aroy mak = très bon. Dis-le au cuisinier !'},
- {id:'z19',q:'Wat Arun est surnommé…',o:["Le temple de l'aube",'Le temple d\'or','Le temple du lotus','Le temple blanc'],a:0,pts:40,ex:"Le temple de l'aube, sur le fleuve à Bangkok."},
- {id:'z20',q:'Comment dit-on « 3 » en thaï ?',o:['Nueng','Song','Sam','Si'],a:2,pts:30,ex:'๓ = sam. (nueng 1, song 2, sam 3, si 4)'}
-];
-const MEMO=[['สวัสดี','Bonjour'],['ขอบคุณ','Merci'],['ไม่เผ็ด','Pas épicé'],['อร่อย','Délicieux'],['ช้าง','Éléphant'],['น้ำ','Eau']];
-const BINGO=['Un moine en robe orange','Un chat de temple','Un éléphant','Un tuk-tuk coloré','Un 7-Eleven','Un varan','Un coucher de soleil rouge','Une noix de coco fraîche',
- 'Une maison des esprits','3 personnes sur un scooter','Un bateau longtail','Un poisson-clown','Une statue dorée','Un fruit du dragon','Un marché flottant','Une enseigne 100 % thaï'];
-S.qz=S.qz||{}; S.mm=S.mm||{}; S.bg=S.bg||{}; S.qtab=S.qtab||'Bangkok'; S.who=S.who||'M'; S.gm=S.gm||null;
-const LINES=(()=>{const L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);return L})();
-function bingoInfo(k){const m=S.bg[k]||{};const n=Object.values(m).filter(Boolean).length;const ln=LINES.filter(l=>l.every(i=>m[i])).length;return{n,ln,pts:n*15+ln*60+(n===16?200:0)}}
-const memoPts=k=>{const c=S.mm[k]||0;return c?50+Math.min(c-1,4)*10:0};
-const quizPts=k=>{const m=S.qz[k]||{};return QUIZ.reduce((a,q)=>a+(m[q.id]===true?q.pts:0),0)};
-const questPts=k=>QUESTS.reduce((a,x)=>a+((S.q[x.id]&&S.q[x.id][k])?x.p:0),0);
-const total=k=>questPts(k)+quizPts(k)+memoPts(k)+bingoInfo(k).pts;
-const levelOf=p=>{let i=0;LEVELS.forEach((l,j)=>{if(p>=l[0])i=j});return i};
-let G={cur:null,fb:null,mem:null};
+const s_lab=d=>d.iso?dFR(d.iso):d.label;
+function hungrySheet(){
+  const r=PLACES.filter(p=>p.tags.includes('Restaurant')&&(S.dest==='Toutes'||p.dest===S.dest));
+  showForm(`<h2 class="h2" style="margin:0 0 8px">🍜 On a faim</h2><p class="muted" style="margin:0 0 12px">Une table avec vue, ou n'importe quoi autour de vous.</p>
+   <a class="btn go" style="width:100%;margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('restaurant près de moi')}">Restos près de moi</a>
+   ${r.map(p=>`<button class="listing resrow" data-open="${p.id}"><b>${p.e} ${esc(p.n)}</b><span class="sub">${esc(p.dest)} · ${esc(p.time)}</span></button>`).join('')}`);
+}
+/* ---------- Défis ---------- */
+const grpPlayers=g=>g==='team'?PLAYERS:g==='kids'?KIDS:ADULTS;
 function renderQuests(){
-  const tot={};PLAYERS.forEach(p=>tot[p.k]=total(p.k));
-  const team=Object.values(tot).reduce((a,b)=>a+b,0);
-  const nx=GOALS.find(g=>g[0]>team), pv=[...GOALS].reverse().find(g=>g[0]<=team), base=pv?pv[0]:0;
-  $('#team').innerHTML=`<div class="row" style="justify-content:space-between"><b>Score d'équipe</b><b style="color:var(--rausch)">${fmt(team,0)} pts</b></div>
+  const lb=S.lb||'team', gp=grpPlayers(lb), gk=lb==='team'?null:(lb==='kids'?'e':'a');
+  const tot={}; PLAYERS.forEach(p=>tot[p.k]=total(p.k));
+  const team=gp.reduce((a,p)=>a+tot[p.k],0), goals=GOALS[lb];
+  const nx=goals.find(g=>g[0]>team), pv=[...goals].reverse().find(g=>g[0]<=team), base=pv?pv[0]:0;
+  $('#lbtabs').innerHTML=[['team','Équipe'],['kids','Enfants'],['adults','Adultes']].map(([k,t])=>`<button class="chip" data-lb="${k}" aria-pressed="${lb===k}">${t}</button>`).join('');
+  $('#team').innerHTML=`<div class="row" style="justify-content:space-between"><b>${lb==='team'?'Score de la famille':lb==='kids'?'Score des enfants':'Score des adultes'}</b><b style="color:var(--rausch)">${fmt(team,0)} pts</b></div>
    <div class="bar" style="margin:2px 0"><i style="width:${nx?Math.round((team-base)/(nx[0]-base)*100):100}%"></i></div>
    <div class="muted">${nx?`Prochaine récompense à ${fmt(nx[0],0)} pts : ${nx[1]}`:'Toutes les récompenses sont débloquées !'}${pv?`<br>Débloqué : ${pv[1]}`:''}</div>`;
-  const rank=PLAYERS.slice().sort((a,b)=>tot[b.k]-tot[a.k]);
-  $('#people').innerHTML=rank.map(p=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.a}</div><span class="muted">${p.n}</span><b>${fmt(tot[p.k],0)}</b><span class="muted">Niv. ${levelOf(tot[p.k])+1}</span></div>`).join('');
-  const ld=rank[0], pts=tot[ld.k], lv=levelOf(pts), nl=LEVELS[lv+1];
-  $('#badge').innerHTML = pts>0 ? `<b>${ld.n}</b> en tête : niveau ${lv+1}, ${LEVELS[lv][1]}${nl?` · prochain titre à ${fmt(nl[0],0)} pts (${nl[1]})`:''}` : "Aucun point pour l'instant. Le premier défi est à toi.";
-  $('#qtabs').innerHTML=['Bangkok','Phuket','Koh Samui','Tout le séjour','Jeux'].map(t=>`<button class="chip" data-qtab="${t}" aria-pressed="${S.qtab===t}">${t==='Jeux'?'🎮 Jeux':t}</button>`).join('');
-  const jeux=S.qtab==='Jeux';
-  $('#quests').style.display=jeux?'none':''; $('#games').style.display=jeux?'':'none';
-  if(jeux){ renderGames(); return; }
-  const list=QUESTS.filter(x=>x.ph===S.qtab), done=list.filter(x=>PLAYERS.some(p=>S.q[x.id]&&S.q[x.id][p.k])).length;
-  $('#quests').innerHTML=`<p class="muted" style="margin:0">${done} défi${done>1?'s':''} sur ${list.length} relevé${done>1?'s':''} par au moins une personne · ${fmt(list.reduce((a,x)=>a+x.p,0),0)} pts à gagner</p>`+
-   list.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b> <span class="pts">+${x.p}</span></div>
-    <div class="who">${PLAYERS.map(p=>{const on=!!(S.q[x.id]&&S.q[x.id][p.k]);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
+  const rank=gp.slice().sort((a,b)=>tot[b.k]-tot[a.k]);
+  $('#people').innerHTML=rank.map((p,i)=>`<div class="person"><div class="av" style="background:${AVC[p.k]}">${p.a}</div><span class="muted">${i===0&&tot[p.k]>0?'🥇 ':''}${p.n}</span><b>${fmt(tot[p.k],0)}</b><span class="muted">Niv. ${levelOf(tot[p.k],p.g)+1}</span></div>`).join('');
+  const ld=rank[0], pts=tot[ld.k], lv=levelOf(pts,ld.g), nl=LEVELS[lv+1];
+  $('#badge').innerHTML=pts>0?`<b>${ld.n}</b> en tête : ${LEVELS[lv][1]}${nl?` · prochain titre à ${fmt(Math.round(nl[0]*(ld.g==='e'?.6:1)),0)} pts (${nl[1]})`:''}`:"Aucun point pour l'instant. Le premier défi est à toi.";
+  $('#qtabs').innerHTML=['Bangkok','Phuket','Koh Samui','Tout le séjour','Jeux','Votes'].map(t=>`<button class="chip" data-qtab="${t}" aria-pressed="${S.qtab===t}">${t==='Jeux'?'🎮 Jeux':t==='Votes'?'🗳️ Votes':t}</button>`).join('');
+  const jeux=S.qtab==='Jeux', votes=S.qtab==='Votes';
+  $('#quests').style.display=(jeux||votes)?'none':''; $('#games').style.display=jeux?'':'none'; $('#votes').style.display=votes?'':'none';
+  if(jeux){ renderGames(); return; } if(votes){ renderVotes(); return; }
+  const list=QUESTS.filter(x=>x.ph===S.qtab), done=list.filter(x=>PLAYERS.some(p=>qOn(x.id,p.k))).length;
+  $('#quests').innerHTML=`<p class="muted" style="margin:0">${done} défi${done>1?'s':''} sur ${list.length} relevé${done>1?'s':''} · touche ton prénom pour valider</p>`+
+   list.map(x=>`<div class="quest"><div class="q"><b>${esc(x.t)}</b> <span class="pts">+${x.p}</span>${x.aud!=='*'?`<span class="aud">${x.aud==='k'?'Enfants':'Adultes'}</span>`:''}</div>
+    <div class="who">${PLAYERS.filter(p=>eligible(x,p)).map(p=>{const on=qOn(x.id,p.k);return `<button data-q="${x.id}|${p.k}" aria-pressed="${on}" style="${on?'background:'+AVC[p.k]:''}" aria-label="${p.n} a relevé le défi : ${esc(x.t)}">${p.a}</button>`}).join('')}</div></div>`).join('');
 }
-/* jeux */
 function whoBar(){return `<div class="seg scrollx" style="margin:0 -20px 12px;padding:0 20px">${PLAYERS.map(p=>`<button class="chip" data-who="${p.k}" aria-pressed="${S.who===p.k}">${p.n}</button>`).join('')}</div>`}
 function renderGames(){
-  const k=S.who, pl=PLAYERS.find(p=>p.k===k); let h='';
+  const k=S.who, pl=PLAYERS.find(p=>p.k===k), qs=quizOf(k); let h='';
   if(!S.gm){
-    const qa=QUIZ.filter(q=>(S.qz[k]||{})[q.id]!==undefined).length, bi=bingoInfo(k);
+    const qa=qs.filter(q=>kvGet('z:'+k+'|'+q.id)!==undefined).length, bi=bingoInfo(k), mm=kvGet('m:'+k,0);
     h=`<p class="muted" style="margin:0 0 8px">Choisis qui joue, puis un jeu. Les points vont à ${pl.n}.</p>${whoBar()}
     <div class="stack">
-     <button class="gcard" data-gm="quiz"><span class="ge">🧠</span><span><b>Quiz Thaïlande</b><br><span class="muted">${QUIZ.length} questions, 20 à 40 pts chacune. Une seule chance par question. ${qa}/${QUIZ.length} jouées.</span></span><span class="pts">${quizPts(k)}</span></button>
-     <button class="gcard" data-gm="memo"><span class="ge">🃏</span><span><b>Mémo des mots thaï</b><br><span class="muted">Retrouve les paires thaï / français. 50 pts la première victoire, puis 10 pts (5 fois max). ${S.mm[k]||0} victoire(s).</span></span><span class="pts">${memoPts(k)}</span></button>
+     <button class="gcard" data-gm="quiz"><span class="ge">🧠</span><span><b>Quiz Thaïlande ${pl.g==='e'?'(niveau enfants)':'(niveau adultes)'}</b><br><span class="muted">${qs.length} questions, une seule chance chacune. ${qa}/${qs.length} jouées.</span></span><span class="pts">${quizPts(k)}</span></button>
+     <button class="gcard" data-gm="memo"><span class="ge">🃏</span><span><b>Mémo des mots thaï</b><br><span class="muted">Retrouve les paires thaï / français. 50 pts la première victoire, puis 10 pts (5 fois max). ${mm} victoire(s).</span></span><span class="pts">${memoPts(k)}</span></button>
      <button class="gcard" data-gm="bingo"><span class="ge">🎯</span><span><b>Bingo du voyage</b><br><span class="muted">16 choses à repérer : 15 pts chacune, 60 pts par ligne, 200 pts la grille complète. ${bi.n}/16.</span></span><span class="pts">${bi.pts}</span></button>
     </div>`;
   } else if(S.gm==='quiz'){
-    const m=S.qz[k]||{};
-    let q=G.cur?QUIZ.find(x=>x.id===G.cur):QUIZ.find(x=>m[x.id]===undefined);
-    const nb=QUIZ.filter(x=>m[x.id]!==undefined).length;
+    let q=G.cur?QUIZ.find(x=>x.id===G.cur):qs.find(x=>kvGet('z:'+k+'|'+x.id)===undefined);
+    const nb=qs.filter(x=>kvGet('z:'+k+'|'+x.id)!==undefined).length;
     h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}`;
-    if(!q) h+=`<div class="calc"><b style="font-size:1.2rem">Quiz terminé pour ${pl.n} !</b><span>${quizPts(k)} points gagnés sur ${QUIZ.reduce((a,x)=>a+x.pts,0)}.</span></div>`;
-    else{
-      G.cur=q.id;
-      h+=`<div class="calc"><span class="muted">Question ${nb+(G.fb?0:1)} sur ${QUIZ.length} · ${q.pts} pts</span><b style="font-size:1.25rem">${esc(q.q)}</b>
+    if(!q) h+=`<div class="calc"><b style="font-size:1.2rem">Quiz terminé pour ${pl.n} !</b><span>${quizPts(k)} points gagnés sur ${qs.reduce((a,x)=>a+x.pts,0)}.</span></div>`;
+    else{ G.cur=q.id;
+      h+=`<div class="calc"><span class="muted">Question ${nb+(G.fb?0:1)} sur ${qs.length} · ${q.pts} pts</span><b style="font-size:1.25rem">${esc(q.q)}</b>
        ${q.o.map((o,i)=>{let c='qopt';if(G.fb){if(i===q.a)c+=' ok';else if(i===G.fb.sel)c+=' ko'}return `<button class="${c}" data-qa="${i}" ${G.fb?'disabled':''}>${esc(o)}</button>`}).join('')}
-       ${G.fb?`<div><b>${G.fb.sel===q.a?`Bravo ! +${q.pts} pts`:'Raté !'}</b><br>${esc(q.ex)}</div><button class="btn go" data-qn="1">Question suivante</button>`:''}</div>`;
-    }
+       ${G.fb?`<div><b>${G.fb.sel===q.a?`Bravo ! +${q.pts} pts`:'Raté !'}</b><br>${esc(q.ex)}</div><button class="btn go" data-qn="1">Question suivante</button>`:''}</div>`; }
   } else if(S.gm==='memo'){
     h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}`;
     if(!G.mem) newMemo();
@@ -585,10 +831,10 @@ function renderGames(){
      <div class="mem">${M.cards.map((c,i)=>{const open=c.f||c.m;return `<button class="mc${open?' open':''}${c.m?' m':''}" data-mem="${i}" ${open?'disabled':''} aria-label="${open?esc(c.t):'Carte cachée'}">${open?`<span class="${c.th?'thw':''}">${esc(c.t)}</span>`:'🌴'}</button>`}).join('')}</div>
      ${won?'<div style="margin-top:12px"><button class="btn go" data-memnew="1">Rejouer</button></div>':''}`;
   } else {
-    const m=S.bg[k]||{}, bi=bingoInfo(k);
+    const bi=bingoInfo(k);
     h=`<button class="btn" data-gm="">← Jeux</button><div style="height:12px"></div>${whoBar()}
      <div class="muted" style="margin-bottom:8px">${bi.n}/16 repérés · ${bi.ln} ligne${bi.ln>1?'s':''} · <b>${bi.pts} pts</b></div>
-     <div class="bgrid">${BINGO.map((t,i)=>`<button class="bc${m[i]?' on':''}" data-bg="${i}" aria-pressed="${!!m[i]}">${esc(t)}</button>`).join('')}</div>`;
+     <div class="bgrid">${BINGO.map((t,i)=>`<button class="bc${bi.on(i)?' on':''}" data-bg="${i}" aria-pressed="${bi.on(i)}">${esc(t)}</button>`).join('')}</div>`;
   }
   $('#games').innerHTML=h;
 }
@@ -597,48 +843,108 @@ function newMemo(){
   for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
   G.mem={cards,first:null,lock:false,moves:0,gain:0};
 }
-document.addEventListener('click',e=>{
-  const T=e.target, c=x=>T.closest(x);
-  let el;
-  if(el=c('[data-qtab]')){ S.qtab=el.dataset.qtab; save(); renderQuests(); return; }
-  if(el=c('[data-who]')){ S.who=el.dataset.who; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
-  if(el=c('[data-gm]')){ S.gm=el.dataset.gm||null; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
-  if(el=c('[data-qa]')){ const k=S.who, q=QUIZ.find(x=>x.id===G.cur); if(!q||G.fb) return; const sel=+el.dataset.qa;
-    S.qz[k]=S.qz[k]||{}; S.qz[k][q.id]=(sel===q.a); G.fb={sel}; save(); renderQuests(); return; }
-  if(el=c('[data-qn]')){ G.cur=null;G.fb=null; renderQuests(); return; }
-  if(el=c('[data-memnew]')){ G.mem=null; renderQuests(); return; }
-  if(el=c('[data-mem]')){ const M=G.mem; if(!M||M.lock) return; const i=+el.dataset.mem, cd=M.cards[i]; if(cd.f||cd.m) return;
-    cd.f=true;
-    if(M.first===null){ M.first=i; }
-    else{ M.moves++; const a=M.cards[M.first]; M.first=null;
-      if(a.p===cd.p){ a.m=cd.m=true; a.f=cd.f=false;
-        if(M.cards.every(x=>x.m)){ const k=S.who; S.mm[k]=(S.mm[k]||0)+1; const n=S.mm[k]; M.gain= n===1?50:(n<=5?10:0); save(); }
-      } else { M.lock=true; renderQuests(); setTimeout(()=>{a.f=false;cd.f=false;M.lock=false;renderQuests()},850); return; } }
-    renderQuests(); return; }
-  if(el=c('[data-bg]')){ const k=S.who,i=+el.dataset.bg; S.bg[k]=S.bg[k]||{}; S.bg[k][i]=!S.bg[k][i]; save(); renderQuests(); return; }
-});
-
+/* votes */
+function renderVotes(){
+  const l=entries('topic:').sort((a,b)=>b.id.localeCompare(a.id));
+  $('#votes').innerHTML=`<p class="muted" style="margin:0 0 8px">Un sujet, un vote par personne. Choisis qui vote, puis ton option.</p>${whoBar()}
+   <button class="btn go" data-act="addtopic" style="margin-bottom:8px">+ Nouveau vote</button>`+
+   (l.map(t=>{ const cnt=t.o.map((_,i)=>PLAYERS.filter(p=>kvGet('vote:'+t.id+'|'+p.k)===i).length), tv=cnt.reduce((a,b)=>a+b,0), mine=kvGet('vote:'+t.id+'|'+S.who);
+    return `<div class="topic"><div class="row" style="justify-content:space-between"><b>${esc(t.q)}</b><button class="mini" data-act="deltopic" data-id="${t.id}" aria-label="Supprimer ce vote">✕</button></div>
+     ${t.o.map((o,i)=>`<button class="vopt${mine===i?' mine':''}" data-act="vote" data-id="${t.id}" data-i="${i}"><i style="width:${tv?Math.round(cnt[i]/tv*100):0}%"></i><span>${esc(o)}</span><b>${cnt[i]}</b></button>`).join('')}
+     <span class="muted">${tv} vote${tv>1?'s':''} sur ${PLAYERS.length}</span></div>`; }).join('')||'<p class="muted">Aucun vote en cours.</p>');
+}
 /* ---------- Valise ---------- */
 function renderPack(){
   let tot=0,ok=0;
-  $('#pack').innerHTML = PACK.map(([g,items])=>`<div class="h2" style="margin:22px 0 4px;font-size:1.1rem">${g}</div>`+items.map(i=>{const k=g+'|'+i; tot++; if(S.pack[k]) ok++;
+  $('#pack').innerHTML=PACK.map(([g,items])=>`<div class="h2" style="margin:22px 0 4px;font-size:1.1rem">${g}</div>`+items.map(i=>{const k=g+'|'+i; tot++; if(S.pack[k]) ok++;
     return `<label class="check"><input type="checkbox" data-p="${esc(k)}" ${S.pack[k]?'checked':''}><span class="${S.pack[k]?'dn':''}">${esc(i)}</span></label>`;}).join('')).join('');
-  $('#pack-prog').textContent = ok+' sur '+tot+' prêts'; $('#pbar').style.width = (tot?ok/tot*100:0)+'%';
+  $('#pack-prog').textContent=ok+' sur '+tot+' prêts'; $('#pbar').style.width=(tot?ok/tot*100:0)+'%';
 }
-document.addEventListener('change', e=>{ const p=e.target.dataset&&e.target.dataset.p; if(p){ S.pack[p]=e.target.checked; save(); renderPack(); } });
-
 /* ---------- Outils ---------- */
-$('#phr').innerHTML = '<tbody>'+PHRASES.map(([a,t,r])=>`<tr><td>${a}</td><td><span class="thw">${t}</span><br><span class="muted">${r}</span></td></tr>`).join('')+'</tbody>';
-$('#nums').innerHTML = NUMS.map(([a,b,c])=>`<div><b>${a}</b>${b} · ${c}</div>`).join('');
-const num = v => parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
+const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 function quick(){ const r=S.rate; $('#quick').innerHTML=[20,50,100,200,500,1000,2000].map(b=>`<tr><td>${fmt(b,0)} ฿</td><td>${fmt(b/r)} €</td></tr>`).join(''); }
-$('#rate').value=S.rate; quick();
+function renderExpenses(){
+  const l=entries('dep:').sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.id.localeCompare(a.id)), t=l.reduce((a,x)=>a+(+x.b||0),0);
+  $('#exp-tot').innerHTML=`<b>${fmt(t,0)} ฿</b> <span class="muted">≈ ${fmt(t/S.rate)} €</span>`;
+  $('#exp-list').innerHTML=l.slice(0,30).map(x=>`<div class="exp"><span class="muted">${dFR(x.d,{day:'numeric',month:'short'})}</span><span class="grow">${esc(x.l)}</span><b>${fmt(+x.b,0)} ฿</b><button class="mini" data-act="delexp" data-id="${x.id}" aria-label="Supprimer">✕</button></div>`).join('');
+}
+function renderSyncCard(){
+  $('#sync').innerHTML=`<b>Synchronisation famille</b><span class="muted" id="syncst">${SYNC_TXT()}</span>${SB.url?`<button class="btn" data-act="code">${S.code?'Changer le code famille':'Entrer le code famille'}</button>`:''}`;
+}
+function renderPhrases(){
+  $('#phr').innerHTML='<tbody>'+PHRASES.map(([a,t,r],i)=>`<tr><td>${a}</td><td><span class="thw">${t}</span><br><span class="muted">${r}</span></td><td><button class="mini say" data-say="${i}" aria-label="Écouter : ${esc(a)}">🔊</button></td></tr>`).join('')+'</tbody>';
+  $('#nums').innerHTML=NUMS.map(([a,b,c])=>`<div><b>${a}</b>${b} · ${c}</div>`).join('');
+}
+function speak(txt){ if(!('speechSynthesis' in window)) return alert('Lecture audio indisponible sur cet appareil.'); const u=new SpeechSynthesisUtterance(txt); u.lang='th-TH'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+
+/* ---------- Clics ---------- */
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+document.addEventListener('click',e=>{
+  const T=e.target, c=x=>T.closest(x); let el;
+  if(c('#bd')||c('#xb')) return closeSheet();
+  if(el=c('[data-fav]')){ e.stopPropagation(); const id=el.dataset.fav; S.fav[id]=!S.fav[id]; save(); renderPlaces(); if(openId) openSheet(openId); return; }
+  if(el=c('[data-open]')){ return openSheet(el.dataset.open); }
+  if(el=c('[data-done]')){ const id=el.dataset.done; kvSet('d:'+id,!isDone(id)); renderPlaces(); openSheet(id); return; }
+  if(el=c('[data-tag]')){ S.tag=el.dataset.tag; save(); renderFilters(); renderPlaces(); return; }
+  if(el=c('[data-dest]')){ S.dest=el.dataset.dest; save(); renderFilters(); renderPlaces(); return; }
+  if(el=c('[data-step]')){ if(el.dataset.step){ S.dest=el.dataset.step; S.tag='Tous'; save(); renderFilters(); renderPlaces(); location.hash='#explore'; } else { $('#plan').scrollIntoView({behavior:'smooth'}); } return; }
+  if(el=c('[data-q]')){ const [id,k]=el.dataset.q.split('|'); kvSet('q:'+id+'|'+k,!qOn(id,k)); renderQuests(); return; }
+  if(el=c('[data-lb]')){ S.lb=el.dataset.lb; save(); renderQuests(); return; }
+  if(el=c('[data-qtab]')){ S.qtab=el.dataset.qtab; save(); renderQuests(); return; }
+  if(el=c('[data-who]')){ S.who=el.dataset.who; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); renderJournal(); return; }
+  if(el=c('[data-gm]')){ S.gm=el.dataset.gm||null; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
+  if(el=c('[data-qa]')){ const k=S.who, q=QUIZ.find(x=>x.id===G.cur); if(!q||G.fb) return; const sel=+el.dataset.qa; kvSet('z:'+k+'|'+q.id,sel===q.a); G.fb={sel}; renderQuests(); return; }
+  if(el=c('[data-qn]')){ G.cur=null;G.fb=null; renderQuests(); return; }
+  if(el=c('[data-memnew]')){ G.mem=null; renderQuests(); return; }
+  if(el=c('[data-mem]')){ const M=G.mem; if(!M||M.lock) return; const i=+el.dataset.mem, cd=M.cards[i]; if(cd.f||cd.m) return; cd.f=true;
+    if(M.first===null){ M.first=i; }
+    else{ M.moves++; const a=M.cards[M.first]; M.first=null;
+      if(a.p===cd.p){ a.m=cd.m=true; a.f=cd.f=false;
+        if(M.cards.every(x=>x.m)){ const k=S.who, n=kvGet('m:'+k,0)+1; M.gain=n===1?50:(n<=5?10:0); kvSet('m:'+k,n); }
+      } else { M.lock=true; renderQuests(); setTimeout(()=>{a.f=false;cd.f=false;M.lock=false;renderQuests()},850); return; } }
+    renderQuests(); return; }
+  if(el=c('[data-bg]')){ const k=S.who,i=+el.dataset.bg; kvSet('b:'+k+'|'+i,!kvGet('b:'+k+'|'+i,false)); renderQuests(); return; }
+  if(el=c('[data-say]')){ speak(PHRASES[+el.dataset.say][1].split(' / ')[0]); return; }
+  if(el=c('[data-act]')){
+    const a=el.dataset.act, id=el.dataset.id;
+    if(a==='hungry') return hungrySheet();
+    if(a==='unplan'){ e.stopPropagation(); kvSet('plan:'+id,false); renderTrip(); return; }
+    if(a==='addres') return resForm();
+    if(a==='editres') return resForm(id);
+    if(a==='saveres'){ const t=val('r-t').trim(); if(!t) return $('#r-t').focus(); const rid=id||uid();
+      kvSet('res:'+rid,{ty:val('r-ty'),t,d:val('r-d'),h:val('r-h'),n:val('r-n').trim()}); closeSheet(); renderRes(); return; }
+    if(a==='delres'){ kvSet('res:'+id,{del:1}); closeSheet(); renderRes(); return; }
+    if(a==='editdates') return datesForm();
+    if(a==='savedates'){ const ps=val('c-o')==='ps'; kvSet('cfg:dates',{order:ps?['phuket','samui']:['samui','phuket'],phuket:[val('c-pf'),val('c-pt')],samui:[val('c-sf'),val('c-st')],back:val('c-b')}); closeSheet(); renderTrip(); return; }
+    if(a==='addtopic') return topicForm();
+    if(a==='savetopic'){ const q=val('t-q').trim(), o=val('t-o').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4); if(!q||o.length<2) return alert('Une question et au moins 2 choix.');
+      kvSet('topic:'+uid(),{q,o}); closeSheet(); renderVotes(); return; }
+    if(a==='deltopic'){ kvSet('topic:'+id,{del:1}); renderVotes(); return; }
+    if(a==='vote'){ kvSet('vote:'+id+'|'+S.who,+el.dataset.i); renderVotes(); return; }
+    if(a==='addexp'){ const l=val('dep-l').trim(), b=num(val('dep-b')); if(!l||!(b>0)) return; kvSet('dep:'+uid(),{d:todayISO(),l,b}); $('#dep-l').value='';$('#dep-b').value=''; renderExpenses(); return; }
+    if(a==='delexp'){ kvSet('dep:'+id,{del:1}); renderExpenses(); return; }
+    if(a==='jrsave'){ const t=val('jr-t').trim(); if(!t) return; kvSet('jr:'+uid(),{k:val('jr-who'),t,d:todayISO()}); $('#jr-t').value=''; renderJournal(); return; }
+    if(a==='code') return codeForm();
+    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); return; }
+  }
+});
+document.addEventListener('change',e=>{
+  const p=e.target.dataset&&e.target.dataset.p; if(p){ S.pack[p]=e.target.checked; save(); renderPack(); return; }
+  const pl=e.target.dataset&&e.target.dataset.plan; if(pl){ kvSet('plan:'+pl,e.target.value||false); renderTrip(); openSheet(pl); }
+});
+
+/* ---------- Démarrage ---------- */
+renderPhrases(); renderSyncCard(); renderExpenses();
+const quick0=()=>{ $('#rate').value=S.rate; quick(); };
+quick0();
 $('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value=isFinite(v)?fmt(v/S.rate).replace(/\s/g,''):''; });
 $('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').value=isFinite(v)?fmt(v*S.rate,0).replace(/\s/g,''):''; });
-$('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); $('#thb').dispatchEvent(new Event('input')); } });
-
+$('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); renderExpenses(); $('#thb').dispatchEvent(new Event('input')); } });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
+loadWeather();
+if(sbOn()){ if(!S.code) setSync('code'); pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
+
 </script>
 </body>
 </html>
