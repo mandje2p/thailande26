@@ -33,6 +33,7 @@ try{
     }
     exit;
   }
+  if(isset($_GET['preview'])){ echo json_encode(daily_message(kv_all($db),$_GET['preview']?:date('Y-m-d')),JSON_UNESCAPED_UNICODE); exit; }
   $out=[]; foreach($db->query("SELECT k,v FROM kv") as $r){ $out[]=['key'=>$r['k'],'val'=>json_decode($r['v'],true)]; }
   echo json_encode($out,JSON_UNESCAPED_UNICODE);
 }catch(Exception $e){ http_response_code(500); echo '{"error":"db"}'; }

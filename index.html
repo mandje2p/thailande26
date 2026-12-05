@@ -470,6 +470,7 @@ const PACK = [
 
 
 /* ---------- Joueurs, défis, quiz, objectifs ---------- */
+const VAPID_PUB='BLx3IlXSukjWj9pXerGeTe7wDYKvz2UGM6MG4hTPwKsKuOGO5e90v_v9Fo-V9i2isgcZtP6UQEE7g9fMOxTg7EQ';
 const SB = {url:'https://frosty-cyan-camel-77.hostingersite.com/thailande26-api/kv.php'};   // API de synchro (PHP + MySQL, Hostinger)
 const PLAYERS=[{k:'N',n:'Nicole',a:'Ni',g:'a'},{k:'A',n:'Aude',a:'Au',g:'a'},{k:'V',n:'Vincent',a:'Vi',g:'a'},{k:'S',n:'Sasha',a:'Sa',g:'e'},
  {k:'E',n:'Inès',a:'In',g:'e'},{k:'I',n:'Iris',a:'Ir',g:'a'},{k:'M',n:'Mandjé',a:'Ma',g:'a'},{k:'B',n:'Abel',a:'Ab',g:'e'},{k:'D',n:'Dune',a:'Du',g:'e'}];
@@ -599,7 +600,7 @@ let flushing=false;
 async function flush(){
   if(!sbOn()||flushing) return; const ent=Object.entries(S.pend); if(!ent.length) return; flushing=true; let again=false;
   try{
-    const r=await fetch(SB.url,{method:'POST',headers:HD(),body:JSON.stringify(ent.map(([key,val])=>({key,val})))});
+    const r=await fetch(SB.url+'?who='+encodeURIComponent(S.who||''),{method:'POST',headers:HD(),body:JSON.stringify(ent.map(([key,val])=>({key,val})))});
     if(r.ok){ ent.forEach(([k,v])=>{ if(JSON.stringify(S.pend[k])===JSON.stringify(v)) delete S.pend[k]; }); save(); setSync('ok'); again=Object.keys(S.pend).length>0; }
     else if(r.status===403){ setSync('code'); }
     else setSync('err');
@@ -994,20 +995,31 @@ function maybeAskNotif(force){
 async function enableNotif(){
   nSheet(false); S.nAsked=1; save();
   let p='denied'; try{ p=await Notification.requestPermission(); }catch(e){}
-  if(p==='granted'){ localNotify('Notifications activées 🎉','Tu recevras le programme du jour et les nouveautés de la famille quand tu ouvres l\'appli.'); S.lastN=todayISO(); save(); }
+  if(p==='granted'){ localNotify('Notifications activées 🎉','Tu recevras le programme du jour et les nouveautés de la famille quand tu ouvres l\'appli.'); S.lastN=todayISO(); save(); await subscribePush(); }
   renderNotifCard();
 }
 function renderNotifCard(){
   const el=$('#notifcard'); if(!el) return; let h;
   if(!nSupported()) h='<span class="muted">Sur iPhone : ajoute l\'appli à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil), ouvre-la, puis reviens ici.</span>';
-  else if(Notification.permission==='granted') h='<b>Notifications activées ✓</b><span class="muted">Programme du jour, compte à rebours et nouveautés de la famille à chaque ouverture.</span><button class="btn" data-act="notifTest">Envoyer un test</button>';
+  else if(Notification.permission==='granted') h='<b>Notifications activées ✓</b><span class="muted">'+(S.pushOk?'Envoyées par le serveur, même appli fermée : programme du jour à 8 h et nouveautés de la famille.':'Programme du jour et nouveautés de la famille à chaque ouverture.')+'</span><button class="btn" data-act="notifTest">Envoyer un test</button>';
   else if(Notification.permission==='denied') h='<b>Notifications bloquées</b><span class="muted">Autorise-les dans les réglages de ton téléphone pour cette appli.</span>';
   else h='<b>Notifications désactivées</b><span class="muted">Reçois le programme du jour et les nouveautés de la famille.</span><button class="btn go" data-act="notifOn">Activer les notifications</button>';
   el.innerHTML=h;
 }
+
+async function subscribePush(){
+  if(!nSupported()||!('PushManager' in window)||Notification.permission!=='granted'||!SB.url||!S.code) return;
+  try{
+    const reg=await navigator.serviceWorker.ready; let sub=await reg.pushManager.getSubscription();
+    if(!sub){ const k=VAPID_PUB.replace(/-/g,'+').replace(/_/g,'/'); const raw=atob(k+'='.repeat((4-k.length%4)%4)); const key=Uint8Array.from(raw,c=>c.charCodeAt(0));
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}); }
+    const r=await fetch(SB.url+'?sub=1',{method:'POST',headers:HD(),body:JSON.stringify({sub:sub.toJSON(),who:S.who})});
+    S.pushOk=r.ok?1:0; save(); renderNotifCard();
+  }catch(e){ S.pushOk=0; }
+}
 const WATCH=['q:','jr:','vote:','res:','d:','dep:','topic:'];
 function launchNotify(){
-  if(!nSupported()||Notification.permission!=='granted') return;
+  if(!nSupported()||Notification.permission!=='granted'||S.pushOk) return;
   const keys=Object.entries(S.kv).filter(([k,v])=>v&&!v.del&&WATCH.some(p=>k.startsWith(p))).map(([k])=>k);
   const fresh=S.seen?keys.filter(k=>!S.seen.includes(k)).length:0; S.seen=keys; save();
   const iso=todayISO(); if(S.lastN===iso&&!fresh) return; const lines=[];
@@ -1037,7 +1049,7 @@ document.addEventListener('click',e=>{
   if(el=c('[data-q]')){ const [id,k]=el.dataset.q.split('|'); kvSet('q:'+id+'|'+k,!qOn(id,k)); renderQuests(); return; }
   if(el=c('[data-lb]')){ S.lb=el.dataset.lb; save(); renderQuests(); return; }
   if(el=c('[data-qtab]')){ S.qtab=el.dataset.qtab; save(); renderQuests(); return; }
-  if(el=c('[data-who]')){ S.who=el.dataset.who; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); renderJournal(); return; }
+  if(el=c('[data-who]')){ S.who=el.dataset.who; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); renderJournal(); if(S.pushOk) subscribePush(); return; }
   if(el=c('[data-gm]')){ S.gm=el.dataset.gm||null; G.cur=null;G.fb=null;G.mem=null; save(); renderQuests(); return; }
   if(el=c('[data-qa]')){ const k=S.who, q=QUIZ.find(x=>x.id===G.cur); if(!q||G.fb) return; const sel=+el.dataset.qa; kvSet('z:'+k+'|'+q.id,sel===q.a); G.fb={sel}; renderQuests(); return; }
   if(el=c('[data-qn]')){ G.cur=null;G.fb=null; renderQuests(); return; }
@@ -1074,7 +1086,7 @@ document.addEventListener('click',e=>{
     if(a==='notifLater'){ S.nAsked=1; save(); return nSheet(false); }
     if(a==='notifTest'){ localNotify('Test réussi ✅','Les notifications fonctionnent sur cet appareil.'); return; }
     if(a==='code') return codeForm();
-    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); maybeAskNotif(); return; }
+    if(a==='savecode'){ S.code=val('f-c').trim(); save(); closeSheet(); setSync('local'); pull().then(flush); renderSyncCard(); maybeAskNotif(); subscribePush(); return; }
   }
 });
 document.addEventListener('change',e=>{
@@ -1091,7 +1103,7 @@ $('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').v
 $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); renderExpenses(); $('#thb').dispatchEvent(new Event('input')); } });
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!window.__rl){ window.__rl=1; location.reload(); } }); }
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
-loadWeather(); maybeAskNotif(new URLSearchParams(location.search).has('notif')); setTimeout(launchNotify,3000);
+loadWeather(); maybeAskNotif(new URLSearchParams(location.search).has('notif')); setTimeout(launchNotify,3000); subscribePush();
 if(SB.url&&!S.code) setTimeout(()=>codeForm(),600);
 if(sbOn()){ pull().then(flush); setInterval(pull,15000); addEventListener('focus',pull); addEventListener('online',()=>{pull();flush();}); }
 

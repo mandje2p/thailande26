@@ -31,7 +31,7 @@ function push_send($db,$title,$body,$excludeWho=null){
     $wp->queueNotification(Subscription::create(['endpoint'=>$s['endpoint'],'publicKey'=>$s['p256dh'],'authToken'=>$s['auth'],'contentEncoding'=>'aes128gcm']),$payload); $n++;
   }
   foreach($wp->flush() as $rep){
-    if($rep->isSubscriptionExpired()){ $db->prepare("DELETE FROM push_subs WHERE h=?")->execute([$byEp[$rep->getEndpoint()]??'']); }
+    if($rep->isSubscriptionExpired()||(!$rep->isSuccess()&&$rep->getResponse()===null)){ $db->prepare("DELETE FROM push_subs WHERE h=?")->execute([$byEp[$rep->getEndpoint()]??'']); }
   }
   return $n;
 }
