@@ -20,7 +20,7 @@
   --rausch:#ff385c; --rausch-2:#d70466; --rausch-2:#d70466; --gold:#b9801a; --jade:#0f7a5c; --shadow:0 6px 20px rgba(0,0,0,.10);
   --font:'Figtree','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-@media not all{:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#121212; --card:#1c1c1c; --soft:#262626; --ink:#f5f5f5; --muted:#a8a8a8; --line:#333;
   --rausch:#ff5a78; --gold:#f2c14e; --jade:#4fd1a1; --shadow:0 6px 20px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -187,7 +187,7 @@ nav a[aria-current="page"]{color:var(--rausch)}
 
 /* ===== Refonte façon application Airbnb ===== */
 :root{--topbg:#ebebeb;--pillbg:#fffefc;--rausch:#ff385c;--rausch-2:#e00b41;--chipsh:0 2px 5px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.05)}
-@media not all{:root:not([data-theme="light"]){--topbg:#2a2a2a;--pillbg:#262626}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--topbg:#2a2a2a;--pillbg:#262626}}
 body{background:linear-gradient(180deg,var(--topbg) 0,var(--bg) 260px) no-repeat,var(--bg);padding-bottom:calc(88px + env(safe-area-inset-bottom));letter-spacing:-.005em}
 .wrap{padding:0 24px}
 .top{position:static;background:none;padding:calc(14px + env(safe-area-inset-top)) 0 0}
@@ -201,7 +201,7 @@ body{background:linear-gradient(180deg,var(--topbg) 0,var(--bg) 260px) no-repeat
   box-shadow:var(--chipsh);font-size:1rem;font-weight:500;color:var(--ink);border-bottom:0;text-align:left}
 .pchip2 i,.cat i{font-style:normal;font-size:1.6rem;line-height:1;display:inline;filter:none;opacity:1}
 .pchip2[aria-pressed="true"],.cat[aria-pressed="true"]{background:#e3e3e3;box-shadow:inset 0 2px 4px rgba(0,0,0,.18);border:0;color:var(--ink)}
-@media not all{:root:not([data-theme="light"]) .pchip2[aria-pressed="true"],:root:not([data-theme="light"]) .cat[aria-pressed="true"]{background:#444}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pchip2[aria-pressed="true"],:root:not([data-theme="light"]) .cat[aria-pressed="true"]{background:#444}}
 .seg{margin:6px 0 14px;gap:8px}
 .chip{border:0;background:var(--pillbg);box-shadow:var(--chipsh);padding:9px 16px;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -244,7 +244,7 @@ body{background:linear-gradient(180deg,var(--topbg) 0,var(--bg) 260px) no-repeat
 /* barre d'onglets */
 nav{background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px);border-top:.5px solid rgba(0,0,0,.18);
   padding:8px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
-@media not all{:root:not([data-theme="light"]) nav{background:rgba(18,18,18,.94)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:rgba(18,18,18,.94)}}
 nav a{max-width:none;font-size:.72rem;font-weight:500;color:#6a6a6a;padding:2px 0}
 nav a svg{width:30px;height:30px;margin-bottom:2px;stroke-width:1.5}
 nav a[aria-current="page"]{color:var(--rausch)}
@@ -268,17 +268,33 @@ nav a[aria-current="page"] svg{stroke-width:2}
 .step{display:flex!important;flex-direction:column;justify-content:flex-start;align-self:flex-start}
 .step .img{width:100%}
 nav{left:50%;right:auto;width:100%;max-width:720px;transform:translateX(-50%)}
+
+.toprow{display:flex;gap:12px;align-items:center}.toprow .pill-search{flex:1;min-width:0;padding:0 16px}
+.me{position:absolute;top:calc(14px + env(safe-area-inset-top));right:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2);border:3px solid #fff}
+.me .dot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#bbb;border:2.5px solid #fff}.me .dot.ok{background:#1fb464}
+.top{position:relative}.top .toprow .pill-search{margin-right:70px}
+.back{display:inline-block;margin:calc(18px + env(safe-area-inset-top)) 0 0;font-weight:600;text-decoration:none;color:var(--ink)}
+.bigcard.prof{justify-content:flex-start;gap:16px}.avl{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.stats div{background:var(--card);border-radius:20px;padding:14px 8px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.09),0 0 0 .5px rgba(0,0,0,.05)}
+.stats b{display:block;font-size:1.7rem;line-height:1.1}.stats small{font-size:.9rem;color:var(--muted);font-weight:600}.stats span{font-size:.78rem;color:var(--muted)}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.brk div:last-child{border:0}
+button.person{background:var(--card);cursor:pointer}
+.hungry-cat{background:linear-gradient(90deg,#ff385c,#e00b41)!important;color:#fff!important;box-shadow:0 3px 8px rgba(224,11,65,.35)!important}
+.exh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.exh .h1{margin-right:auto}.hungry-btn{flex:none;margin-bottom:12px;border:0;border-radius:99px;padding:10px 16px;font-weight:700;font-size:.95rem;color:#fff;background:linear-gradient(90deg,#ff385c,#e00b41);box-shadow:0 3px 8px rgba(224,11,65,.35)}
+.stats div,.pcard,.bigcard{background:var(--card)}
 </style>
 </head>
 <body>
 <main class="wrap">
 <!-- VOYAGE -->
 <section class="sec on" id="s-trip">
-  <div class="top">
+  <div class="top"><div class="toprow">
     <a class="pill-search" href="#explore" aria-label="Explorer les lieux">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <span>Commencer l'exploration</span>
     </a>
+  </div>
+    <a class="me" id="meBtn" href="#profile" aria-label="Mon profil"></a>
   </div>
   <div class="chips" id="homechips">
     <button class="pchip2" data-jump="top" aria-pressed="true"><i>🌏</i>Tout voir</button>
@@ -318,7 +334,7 @@ nav{left:50%;right:auto;width:100%;max-width:720px;transform:translateX(-50%)}
 
 <!-- EXPLORER -->
 <section class="sec" id="s-explore">
-  <h1 class="h1">Explorer</h1>
+  <div class="exh"><h1 class="h1">Explorer</h1><button class="hungry-btn" data-act="hungry">🍜 On a faim</button></div>
   <div class="cats" id="cats"></div>
   <div class="seg" id="dest"></div>
   <p class="muted" id="count" style="margin:-6px 0 14px"></p>
@@ -339,6 +355,14 @@ nav{left:50%;right:auto;width:100%;max-width:720px;transform:translateX(-50%)}
 </section>
 
 <!-- VALISE -->
+<!-- PROFIL -->
+<section class="sec" id="s-profile">
+  <a class="back" href="#trip" aria-label="Retour à l'accueil">‹ Accueil</a>
+  <h1 class="h1" style="margin-top:6px">Mon profil</h1>
+  <div id="pv"></div>
+  <div id="profile"></div>
+</section>
+
 <section class="sec" id="s-pack">
   <h1 class="h1">Valise et papiers</h1>
   <div class="bar"><i id="pbar" style="width:0"></i></div>
@@ -624,12 +648,12 @@ async function pull(){
     save(); setSync('ok'); if(ch) refresh(); flush();
   }catch(e){ setSync('offline'); }
 }
-function setSync(s){ syncState=s; const el=$('#syncst'); if(el) el.textContent=SYNC_TXT(); }
+function setSync(s){ syncState=s; if(typeof renderMe==='function') renderMe(); const el=$('#syncst'); if(el) el.textContent=SYNC_TXT(); }
 const SYNC_TXT=()=>!SB.url?'Mode local : les scores restent sur cet appareil.':({ok:'Synchronisé avec la famille.',code:'Pas connecté : entre ton code personnel.',offline:'Hors-ligne : tes actions seront envoyées au retour du réseau.',err:'Erreur de synchro, nouvel essai bientôt.',local:'…'}[syncState]||'');
 function refresh(){
   const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
   if($('#sheet').classList.contains('on') && !openId) return;
-  renderTrip(); renderPlaces(); renderPack(); renderExpenses(); renderSyncCard();
+  renderTrip(); renderPlaces(); renderPack(); renderExpenses(); renderSyncCard(); renderMe(); if(location.hash==='#profile') renderProfile();
   if(!(S.gm==='memo'&&G.mem&&!G.mem.cards.every(c=>c.m)) && !G.fb) renderQuests();
   if(openId) openSheet(openId);
 }
@@ -709,12 +733,12 @@ const PHRASES = [['Bonjour','สวัสดีครับ / ค่ะ','Sawatd
 const NUMS = [['๑','1','nueng'],['๒','2','song'],['๓','3','sam'],['๔','4','si'],['๕','5','ha'],['๖','6','hok'],['๗','7','chet'],['๘','8','paet'],['๙','9','kao'],['๑๐','10','sip'],['๒๐','20','yi sip'],['๑๐๐','100','nueng roi']];
 
 /* ---------- Navigation ---------- */
-const TABS=['trip','explore','quests','pack','tools'];
+const TABS=['trip','explore','quests','pack','tools','profile'];
 function route(){
   const h=location.hash.slice(1); const t=TABS.includes(h)?h:'trip';
   TABS.forEach(x=>$('#s-'+x).classList.toggle('on',x===t));
   document.querySelectorAll('#nav a').forEach(a=>{ if(a.dataset.s===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  closeSheet(); updateFab(); window.scrollTo(0,0);
+  closeSheet(); updateFab(); if(t==='profile') renderProfile(); window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 
@@ -847,13 +871,57 @@ async function login(c){
     setSync('local'); await pull(); flush(); refresh(); renderSyncCard(); maybeAskNotif(); subscribePush();
   }catch(e){ codeForm('Pas de réseau : connecte-toi à internet pour te connecter.',1); }
 }
+
+/* ---------- Pastille et profil ---------- */
+function renderMe(){
+  const el=$('#meBtn'); if(!el) return; const k=S.me;
+  if(k){ const p=PLAYERS.find(x=>x.k===k); el.style.background=AVC[k]; el.innerHTML=`<span>${p.a}</span><i class="dot ${syncState==='ok'?'ok':''}"></i>`; el.setAttribute('aria-label','Mon profil : '+p.n); }
+  else { el.style.background='#9a9a9a'; el.innerHTML='<span>?</span>'; el.setAttribute('aria-label','Se connecter'); }
+}
+function renderProfile(){
+  const view=(S.pv&&canPlay().some(p=>p.k===S.pv))?S.pv:(S.me||S.who), p=PLAYERS.find(x=>x.k===view), k=p.k;
+  const tot={}; PLAYERS.forEach(x=>tot[x.k]=total(x.k));
+  const rankIn=list=>list.slice().sort((a,b)=>tot[b.k]-tot[a.k]).findIndex(x=>x.k===k)+1;
+  const pts=tot[k], sc=p.g==='e'?.6:1, lv=levelOf(pts,p.g), nl=LEVELS[lv+1], cur=Math.round(LEVELS[lv][0]*sc), nx=nl?Math.round(nl[0]*sc):null;
+  const mine=QUESTS.filter(x=>eligible(x,p)), done=mine.filter(x=>qOn(x.id,k)), todo=mine.filter(x=>!qOn(x.id,k));
+  const qs=quizOf(k), qa=qs.filter(q=>kvGet('z:'+k+'|'+q.id)!==undefined).length, qok=qs.filter(q=>kvGet('z:'+k+'|'+q.id)===true).length;
+  const bi=bingoInfo(k), jr=entries('jr:').filter(j=>j.k===k).length, mm=kvGet('m:'+k,0);
+  const grpL=p.g==='e'?KIDS:ADULTS, r1=rankIn(PLAYERS), r2=rankIn(grpL);
+  $('#pv').innerHTML=canPlay().length>1?`<div class="seg scrollx" style="margin:0 -24px 12px;padding:0 24px">${canPlay().map(x=>`<button class="chip" data-pv="${x.k}" aria-pressed="${x.k===k}">${x.k===S.me?'Moi':x.n}</button>`).join('')}</div>`:'';
+  $('#profile').innerHTML=`
+   <div class="bigcard prof"><div class="avl" style="background:${AVC[k]}">${p.a}</div>
+     <div><h3 style="margin:0">${esc(p.n)}</h3><div class="s">${p.g==='e'?'Enfant':'Adulte'}${S.me===k?' · connecté sur cet appareil':''}</div>
+     <div class="s"><b>Niveau ${lv+1}</b> · ${LEVELS[lv][1]}</div></div></div>
+   <div class="stats">
+     <div><b>${fmt(pts,0)}</b><span>points</span></div>
+     <div><b>${r1}<small>/${PLAYERS.length}</small></b><span>rang famille</span></div>
+     <div><b>${r2}<small>/${grpL.length}</small></b><span>chez les ${p.g==='e'?'enfants':'adultes'}</span></div>
+   </div>
+   ${nx?`<div class="calc" style="gap:4px"><div class="row" style="justify-content:space-between"><b>Prochain titre : ${nl[1]}</b><span class="muted">${fmt(nx-pts,0)} pts</span></div><div class="bar" style="margin:6px 0 0"><i style="width:${Math.min(100,Math.round((pts-cur)/(nx-cur)*100))}%"></i></div></div>`:'<div class="calc"><b>Niveau maximum atteint 🏆</b></div>'}
+   <div class="sh"><div><h2>Mes points</h2></div></div>
+   <div class="calc brk">
+     <div><span>🎯 Défis (${done.length}/${mine.length})</span><b>${fmt(questPts(k),0)}</b></div>
+     <div><span>🧠 Quiz (${qok} bonne${qok>1?'s':''} sur ${qa} jouée${qa>1?'s':''})</span><b>${fmt(quizPts(k),0)}</b></div>
+     <div><span>🃏 Mémo (${mm} victoire${mm>1?'s':''})</span><b>${fmt(memoPts(k),0)}</b></div>
+     <div><span>🎯 Bingo (${bi.n}/16 · ${bi.ln} ligne${bi.ln>1?'s':''})</span><b>${fmt(bi.pts,0)}</b></div>
+     <div><span>📓 Souvenirs au journal</span><b>${jr}</b></div></div>
+   <div class="sh"><div><h2>Défis relevés</h2><p>${done.length?done.length+' sur '+mine.length:'Aucun pour l\'instant'}</p></div></div>
+   ${done.length?done.slice().reverse().slice(0,8).map(x=>`<div class="exp"><span class="grow">✓ ${esc(x.t)}</span><span class="muted">${esc(x.ph)}</span><b>+${x.p}</b></div>`).join(''):''}
+   <div class="sh"><div><h2>À relever ensuite</h2></div></div>
+   ${todo.slice(0,5).map(x=>`<div class="exp"><span class="grow">${esc(x.t)}</span><span class="muted">${esc(x.ph)}</span><b>+${x.p}</b></div>`).join('')||'<p class="muted">Tout est fait, bravo !</p>'}
+   <div class="row" style="margin:14px 0"><a class="btn go" href="#quests" data-who-set="${k}">Aller aux défis</a></div>
+   ${p.g==='a'&&S.me===k?`<div class="sh"><div><h2>Mes enfants</h2></div></div><div class="people">${KIDS.map(x=>`<button class="person" data-pv="${x.k}"><div class="av" style="background:${AVC[x.k]}">${x.a}</div><span class="muted">${x.n}</span><b>${fmt(tot[x.k],0)}</b></button>`).join('')}</div>`:''}
+   <div class="sh"><div><h2>Compte</h2></div></div>
+   <div class="calc"><span class="muted" id="syncst2">${SYNC_TXT()}</span>
+     <button class="btn" data-act="code">Changer de profil</button>
+     ${S.code?'<button class="btn" data-act="logout">Se déconnecter</button>':'<button class="btn go" data-act="code">Se connecter</button>'}</div>`;
+}
 /* ---------- Explorer ---------- */
 const G={};
 function renderFilters(){
   $('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-tag="${c[0]}" aria-pressed="${S.tag===c[0]}"><i>${c[1]}</i>${c[0]==='Restaurant'?'Manger':c[0]}</button>`).join('')
    +`<button class="cat" data-tag="Favoris" aria-pressed="${S.tag==='Favoris'}"><i>❤️</i>Favoris</button>`;
-  $('#dest').innerHTML=['Toutes','Phuket','Koh Samui'].map(d=>`<button class="chip" data-dest="${d}" aria-pressed="${S.dest===d}">${d}</button>`).join('')
-   +`<button class="chip hungry" data-act="hungry">🍜 On a faim</button>`;
+  $('#dest').innerHTML=['Toutes','Phuket','Koh Samui'].map(d=>`<button class="chip" data-dest="${d}" aria-pressed="${S.dest===d}">${d}</button>`).join('');
 }
 const filtered=()=>PLACES.filter(p=>(S.dest==='Toutes'||p.dest===S.dest)&&(S.tag==='Tous'||(S.tag==='Favoris'?S.fav[p.id]:p.tags.includes(S.tag))));
 const isDone=id=>!!kvGet('d:'+id,false);
@@ -1057,6 +1125,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 document.addEventListener('click',e=>{
   const T=e.target, c=x=>T.closest(x); let el;
   if(c('#bd')||c('#xb')) return closeSheet();
+  if(el=c('[data-pv]')){ S.pv=el.dataset.pv; save(); renderProfile(); scrollTo(0,0); return; }
+  if(el=c('[data-who-set]')){ S.who=el.dataset.whoSet; S.qtab=S.qtab||'Bangkok'; save(); return; }
   if(el=c('[data-jump]')){ const j=el.dataset.jump; if(j==='top') scrollTo({top:0,behavior:'smooth'}); else { const t=document.getElementById(j); t&&t.scrollIntoView({behavior:'smooth',block:'start'}); } document.querySelectorAll('#homechips .pchip2').forEach(x=>x.setAttribute('aria-pressed',x===el?'true':'false')); return; }
   if(el=c('[data-fav]')){ e.stopPropagation(); const id=el.dataset.fav; S.fav[id]=!S.fav[id]; save(); renderPlaces(); if(openId) openSheet(openId); return; }
   if(el=c('[data-open]')){ return openSheet(el.dataset.open); }
@@ -1103,6 +1173,7 @@ document.addEventListener('click',e=>{
     if(a==='notifOn') return enableNotif();
     if(a==='notifLater'){ S.nAsked=1; save(); return nSheet(false); }
     if(a==='notifTest'){ localNotify('Test réussi ✅','Les notifications fonctionnent sur cet appareil.'); return; }
+    if(a==='logout'){ S.code='';S.me='';S.pv=null; save(); renderMe(); renderProfile(); renderSyncCard(); return codeForm('Tu es déconnecté. Entre un code pour te reconnecter.'); }
     if(a==='code') return codeForm();
     if(a==='savecode') return login(val('f-c'));
   }
@@ -1113,7 +1184,7 @@ document.addEventListener('change',e=>{
 });
 
 /* ---------- Démarrage ---------- */
-renderPhrases(); renderSyncCard(); renderExpenses(); renderNotifCard();
+renderPhrases(); renderSyncCard(); renderExpenses(); renderNotifCard(); renderMe();
 const quick0=()=>{ $('#rate').value=S.rate; quick(); };
 quick0();
 $('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value=isFinite(v)?fmt(v/S.rate).replace(/\s/g,''):''; });
