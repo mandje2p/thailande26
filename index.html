@@ -1089,7 +1089,7 @@ quick0();
 $('#thb').addEventListener('input',e=>{ const v=num(e.target.value); $('#eur').value=isFinite(v)?fmt(v/S.rate).replace(/\s/g,''):''; });
 $('#eur').addEventListener('input',e=>{ const v=num(e.target.value); $('#thb').value=isFinite(v)?fmt(v*S.rate,0).replace(/\s/g,''):''; });
 $('#rate').addEventListener('input',e=>{ const v=num(e.target.value); if(v>0){ S.rate=v; save(); quick(); renderExpenses(); $('#thb').dispatchEvent(new Event('input')); } });
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!window.__rl){ window.__rl=1; location.reload(); } }); }
 renderTrip(); renderFilters(); renderPlaces(); renderQuests(); renderPack(); route();
 loadWeather(); maybeAskNotif(new URLSearchParams(location.search).has('notif')); setTimeout(launchNotify,3000);
 if(SB.url&&!S.code) setTimeout(()=>codeForm(),600);
