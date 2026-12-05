@@ -501,14 +501,14 @@ const sbOn=()=>!!(SB.url&&S.code);
 const HD=()=>({'X-Family-Code':S.code,'Content-Type':'application/json'});
 let flushing=false;
 async function flush(){
-  if(!sbOn()||flushing) return; const ent=Object.entries(S.pend); if(!ent.length) return; flushing=true;
+  if(!sbOn()||flushing) return; const ent=Object.entries(S.pend); if(!ent.length) return; flushing=true; let again=false;
   try{
     const r=await fetch(SB.url,{method:'POST',headers:HD(),body:JSON.stringify(ent.map(([key,val])=>({key,val})))});
-    if(r.ok){ ent.forEach(([k,v])=>{ if(JSON.stringify(S.pend[k])===JSON.stringify(v)) delete S.pend[k]; }); save(); setSync('ok'); }
+    if(r.ok){ ent.forEach(([k,v])=>{ if(JSON.stringify(S.pend[k])===JSON.stringify(v)) delete S.pend[k]; }); save(); setSync('ok'); again=Object.keys(S.pend).length>0; }
     else if(r.status===403){ setSync('code'); }
     else setSync('err');
   }catch(e){ setSync('offline'); }
-  flushing=false;
+  flushing=false; if(again) flush();
 }
 async function pull(){
   if(!sbOn()) return;
@@ -517,7 +517,7 @@ async function pull(){
     if(!r.ok){ setSync(r.status===403?'code':'err'); return; }
     const rows=await r.json(); let ch=false;
     rows.forEach(({key,val})=>{ if(key in S.pend) return; if(JSON.stringify(S.kv[key])!==JSON.stringify(val)){ S.kv[key]=val; ch=true; } });
-    save(); setSync('ok'); if(ch) refresh();
+    save(); setSync('ok'); if(ch) refresh(); flush();
   }catch(e){ setSync('offline'); }
 }
 function setSync(s){ syncState=s; const el=$('#syncst'); if(el) el.textContent=SYNC_TXT(); }
