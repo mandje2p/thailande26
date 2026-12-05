@@ -1,0 +1,5 @@
+1. hPanel > Bases de données > Bases MySQL : crée une base « thailande26 » (+ utilisateur et mot de passe).
+2. Gestionnaire de fichiers : crée le dossier public_html/thailande26-api/ et dépose-y kv.php.
+3. Dans ce dossier, copie config.example.php en config.php et remplis-le (nom de base, utilisateur, mot de passe, code famille). Ne mets JAMAIS config.php sur GitHub.
+4. Teste : https://TON-DOMAINE/thailande26-api/kv.php doit répondre {"error":"code"}.
+5. Donne-moi l'URL : je la mets dans l'appli.

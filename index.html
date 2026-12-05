@@ -498,15 +498,14 @@ const kvGet=(k,d)=>S.kv[k]===undefined?d:S.kv[k];
 let syncState='local';
 function kvSet(k,v){ S.kv[k]=v; S.pend[k]=v; save(); flush(); }
 const sbOn=()=>!!(SB.url&&S.code);
-const HD=()=>({apikey:SB.key,Authorization:'Bearer '+SB.key,'x-family-code':S.code,'Content-Type':'application/json'});
+const HD=()=>({'X-Family-Code':S.code,'Content-Type':'application/json'});
 let flushing=false;
 async function flush(){
   if(!sbOn()||flushing) return; const ent=Object.entries(S.pend); if(!ent.length) return; flushing=true;
   try{
-    const r=await fetch(SB.url+'/rest/v1/kv?on_conflict=key',{method:'POST',headers:{...HD(),Prefer:'resolution=merge-duplicates,return=minimal'},
-      body:JSON.stringify(ent.map(([key,val])=>({key,val,updated_at:new Date().toISOString()})))});
+    const r=await fetch(SB.url,{method:'POST',headers:HD(),body:JSON.stringify(ent.map(([key,val])=>({key,val})))});
     if(r.ok){ ent.forEach(([k,v])=>{ if(JSON.stringify(S.pend[k])===JSON.stringify(v)) delete S.pend[k]; }); save(); setSync('ok'); }
-    else if(r.status===401||r.status===403){ setSync('code'); }
+    else if(r.status===403){ setSync('code'); }
     else setSync('err');
   }catch(e){ setSync('offline'); }
   flushing=false;
@@ -514,12 +513,10 @@ async function flush(){
 async function pull(){
   if(!sbOn()) return;
   try{
-    const r=await fetch(SB.url+'/rest/v1/kv?select=key,val&limit=10000',{headers:HD()});
-    if(!r.ok){ setSync(r.status===401||r.status===403?'code':'err'); return; }
-    const rows=await r.json();
-    if(!rows.length){ setSync('code'); return; }
-    let ch=false;
-    rows.forEach(({key,val})=>{ if(key==='ping'||(key in S.pend)) return; if(JSON.stringify(S.kv[key])!==JSON.stringify(val)){ S.kv[key]=val; ch=true; } });
+    const r=await fetch(SB.url,{headers:HD()});
+    if(!r.ok){ setSync(r.status===403?'code':'err'); return; }
+    const rows=await r.json(); let ch=false;
+    rows.forEach(({key,val})=>{ if(key in S.pend) return; if(JSON.stringify(S.kv[key])!==JSON.stringify(val)){ S.kv[key]=val; ch=true; } });
     save(); setSync('ok'); if(ch) refresh();
   }catch(e){ setSync('offline'); }
 }
